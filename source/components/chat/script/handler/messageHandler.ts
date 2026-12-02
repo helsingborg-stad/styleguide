@@ -14,6 +14,8 @@ class MessageHandler {
 	public add(messageContent: string, isReply: boolean = false, shouldPersist: boolean = true, id?: string, data: MessageData = {}): MessageInterface {
 		const message = this.messageFactory.create(messageContent, isReply, id, data);
 
+		this.chatElement.dispatchEvent(new CustomEvent('chat:before-message-added', { detail: message }));
+
 		this.messageRenderer.render(message, this.pendingMessageManager.get());
 		this.chatElement.dispatchEvent(new CustomEvent('chat:message-added', { detail: message }));
 
