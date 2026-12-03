@@ -1,4 +1,4 @@
-const ALLOWED_CLASS_NAMES = new Set(['c-chat__message--pending']);
+const ALLOWED_CLASS_NAMES = new Set<string>();
 
 export function sanitizeMarkup(html: string): string {
     const temporaryContainer = document.createElement('div');
@@ -75,10 +75,6 @@ function shouldReplaceWrapperWithLineBreak(element: Element): boolean {
 
 function shouldRemoveEmptyElement(element: Element): boolean {
     if (element.tagName.toLowerCase() === 'br') {
-        return false;
-    }
-
-    if (isPendingElement(element) || isInsidePendingElement(element)) {
         return false;
     }
 
@@ -167,12 +163,4 @@ function getNormalizedTextContent(element: Element): string {
         .replace(/\u00A0/g, ' ')
         .replace(/[\u200B-\u200D\uFEFF]/g, '')
         .trim();
-}
-
-function isPendingElement(element: Element): boolean {
-    return element.classList.contains('c-chat__message--pending');
-}
-
-function isInsidePendingElement(element: Element): boolean {
-    return element.closest('.c-chat__message--pending') !== null;
 }

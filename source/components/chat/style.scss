@@ -3,6 +3,8 @@
 @use "./chat__input";
 @use "./chat__info";
 @use "./chat__banner";
+@use "./chat__footer";
+@use "./chat__typing-indicator";
 
 $_: "c-chat";
 
