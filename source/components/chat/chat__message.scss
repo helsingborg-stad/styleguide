@@ -44,45 +44,5 @@ $token: "c-chat";
                 margin-top: 0;
             }
         }
-
-        .#{$_}--pending {
-            display: inline-flex;
-            align-items: center;
-            gap: calc(tokens.getCalculatedValue($token, "base") * 0.75);
-            height: 100%;
-
-            span {
-                width: calc(tokens.getCalculatedValue($token, "base") * 1.5);
-                height: calc(tokens.getCalculatedValue($token, "base") * 1.5);
-                border-radius: 50%;
-                background-color: tokens.getRawValue($token, "color--surface-contrast-muted");
-                animation: chatTyping 1.4s infinite ease-in-out;
-            }
-
-            span:nth-child(1) {
-                animation-delay: -0.32s;
-            }
-
-            span:nth-child(2) {
-                animation-delay: -0.16s;
-            }
-
-            span:nth-child(3) {
-                animation-delay: 0s;
-            }
-
-            @keyframes chatTyping {
-
-                0%, 80%, 100% {
-                    transform: scale(0.78);
-                    opacity: 0.4;
-                }
-
-                40% {
-                    transform: scale(1);
-                    opacity: 1;
-                }
-            }
-        }
     }
 }

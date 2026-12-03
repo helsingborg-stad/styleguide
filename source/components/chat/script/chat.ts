@@ -1,6 +1,5 @@
 import type InfoHandler from './handler/infoHandler';
 import type MessageHandler from './handler/messageHandler';
-import type PendingMessageHandler from './handler/pendingMessageHandler';
 
 class Chat implements ChatInterface {
 	constructor(
@@ -9,8 +8,9 @@ class Chat implements ChatInterface {
 		private input: ChatInputInterface,
 		private clear: ClearInterface,
 		private banner: BannerInterface,
+		private footer: FooterInterface,
 		private messageHandler: MessageHandler,
-		private pendingMessageHandler: PendingMessageHandler,
+		private typingIndicator: TypingIndicatorInterface,
 		private infoHandler: InfoHandler,
 		private defaultShouldPersist: boolean = true,
 	) {}
@@ -73,8 +73,52 @@ class Chat implements ChatInterface {
 		return this.banner.getContent();
 	}
 
-	public addPendingMessage(): MessageInterface {
-		return this.pendingMessageHandler.add();
+	public showFooter(): void {
+		this.footer.show();
+	}
+
+	public hideFooter(): void {
+		this.footer.hide();
+	}
+
+	public isFooterVisible(): boolean {
+		return this.footer.isVisible();
+	}
+
+	public addFooterContent(content: Node): Node {
+		return this.footer.add(content);
+	}
+
+	public removeFooterContent(content: Node): void {
+		this.footer.remove(content);
+	}
+
+	public clearFooterContent(): void {
+		this.footer.clear();
+	}
+
+	public setFooterContent(content: Node): void {
+		this.footer.setContent(content);
+	}
+
+	public getFooterContent(): string {
+		return this.footer.getContent();
+	}
+
+	public isFooterEmpty(): boolean {
+		return this.footer.isEmpty();
+	}
+
+	public showTypingIndicator(label?: string): void {
+		this.typingIndicator.show(label);
+	}
+
+	public hideTypingIndicator(): void {
+		this.typingIndicator.hide();
+	}
+
+	public isTypingIndicatorVisible(): boolean {
+		return this.typingIndicator.isVisible();
 	}
 
 	public addMessage(messageContent: string, isReply: boolean = false, shouldPersist?: boolean, id?: string, data: MessageData = {}): MessageInterface {
@@ -99,7 +143,7 @@ class Chat implements ChatInterface {
 
 	public clearMessages(): void {
 		this.clear.clear();
-		this.pendingMessageHandler.clear();
+		this.typingIndicator.hide();
 		this.getElement().dispatchEvent(new CustomEvent('chat:messages-cleared'));
 	}
 
@@ -109,10 +153,6 @@ class Chat implements ChatInterface {
 
 	public updateMessage(message: MessageInterface): void {
 		this.messageHandler.update(message);
-	}
-
-	public getPendingMessage(): MessageInterface | null {
-		return this.pendingMessageHandler.get();
 	}
 
 	public getMessages(): MessageInterface[] {
