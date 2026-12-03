@@ -32,7 +32,7 @@ const mediaCases = ['small', 'normal', 'large'].flatMap((size) => [
 	{ label: `${size[0].toUpperCase() + size.slice(1)} Compact Media Ratio`, variable: 'height-multiplier', size, width: 500 },
 	{ label: `${size[0].toUpperCase() + size.slice(1)} Wide Media Ratio`, variable: 'height-multiplier', size, width: 1000 },
 ]);
-const proportions = ['small', 'normal', 'large'].map((size) => ({ label: `${size[0].toUpperCase() + size.slice(1)} Height Proportion`, size }));
+const proportions = ['small', 'normal', 'large'].map((size) => ({ label: `${size[0].toUpperCase() + size.slice(1)} Preferred Height`, size }));
 const expectedLabels = [...cases.map((c) => c[0]), ...colorCases.map((c) => c[0]), 'Content Background'];
 
 function row(page: Page, variable: string): Locator {
@@ -138,10 +138,48 @@ test.describe('Hero – design panel rendered effects', () => {
 	for (const { label, size } of proportions) {
 		test(`${label} changes actual hero height`, async ({ page }) => {
 			const target = page.locator(`.c-hero--default.c-hero--${size}`).first();
-			// Isolate ratio from content-driven minimum height.
+			// Isolate preferred height from content-driven height.
 			await target.locator('.c-hero__container').evaluate((e) => ((e as HTMLElement).style.display = 'none'));
 			const { target: root, before } = await changed(page, 'height-multiplier', `.c-hero--default.c-hero--${size}`, 'height', '1', '2');
 			expect(parseFloat(await computed(root, 'height'))).toBeCloseTo(parseFloat(before) * 2, 0);
+		});
+	}
+	for (const [size, viewportHeight, minimum] of [
+		['small', 400, 320],
+		['normal', 500, 400],
+		['large', 700, 480],
+	] as const) {
+		test(`${size} hero prefers viewport height, keeps its minimum and grows with content`, async ({ page }) => {
+			const root = page.locator(`.c-hero--default.c-hero--${size}`).first();
+			// Fix the shared base input to test the size floor independently of theme defaults.
+			await root.evaluate((e) => (e as HTMLElement).style.setProperty('--c-hero--base', '8px'));
+			const container = root.locator('.c-hero__container');
+			await container.evaluate((e) => ((e as HTMLElement).style.display = 'none'));
+			expect(parseFloat(await computed(root, 'height'))).toBeCloseTo(viewportHeight, 0);
+			await expect(root).toHaveCSS('max-height', 'none');
+			// Width no longer determines preferred height through a percentage spacer.
+			await root.evaluate((e) => ((e as HTMLElement).style.width = '300px'));
+			expect(parseFloat(await computed(root, 'height'))).toBeCloseTo(viewportHeight, 0);
+			await page.setViewportSize({ width: 1600, height: 200 });
+			expect(parseFloat(await computed(root, 'height'))).toBeCloseTo(minimum, 0);
+			await setControl(page, 'height-multiplier', '0.5');
+			expect(parseFloat(await computed(root, 'height'))).toBeCloseTo(minimum, 0);
+			await page.setViewportSize({ width: 1600, height: 1000 });
+			await setControl(page, 'height-multiplier', '1');
+			await root.evaluate((e) => ((e as HTMLElement).style.width = '1000px'));
+			await container.evaluate((e) => (e as HTMLElement).style.removeProperty('display'));
+			await root.locator('.c-hero__body').evaluate((e) => (e.textContent = 'Content must remain visible as the hero grows. '.repeat(400)));
+			await root.evaluate((e) =>
+				e
+					.getAnimations({ subtree: true })
+					.filter((a) => a.effect?.getTiming().iterations !== Infinity)
+					.forEach((a) => a.finish()),
+			);
+			const bounds = (await root.boundingBox())!,
+				bodyBounds = (await root.locator('.c-hero__body').boundingBox())!;
+			expect(bounds.height).toBeGreaterThan(viewportHeight);
+			expect(bodyBounds.y + bodyBounds.height).toBeLessThanOrEqual(bounds.y + bounds.height);
+			expect(await root.evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
 		});
 	}
 	for (const { label, variable, size, width } of mediaCases) {

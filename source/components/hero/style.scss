@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "../../sass/mixin/tokens";
 @use "../../sass/mixin/inset-multiplier" as insetMultiplier;
 @use "../../sass/mixin/animations/ken-burns";
@@ -113,37 +114,14 @@ $_: "c-hero";
         }
     }
 
-    &:before {
-        float: left;
-        content: "";
-        width: 1px;
-        margin-left: -1px;
-        height: 0;
-    }
-
-    /** Modifiers - size **/
-    &.#{$_}--small {
-        min-height: calc(#{tokens.getRawValue($_, "base")} * 40 * var(--#{$_}--height-multiplier, 1));
-
-        &:before {
-            padding-top: calc(20% * var(--#{$_}--height-multiplier, 1));
-        }
-    }
-
-    &.#{$_}--normal {
-        min-height: calc(#{tokens.getRawValue($_, "base")} * 50 * var(--#{$_}--height-multiplier, 1));
-
-        &:before {
-            padding-top: calc(30% * var(--#{$_}--height-multiplier, 1));
-        }
-    }
-
-    &.#{$_}--large {
-        max-height: calc(70vh * var(--#{$_}--height-multiplier, 1));
-        min-height: calc(#{tokens.getRawValue($_, "base")} * 60 * var(--#{$_}--height-multiplier, 1));
-
-        &:before {
-            padding-top: calc(56.25% * var(--#{$_}--height-multiplier, 1));
+    // A preferred viewport height is a floor, never a cap on content.
+    // Each size also retains a base-unit minimum on short viewports.
+    @each $size, $values in (small: (40, 40vh), normal: (50, 50vh), large: (60, 70vh)) {
+        &.#{$_}--#{$size} {
+            min-height: max(
+                #{tokens.getCalculatedValue($_, "base", list.nth($values, 1))},
+                calc(#{list.nth($values, 2)} * var(--#{$_}--height-multiplier, 1))
+            );
         }
     }
 
@@ -306,10 +284,6 @@ $_: "c-hero";
     &.#{$_}--twoColumn {
         padding: calc(#{tokens.getRawValue($_, "base")} * 10 * var(--#{$_}--vertical-whitespace-multiplier, 1)) 0;
 
-        &:before {
-            display: none;
-        }
-
         .#{$_}__image-container {
             aspect-ratio: 16 / 9;
             border-radius: var(--#{$_}--content-border-radius);
@@ -425,9 +399,6 @@ $_: "c-hero";
 
         @each $size, $ratio in (small: 2, normal: 1.5, large: 1) {
             &.#{$_}--#{$size} {
-                min-height: unset;
-                max-height: none;
-
                 .#{$_}__media {
                     aspect-ratio: calc(#{$ratio} / var(--#{$_}--height-multiplier, 1));
                 }

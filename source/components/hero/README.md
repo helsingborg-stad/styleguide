@@ -8,7 +8,7 @@ The layout panel exposes five shared multipliers. Each defaults to **1**, preser
 
 | Setting | Effect |
 | --- | --- |
-| Height Multiplier | Scales each size's minimum height, width-relative height and large maximum height. Scales CTA media height at both compact and wide container sizes. |
+| Height Multiplier | Scales the preferred viewport height (small 40vh, normal 50vh, large 70vh) and CTA media proportions. Base-unit minimums of 40/50/60 remain fixed, and content can grow the section beyond its preferred height. |
 | Content Width Multiplier | Scales the initial content width of each view. Content remains constrained by its surrounding layout. |
 | Container Padding Multiplier | Scales built-in container padding, including inherited inset scaling. Default-view content padding is enabled by Content Background. |
 | Content Element Whitespace Multiplier | Scales spacing between content elements, including text and action buttons. |

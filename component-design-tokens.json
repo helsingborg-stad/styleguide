@@ -1960,7 +1960,7 @@
           {
             "variable": "--height-multiplier",
             "label": "Height Multiplier",
-            "description": "Scales the initial height and media proportions for every size and view.",
+            "description": "Scales preferred viewport height and media proportions. Minimum height and content can make the Hero taller.",
             "type": "range",
             "default": "1",
             "min": 0.5,
