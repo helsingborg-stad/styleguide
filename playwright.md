@@ -121,6 +121,18 @@ When creating a new component customizer Playwright test:
 
 ## Running Tests
 
+Install the locked dependencies, build the assets, and install the matching browser before the first run:
+
+```bash
+npm ci
+npm run build
+npx playwright install chromium
+```
+
+Playwright requires a browser revision that matches its installed package version. Repeat the browser installation after updating Playwright. A missing browser causes every test to fail at launch, before any component assertions run.
+
+The standard test configuration starts the PHP server automatically when one is not already running.
+
 Run one component suite:
 
 ```bash
