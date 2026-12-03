@@ -45,7 +45,7 @@ export function init() {
 				const store = new StorageFactory().create(id, shouldPersistByDefault);
 				const clear = new Clear(store);
 				const messageRenderer = new MessageRenderer(messagesContainer, messagesScrollContainer);
-				const infoRenderer = new InfoRenderer(messagesContainer);
+				const infoRenderer = new InfoRenderer(messagesContainer, messagesScrollContainer);
 				const pendingMessageManager = new PendingMessageManager(messageFactory);
 				const messageHandler = new MessageHandler(chatContainer as HTMLElement, messageFactory, store, messageRenderer, pendingMessageManager);
 				const pendingMessageHandler = new PendingMessageHandler(chatContainer as HTMLElement, pendingMessageManager, messageRenderer, store);
