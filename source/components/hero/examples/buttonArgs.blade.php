@@ -6,6 +6,6 @@
     "byline" => "This is a byline",
     "paragraph" => "Aenean lacinia bibendum nulla sed consectetur. Aenean lacinia bibendum nulla sed consectetur. Donec ullamcorper nulla non metus auctor fringilla.",
     "contentBackgroundColor" => "#FFFFFF",
-    "buttonArgs" => ["href" => "#", "text" => "Button", "color" => "primary", "classList" => ["u-margin__top--2"]]
+    "buttonArgs" => ["href" => "#", "text" => "Button", "color" => "primary"]
 ])
 @endhero
