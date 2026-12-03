@@ -9,10 +9,10 @@ $_: "c-tabs";
 
     &__header {
         display: flex;
-        align-items: center;
+        align-items: stretch;
         border-bottom: tokens.getCalculatedValue($_, "border-width", 1) solid tokens.getRawValue($_, "color--surface-border");
         overflow-x: auto;
-        height: tokens.getCalculatedValue($_, "base", 7);
+        min-height: tokens.getCalculatedValue($_, "base", 7);
     }
 
     &__button[data-component="button"] {
@@ -23,7 +23,6 @@ $_: "c-tabs";
         text-align: center;
         color: inherit;
         border-bottom: 3px solid transparent;
-        height: 100%;
 
         @media (hover: hover) and (pointer: fine) {
 
