@@ -432,7 +432,6 @@ $_: "c-footer";
                 position: relative;
                 margin: 0;
                 padding: #{tokens.getCalculatedValue($_, "space")} #{tokens.getCalculatedValue($_, "space", 5)} #{tokens.getCalculatedValue($_, "space")} 0;
-                line-height: 1;
 
                 &:before {
                     content: "";
