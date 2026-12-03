@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "48aff9a84465c399a748c5c70005d7f7",
+    "content-hash": "2fb88b3d162326edeae01341e5d55c62",
     "packages": [
         {
             "name": "brick/math",
@@ -386,8 +386,7 @@
                 "issues": "https://github.com/helsingborg-stad/component-library/issues",
                 "source": "https://github.com/helsingborg-stad/component-library/tree/5.50.1"
             },
-            "time": "2026-12-03T06:12:27+00:00",
-            "published-time": "2026-12-03T06:12:36+00:00"
+            "time": "2026-12-03T06:12:27+00:00"
         },
         {
             "name": "helsingborg-stad/material-design-icons-json-svg-font-reduced",
@@ -3815,12 +3814,12 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": [],
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
         "php": "^8.2"
     },
-    "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "platform-dev": [],
+    "plugin-api-version": "2.6.0"
 }
