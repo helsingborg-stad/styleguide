@@ -179,7 +179,11 @@ test.describe('Hero – design panel rendered effects', () => {
 				bodyBounds = (await root.locator('.c-hero__body').boundingBox())!;
 			expect(bounds.height).toBeGreaterThan(viewportHeight);
 			expect(bodyBounds.y + bodyBounds.height).toBeLessThanOrEqual(bounds.y + bounds.height);
-			expect(await root.evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
+			// Scrollable overflow can include visual effects; verify the full content box
+			// stays inside the section rather than treating scrollHeight as text geometry.
+			const contentBounds = (await root.locator('.c-hero__content').boundingBox())!;
+			expect(contentBounds.y).toBeGreaterThanOrEqual(bounds.y);
+			expect(contentBounds.y + contentBounds.height).toBeLessThanOrEqual(bounds.y + bounds.height);
 		});
 	}
 	for (const { label, variable, size, width } of mediaCases) {
