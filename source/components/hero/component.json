@@ -209,7 +209,7 @@
 					"description": "Scales initial container padding while retaining responsive inset inheritance.",
 					"type": "range",
 					"default": "1",
-					"min": 0,
+					"min": 0.25,
 					"max": 3,
 					"step": 0.05,
 					"unit": ""
@@ -220,7 +220,7 @@
 					"description": "Scales the initial whitespace between content elements.",
 					"type": "range",
 					"default": "1",
-					"min": 0,
+					"min": 0.25,
 					"max": 3,
 					"step": 0.05,
 					"unit": ""
@@ -231,7 +231,7 @@
 					"description": "Scales the initial whitespace above and below content in each view.",
 					"type": "range",
 					"default": "1",
-					"min": 0,
+					"min": 0.25,
 					"max": 3,
 					"step": 0.05,
 					"unit": ""

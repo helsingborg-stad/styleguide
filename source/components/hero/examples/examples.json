@@ -7,6 +7,10 @@
         "heading": "Normal hero",
         "text": "Renders a normal hero area."
     },
+    "video": {
+        "heading": "Video hero",
+        "text": "Renders a hero with an autoplaying, muted video background and playback controls."
+    },
     "large": {
         "heading": "Large hero",
         "text": "Renders a large hero area."

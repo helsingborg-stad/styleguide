@@ -359,12 +359,25 @@ $_: "c-hero";
             opacity: 0.5;
         }
 
-        &.#{$_}--twoColumn .#{$_}__content .#{$_}__group {
-            flex: 0 0 calc(50% - calc(var(--o-grid-gap, 4) * var(--base, 8px)) * 0.5);
+        // Alignment values also name the column in which the text belongs.
+        // Center retains the balanced, text-first arrangement.
+        &.#{$_}--twoColumn .#{$_}__content {
+            display: grid;
+            grid-template-columns: [flex-start center] minmax(0, 1fr) [flex-end] minmax(0, 1fr);
+        }
+
+        &.#{$_}--twoColumn .#{$_}__content-container {
+            grid-column: var(--#{$_}--horizontal-alignment, var(--#{$_}--horizontal-default, flex-start));
+            grid-row: 1;
+            min-width: 0;
+        }
+
+        &.#{$_}--twoColumn .#{$_}__image-container {
+            grid-row: 1;
         }
 
         &.#{$_}--twoColumn .#{$_}__group-content {
-            align-items: var(--#{$_}--horizontal-alignment, var(--#{$_}--horizontal-default, flex-start));
+            align-items: stretch;
             justify-content: var(--#{$_}--vertical-alignment, var(--#{$_}--vertical-default, center));
             text-align: var(--#{$_}--text-alignment, var(--#{$_}--text-align-default, left));
         }
@@ -379,8 +392,6 @@ $_: "c-hero";
         .#{$_}__title > [data-component="typography"] {
             --inherit-font-size: calc(var(--#{$_}--title-size-multiplier, 1) * var(--#{$_}--font-size-title));
         }
-
-        color: inherit;
 
         .#{$_}__text {
             --inherit-inset-multiplier: var(--#{$_}--parent-inset-multiplier);

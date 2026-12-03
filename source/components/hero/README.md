@@ -30,7 +30,7 @@ Legacy `contentBackgroundColor` and `textColor` arguments supply fallback custom
 
 Content padding uses the shared inset `consume` and `responsive-resolve` mixins. Hero captures `--inherit-inset-multiplier` at its boundary and carries it to its content. Default-view padding scales at 350px and 500px container widths, with the larger inherited value taking precedence. CTA retains its built-in responsive padding and also consumes inherited inset scaling.
 
-Font sizes use shared typography defaults with local title, byline and body multipliers. Alignment controls apply above 744px; existing arguments supply defaults. Reduced-motion preferences disable text entrances and Ken Burns animation.
+Font sizes use shared typography defaults with local title, byline and body multipliers. Alignment controls apply above 744px; existing arguments supply defaults. In the two-column view, horizontal alignment places the text column on the left or right of the image (Center retains the balanced text-first layout). Vertical alignment positions the text stack within its column. Text elements stretch across the column so text alignment visibly aligns headings and body text. Reduced-motion preferences disable text entrances and Ken Burns animation.
 
 ## Tests
 

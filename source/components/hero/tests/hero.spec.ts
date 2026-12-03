@@ -110,6 +110,22 @@ test.describe('Hero – design panel rendered effects', () => {
 		expect(labels.map((l) => l.trim()).sort()).toEqual([...expectedLabels].sort());
 		expect(labels).toHaveLength(expectedLabels.length);
 	});
+	test('spacing multipliers have a minimum of 0.25 and retain positive rendered whitespace', async ({ page }) => {
+		await setControl(page, 'content-background-enabled', '1');
+		for (const [variable, selector, property] of [
+			['container-padding-multiplier', content, 'padding-top'],
+			['content-whitespace-multiplier', `${hero} .c-hero__body`, 'margin-top'],
+			['vertical-whitespace-multiplier', content, 'margin-bottom'],
+		]) {
+			await expect(row(page, variable).locator('input[type="range"]')).toHaveAttribute('min', '0.25');
+			await setControl(page, variable, '1');
+			const baseline = parseFloat(await computed(page.locator(selector).first(), property));
+			await setControl(page, variable, '0');
+			const minimum = parseFloat(await computed(page.locator(selector).first(), property));
+			expect(minimum).toBeGreaterThan(0);
+			expect(minimum).toBeCloseTo(baseline * 0.25, 1);
+		}
+	});
 	for (const [label, variable, selector, property, a, b] of cases) {
 		test(`${label} changes computed ${property}`, async ({ page }) => {
 			await setControl(page, 'content-background-enabled', '1');
@@ -154,6 +170,23 @@ test.describe('Hero – design panel rendered effects', () => {
 			await expect.poll(() => computed(target, property)).not.toBe(before);
 		});
 	}
+	test('CTA title and paragraph use the selected background swatch contrast', async ({ page }) => {
+		const root = page.locator('.c-hero--callToActions.c-hero--normal');
+		const title = root.locator('.c-hero__title [data-component="typography"]');
+		const paragraph = root.locator('.c-hero__body > [data-component="typography"]');
+		const options = row(page, 'color--alpha').locator('.db-swatch-select-option');
+		const count = await options.count();
+		expect(count).toBeGreaterThan(1);
+		for (let index = 0; index < count; index++) {
+			const option = options.nth(index);
+			const contrast = option.locator('.db-swatch-select-chip-contrast');
+			await expect(contrast).toHaveCount(1);
+			await option.click();
+			const expected = await paintedColor(contrast);
+			await expect.poll(() => paintedColor(title), `Title contrast for swatch ${index}`).toEqual(expected);
+			await expect.poll(() => paintedColor(paragraph), `Paragraph contrast for swatch ${index}`).toEqual(expected);
+		}
+	});
 	test('background swatch leaves the global overlay and boxed content colors unchanged', async ({ page }) => {
 		await setControl(page, 'content-background-enabled', '1');
 		const root = page.locator(hero).first(),
@@ -240,10 +273,7 @@ test.describe('Hero – design panel rendered effects', () => {
 			await changed(page, 'content-width-scale', `${selector} ${name === 'two-column' ? '.c-hero__content' : '.c-hero__text > .o-grid'}`, 'width', '0.5', '1');
 		});
 	}
-	for (const [label, variable, property, values, axis] of [
-		['horizontal', 'horizontal-alignment', 'align-items', ['flex-start', 'center', 'flex-end'], 'x'],
-		['vertical', 'vertical-alignment', 'justify-content', ['flex-start', 'center', 'flex-end'], 'y'],
-	] as const) {
+	for (const [label, variable, property, values, axis] of [['vertical', 'vertical-alignment', 'justify-content', ['flex-start', 'center', 'flex-end'], 'y']] as const) {
 		test(`multi-column ${label} alignment changes computed layout and text position`, async ({ page }) => {
 			const group = page.locator('.c-hero--twoColumn .c-hero__group-content');
 			// Short copy leaves measurable room in both axes within the real text column.
@@ -268,14 +298,45 @@ test.describe('Hero – design panel rendered effects', () => {
 			expect(positions[2]).toBeGreaterThan(positions[1] + 1);
 		});
 	}
-	test('multi-column text alignment reaches the rendered typography', async ({ page }) => {
+	test('multi-column horizontal alignment swaps the text and image columns', async ({ page }) => {
+		const root = page.locator('.c-hero--twoColumn');
+		const text = root.locator('.c-hero__content-container'),
+			image = root.locator('.c-hero__image-container');
+		for (const [value, textFirst] of [
+			['flex-start', true],
+			['flex-end', false],
+			['center', true],
+		] as const) {
+			await setControl(page, 'horizontal-alignment', value);
+			expect(await computed(text, 'grid-column-start')).toBe(value);
+			const textBox = (await text.boundingBox())!,
+				imageBox = (await image.boundingBox())!;
+			if (textFirst) expect(textBox.x + textBox.width).toBeLessThanOrEqual(imageBox.x);
+			else expect(imageBox.x + imageBox.width).toBeLessThanOrEqual(textBox.x);
+		}
+	});
+	test('multi-column text alignment visibly moves the title glyphs', async ({ page }) => {
 		const group = page.locator('.c-hero--twoColumn .c-hero__group-content');
-		const text = group.locator('[data-component="typography"]').first();
+		const title = group.locator('[data-component="typography"]').first();
+		await title.evaluate((e) => (e.textContent = 'Short title'));
+		const positions = [];
 		for (const value of ['left', 'center', 'right']) {
 			await setControl(page, 'text-alignment', value);
 			await expect(group).toHaveCSS('text-align', value);
-			await expect(text).toHaveCSS('text-align', value);
+			await expect(title).toHaveCSS('text-align', value);
+			const groupBox = (await group.boundingBox())!,
+				titleBox = (await title.boundingBox())!;
+			expect(titleBox.width).toBeCloseTo(groupBox.width, 0);
+			positions.push(
+				await title.evaluate((e) => {
+					const range = document.createRange();
+					range.selectNodeContents(e);
+					return range.getBoundingClientRect().x;
+				}),
+			);
 		}
+		expect(positions[1]).toBeGreaterThan(positions[0] + 1);
+		expect(positions[2]).toBeGreaterThan(positions[1] + 1);
 	});
 	test('shared element whitespace affects two-column text and call-to-action buttons', async ({ page }) => {
 		await changed(page, 'content-whitespace-multiplier', '.c-hero--twoColumn .c-hero__group-content', 'row-gap', '1', '2');
