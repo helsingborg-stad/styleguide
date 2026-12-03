@@ -342,16 +342,16 @@
         },
         {
             "name": "helsingborg-stad/component-library",
-            "version": "5.50.1",
+            "version": "5.50.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/component-library.git",
-                "reference": "d8851441867d12a534b6d754f81494f19926d7de"
+                "reference": "f27528717933de725db82787d4e01b63c13fca2b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/helsingborg-stad/component-library/zipball/d8851441867d12a534b6d754f81494f19926d7de",
-                "reference": "d8851441867d12a534b6d754f81494f19926d7de",
+                "url": "https://api.github.com/repos/helsingborg-stad/component-library/zipball/f27528717933de725db82787d4e01b63c13fca2b",
+                "reference": "f27528717933de725db82787d4e01b63c13fca2b",
                 "shasum": ""
             },
             "require": {
@@ -384,9 +384,9 @@
             "description": "A library of components for use in WordPress",
             "support": {
                 "issues": "https://github.com/helsingborg-stad/component-library/issues",
-                "source": "https://github.com/helsingborg-stad/component-library/tree/5.50.1"
+                "source": "https://github.com/helsingborg-stad/component-library/tree/5.50.3"
             },
-            "time": "2026-12-03T06:12:27+00:00"
+            "time": "2026-12-03T09:03:15+00:00"
         },
         {
             "name": "helsingborg-stad/material-design-icons-json-svg-font-reduced",

@@ -271,6 +271,7 @@ $container-width-md: 640px;
     }
 
     @mixin peek-styles {
+
         .c-slider__inner {
             --#{$_}--peek-width: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--peek-width-multiplier));
             --#{$_}--slide-width: max(0px, calc((100% - var(--#{$_}--columns) * var(--#{$_}--gap) - var(--#{$_}--peek-width)) / var(--#{$_}--columns)));
@@ -307,6 +308,7 @@ $container-width-md: 640px;
     }
 
     @container slider (max-width: #{$container-width-md - 1px}) {
+
         &.c-slider__peek:not(.c-slider__peek--always) {
             @include peek-styles;
 
