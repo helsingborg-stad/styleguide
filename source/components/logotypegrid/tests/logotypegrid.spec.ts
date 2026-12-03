@@ -12,6 +12,8 @@ test('logotype grids support manual and autoplay sliders without arrows', async 
 	await expect(sliders.locator('.c-slider__arrows')).toHaveCount(0);
 	await expect(manual.locator('.c-slider__autoslide-toggle')).toHaveCount(0);
 	await expect(autoplay.locator('.c-slider__autoslide-toggle')).toHaveAttribute('aria-label', 'Pause slider');
+	// The toggle is only revealed (and clickable) while the slider is hovered or focused.
+	await autoplay.hover();
 	await autoplay.locator('.c-slider__autoslide-toggle').click();
 	await expect(autoplay.locator('.c-slider__autoslide-toggle')).toHaveAttribute('aria-label', 'Play slider');
 	const track = manual.locator('[data-js-slider-track]');

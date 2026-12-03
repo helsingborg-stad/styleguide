@@ -158,7 +158,8 @@ test.describe('Logotype – design panel', () => {
 	});
 
 	test('masked example overlays the mask on the image', async ({ page }) => {
-		const logotype = page.locator('.markup-preview [data-logotype-maskable]').first();
+		// Every logotype with a src is maskable, so target the "masked" example explicitly.
+		const logotype = page.locator('.markup-preview [data-logotype-maskable]').filter({ has: page.locator('img[alt="Masked logotype"]') });
 		await expect(logotype).toBeVisible();
 
 		const layout = await logotype.evaluate((element) => {
