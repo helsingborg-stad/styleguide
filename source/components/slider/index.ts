@@ -171,6 +171,7 @@ export default class Slider {
         const { previous, next } = this.getNavigationButtons();
         const atStart = this.track.scrollLeft <= 1;
         const atEnd = this.track.scrollLeft >= this.track.scrollWidth - this.track.clientWidth - 1;
+        this.sliderElement.toggleAttribute('data-js-slider-at-end', atEnd && this.track.scrollWidth > this.track.clientWidth + 1);
         this.setButtonState(previous, atStart);
         this.setButtonState(next, atEnd);
 

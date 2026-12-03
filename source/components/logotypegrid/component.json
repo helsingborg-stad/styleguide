@@ -7,7 +7,7 @@
 	"description": "The Logotype Grid component provides a reusable pattern for logotypegrid in the interface.",
 	"tags": ["logotypegrid", "logotype", "grid", "component"],
 	"similarComponents": ["logotype", "footer"],
-	"requires": [],
+	"requires": ["slider"],
 	"requiredBy": [],
 	"icon": "apps"
 }
