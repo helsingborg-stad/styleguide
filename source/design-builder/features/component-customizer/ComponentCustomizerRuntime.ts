@@ -1819,7 +1819,10 @@ export class ComponentCustomizerRuntime {
 
 		for (const [currentVariable, currentDefaultValue] of Object.entries(defaultValues)) {
 			const nextValue = nextValues[currentVariable] ?? '';
-			const shouldRemoveOverride = !nextValue || (this.activeThemeMode === 'base' && !options.preserveMatchingDefault && nextValue === currentDefaultValue);
+			// Logotypes can have different per-instance mask defaults, so both choices
+			// must remain explicit when applied to a group of components.
+			const isLogotypeMask = componentName === 'logotype' && currentVariable === '--c-logotype--mask-enabled';
+			const shouldRemoveOverride = !nextValue || (this.activeThemeMode === 'base' && !options.preserveMatchingDefault && !isLogotypeMask && nextValue === currentDefaultValue);
 			if (shouldRemoveOverride) {
 				delete this.overrides[scopeKey][componentName][currentVariable];
 				this.removeVariable(componentName, scopeKey, currentVariable);

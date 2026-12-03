@@ -15,7 +15,7 @@
 					"label": "Masking",
 					"description": "Enables or disables logotype masking.",
 					"type": "select",
-					"default": "1",
+					"default": "0",
 					"options": [
 						{
 							"value": "0",
