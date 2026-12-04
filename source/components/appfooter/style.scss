@@ -32,6 +32,12 @@ $_: "c-appfooter";
         list-style: none;
     }
 
+    // List items get margins from the site's base styles; the tab bar must be exactly its height.
+    .#{$_}__list > li {
+        margin: 0;
+        padding: 0;
+    }
+
     .#{$_}__link {
         display: flex;
         flex-direction: column;
