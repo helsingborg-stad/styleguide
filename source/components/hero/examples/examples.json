@@ -19,9 +19,9 @@
         "heading": "Large hero (Without text)",
         "text": "Renders a large hero area, without text. Overlay should not be visible."
     },
-    "contentBackgroundColor": {
-        "heading": "With content background color",
-        "text": "Renders a hero with a background color for the content area."
+    "contentBackground": {
+        "heading": "With content container",
+        "text": "Enables a content container whose surface and contrast come from the selected Design palette."
     },
     "contentAlignment": {
         "heading": "Content alignment",

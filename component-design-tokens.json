@@ -1789,7 +1789,6 @@
       "font-size-500",
       "space",
       "color--alpha",
-      "shadow-color",
       "shadow-amount",
       "color--alpha-contrast",
       "color--primary-contrast",
@@ -2060,8 +2059,11 @@
             "label": "Corner Shape"
           },
           {
-            "token": "shadow-color",
-            "label": "Shadow Color"
+            "label": "Shadow Color",
+            "variable": "--shadow-palette",
+            "type": "color",
+            "default": "var(--color--alpha)",
+            "description": "Palette color used for content shadows."
           },
           {
             "token": "shadow-amount",

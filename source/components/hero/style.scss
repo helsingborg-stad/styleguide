@@ -144,7 +144,7 @@ $_: "c-hero";
         position: absolute;
         inset: 0;
         z-index: 1;
-        box-shadow: inset 0 0 20vh rgba(0, 0, 0, 0.2);
+        box-shadow: inset 0 0 20vh color-mix(in srgb, var(--color--alpha) 40%, transparent);
         opacity: calc(1 - var(--#{$_}--content-background-active));
     }
 
@@ -191,12 +191,12 @@ $_: "c-hero";
     @include insetMultiplier.responsive-resolve($_, $selector: ".#{$_}__content");
 
     &.#{$_}--overlay .#{$_}__content :is(.#{$_}__title, .#{$_}__byline, .#{$_}__meta, .#{$_}__body) {
-        text-shadow: 0 0 0.8rem rgb(0 0 0 / calc(0.4 * (1 - var(--#{$_}--content-background-active))));
+        text-shadow: 0 0 0.8rem color-mix(in srgb, var(--color--alpha) calc(80% * (1 - var(--#{$_}--content-background-active))), transparent);
     }
 
     &:not(.#{$_}--callToActions) .#{$_}__content {
-        background-color: color-mix(in srgb, var(--#{$_}--color--surface, var(--#{$_}--content-background-color, #{tokens.getDefaultRawValue($_, "color--surface")})) calc(var(--#{$_}--content-background-active) * 100%), transparent);
-        color: color-mix(in srgb, var(--#{$_}--color--surface-contrast, var(--#{$_}--content-text-color, #{tokens.getDefaultRawValue($_, "color--surface-contrast")})) calc(var(--#{$_}--content-background-active) * 100%), #{tokens.getRawValue($_, "color--alpha-contrast")});
+        background-color: color-mix(in srgb, var(--#{$_}--color--surface, #{tokens.getDefaultRawValue($_, "color--surface")}) calc(var(--#{$_}--content-background-active) * 100%), transparent);
+        color: color-mix(in srgb, var(--#{$_}--color--surface-contrast, #{tokens.getDefaultRawValue($_, "color--surface-contrast")}) calc(var(--#{$_}--content-background-active) * 100%), #{tokens.getRawValue($_, "color--alpha-contrast")});
         margin-block: calc(#{tokens.getRawValue($_, "base")} * 3 * var(--#{$_}--vertical-whitespace-multiplier, 1));
     }
 
@@ -210,7 +210,7 @@ $_: "c-hero";
     }
 
     .#{$_}__content {
-        filter: drop-shadow(0 calc(var(--base) * 0.5 * #{tokens.getRawValue($_, "shadow-amount")} * var(--#{$_}--shadow-active)) calc(#{tokens.getRawValue($_, "shadow-amount")} * var(--base) * 2 * var(--#{$_}--shadow-active)) #{tokens.getRawValue($_, "shadow-color")});
+        filter: drop-shadow(0 calc(var(--base) * 0.5 * #{tokens.getRawValue($_, "shadow-amount")} * var(--#{$_}--shadow-active)) calc(#{tokens.getRawValue($_, "shadow-amount")} * var(--base) * 2 * var(--#{$_}--shadow-active)) color-mix(in srgb, var(--#{$_}--shadow-palette, var(--color--alpha)) 20%, transparent));
     }
 
     .#{$_}__content--link {
@@ -300,17 +300,6 @@ $_: "c-hero";
         .#{$_}__group-image,
         .c-image__image {
             border-radius: inherit;
-        }
-
-        .#{$_}__background {
-            height: 100%;
-            width: 100%;
-            z-index: -1;
-            object-fit: cover;
-            position: absolute;
-            top: 0;
-            background-repeat: no-repeat;
-            background-size: cover;
         }
 
         .#{$_}__content {

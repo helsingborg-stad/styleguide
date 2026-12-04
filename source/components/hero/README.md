@@ -19,12 +19,12 @@ Size-specific dimensions and aspect ratios are implementation defaults, not sepa
 ## Colors and content containers
 
 - Background Color selects the Hero background and unboxed text contrast.
-- Content Container Color independently selects the boxed content surface and contrast, including containers configured by legacy arguments.
+- Content Container Color independently selects the boxed content surface and contrast, for enabled content containers.
 - The overlay always uses the global alpha color.
 - Content Background (`--c-hero--content-background-enabled`, 0/1) controls the content surface, contrast, inner padding and overlay visibility. The legacy `has-content-background-color` class supplies an on default; an explicit setting overrides it.
 - Rounded corners and shadows can be switched independently, and both are gated by the content background.
 
-Legacy `contentBackgroundColor` and `textColor` arguments supply fallback custom properties, so design settings can override them.
+Hero has no `background`, `contentBackgroundColor` or `textColor` color arguments and emits no inline color styles. The `contentBackground` argument is a boolean only. Background, content, text and shadow colors use palette references; the shadow control also uses palette swatches.
 
 ## Inheritance, typography and alignment
 
@@ -38,4 +38,4 @@ Font sizes use shared typography defaults with local title, byline and body mult
 
 ## Municipio migration
 
-Municipio upgrade 73 moves the former Hero Customizer settings into `tokens.component.__general__.hero`: text and content alignment, content surface and contrast, container enablement, shadows, rounded corners and image animation. Existing Design overrides and scoped values win. Literal custom colors are preserved. Legacy theme mods are removed only after the replacement is successfully saved; invalid stored design data or a failed save stops the upgrade for a retry.
+Municipio upgrade 73 moves the former Hero Customizer settings into `tokens.component.__general__.hero`: text and content alignment, content surface and contrast, container enablement, shadows, rounded corners and image animation. Existing Design overrides and scoped values win. Legacy colors are mapped to existing palette pairs, with contrast derived from the chosen pair. Upgrade 74 also normalizes colors already stored in every Hero scope and color scheme and removes retired literal fallback variables. Legacy theme mods are removed only after the replacement is successfully saved; invalid stored design data or a failed save stops the upgrade for a retry.

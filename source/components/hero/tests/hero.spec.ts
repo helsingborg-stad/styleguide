@@ -26,7 +26,7 @@ const colorCases = [
 	['Content Container Color', 'color--surface', content, 'background-color'],
 	['Background Color', 'color--alpha', hero, 'background-color'],
 	['Media Controls Color', 'color--primary', '.c-hero--small .c-hero__animation-pause-button', 'color'],
-	['Shadow Color', 'shadow-color', content, 'filter'],
+	['Shadow Color', 'shadow-palette', content, 'filter'],
 ] as const;
 const mediaCases = ['small', 'normal', 'large'].flatMap((size) => [
 	{ label: `${size[0].toUpperCase() + size.slice(1)} Compact Media Ratio`, variable: 'height-multiplier', size, width: 500 },
@@ -109,6 +109,7 @@ test.describe('Hero – design panel rendered effects', () => {
 		const labels = await page.locator('db-control-row .db-control-row-label-text').allTextContents();
 		expect(labels.map((l) => l.trim()).sort()).toEqual([...expectedLabels].sort());
 		expect(labels).toHaveLength(expectedLabels.length);
+		await expect(page.locator('.db-builder-customizer db-control-row input[type="color"]')).toHaveCount(0);
 	});
 	test('spacing multipliers have a minimum of 0.25 and retain positive rendered whitespace', async ({ page }) => {
 		await setControl(page, 'content-background-enabled', '1');
@@ -201,14 +202,8 @@ test.describe('Hero – design panel rendered effects', () => {
 			const before = await computed(target, property);
 			const control = row(page, variable);
 			const swatches = control.locator('.db-swatch-select-option[aria-selected="false"]');
-			if (await swatches.count()) await swatches.first().click();
-			else {
-				const input = control.locator('input[type="color"]');
-				await input.evaluate((e: HTMLInputElement) => {
-					e.value = '#ff00ff';
-					e.dispatchEvent(new Event('input', { bubbles: true }));
-				});
-			}
+			expect(await swatches.count()).toBeGreaterThan(0);
+			await swatches.first().click();
 			await expect.poll(() => computed(target, property)).not.toBe(before);
 		});
 	}
@@ -273,6 +268,18 @@ test.describe('Hero – design panel rendered effects', () => {
 			await expect.poll(() => paintedColor(paragraph), `Paragraph contrast for swatch ${index}`).toEqual(expected);
 		}
 	});
+	test('retired literal color fallback properties cannot change palette rendering', async ({ page }) => {
+		await setControl(page, 'content-background-enabled', '1');
+		const root = page.locator(hero).first(),
+			box = root.locator('.c-hero__content');
+		const before = [await computed(root, 'background-color'), await computed(box, 'background-color'), await paintedColor(box.locator('.c-hero__title')), await computed(box, 'filter')];
+		await root.evaluate((e) => {
+			e.style.setProperty('--c-hero--content-background-color', '#ff0000');
+			e.style.setProperty('--c-hero--content-text-color', '#00ff00');
+			e.style.setProperty('--c-hero--shadow-color', '#0000ff');
+		});
+		expect([await computed(root, 'background-color'), await computed(box, 'background-color'), await paintedColor(box.locator('.c-hero__title')), await computed(box, 'filter')]).toEqual(before);
+	});
 	test('background swatch leaves the global overlay and boxed content colors unchanged', async ({ page }) => {
 		await setControl(page, 'content-background-enabled', '1');
 		const root = page.locator(hero).first(),
@@ -288,7 +295,7 @@ test.describe('Hero – design panel rendered effects', () => {
 		await setControl(page, 'content-background-enabled', '0');
 		expect(await paintedColor(title)).toEqual(await paintedColor(root));
 	});
-	test('content swatch overrides legacy container colors without changing the hero background or overlay', async ({ page }) => {
+	test('content swatch colors enabled containers without changing the hero background or overlay', async ({ page }) => {
 		const root = page.locator('.c-hero--has-content-background-color').first(),
 			box = root.locator('.c-hero__content');
 		const before = [await computed(box, 'background-color'), await computed(root, 'background-color'), await computed(root.locator('.c-hero__overlay'), 'background-color')];
@@ -313,7 +320,7 @@ test.describe('Hero – design panel rendered effects', () => {
 		expect(parseFloat(await computed(target, 'margin-bottom'))).toBeGreaterThan(0);
 		await expect(page.locator(`${hero} .c-hero__overlay`).first()).toHaveCSS('opacity', '1');
 	});
-	test('background off overrides legacy content colors and padding', async ({ page }) => {
+	test('background off overrides the content container argument', async ({ page }) => {
 		const target = page.locator('.c-hero--has-content-background-color .c-hero__content').first();
 		await setControl(page, 'content-background-enabled', '1');
 		expect(parseFloat(await computed(target, 'padding-top'))).toBeGreaterThan(0);
