@@ -66,6 +66,66 @@
     "requiredBy": [],
     "icon": "expand_more"
   },
+  "appfooter": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "AppFooter",
+    "slug": "appfooter",
+    "tokens": [
+      "base",
+      "color--primary",
+      "color--secondary",
+      "color--surface",
+      "color--surface-contrast",
+      "color--surface-border",
+      "font-family-heading"
+    ],
+    "description": "The AppFooter component is the tab bar at the bottom of a site shown as an app: a row of tabs with an icon and a label.",
+    "tags": [
+      "appfooter",
+      "app",
+      "footer",
+      "tabs",
+      "component"
+    ],
+    "similarComponents": [
+      "footer",
+      "appheader",
+      "nav"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "tabs"
+  },
+  "appheader": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "AppHeader",
+    "slug": "appheader",
+    "tokens": [
+      "base",
+      "color--primary",
+      "color--primary-contrast",
+      "color--secondary",
+      "color--secondary-contrast",
+      "font-family-heading",
+      "font-size-300"
+    ],
+    "description": "The AppHeader component is the bar at the top of a site shown as an app: a title, an optional back button and room for actions such as share or favorite.",
+    "tags": [
+      "appheader",
+      "app",
+      "header",
+      "component"
+    ],
+    "similarComponents": [
+      "header",
+      "appfooter"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "web_asset"
+  },
   "avatar": {
     "$schema": "../../component-schema.json",
     "apiVersion": 1,

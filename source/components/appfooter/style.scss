@@ -1,0 +1,71 @@
+@use "../../sass/mixin/tokens";
+
+$_: "c-appfooter";
+
+@include tokens.create($_, getComponentTokens($_));
+
+// The tab bar at the bottom of a site shown as an app.
+// Fixed to the bottom, above the home indicator (safe area).
+.#{$_} {
+    --#{$_}--active: #{tokens.getRawValue($_, "color--secondary")};
+    --#{$_}--height: #{tokens.getCalculatedValue($_, "base", 9)};
+    --#{$_}--items: 4;
+
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid tokens.getRawValue($_, "color--surface-border");
+    background: tokens.getRawValue($_, "color--surface");
+
+    &.#{$_}--primary {
+        --#{$_}--active: #{tokens.getRawValue($_, "color--primary")};
+    }
+
+    .#{$_}__list {
+        display: grid;
+        grid-template-columns: repeat(var(--#{$_}--items), 1fr);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .#{$_}__link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: tokens.getCalculatedValue($_, "base", 0.5);
+        min-height: var(--#{$_}--height);
+        color: tokens.getRawValue($_, "color--surface-contrast");
+        font-family: tokens.getRawValue($_, "font-family-heading");
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-decoration: none;
+
+        &.is-active {
+            color: var(--#{$_}--active);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--#{$_}--active);
+            outline-offset: -4px;
+        }
+    }
+
+    // Icon only: the label stays for screen readers.
+    &.#{$_}--icon-only {
+        --#{$_}--height: #{tokens.getCalculatedValue($_, "base", 7)};
+
+        .#{$_}__label {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+    }
+}

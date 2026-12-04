@@ -1,0 +1,29 @@
+{
+  "$schema": "../../component-schema.json",
+  "apiVersion": 1,
+  "name": "AppHeader",
+  "slug": "appheader",
+  "tokens": [
+    "base",
+    "color--primary",
+    "color--primary-contrast",
+    "color--secondary",
+    "color--secondary-contrast",
+    "font-family-heading",
+    "font-size-300"
+  ],
+  "description": "The AppHeader component is the bar at the top of a site shown as an app: a title, an optional back button and room for actions such as share or favorite.",
+  "tags": [
+    "appheader",
+    "app",
+    "header",
+    "component"
+  ],
+  "similarComponents": [
+    "header",
+    "appfooter"
+  ],
+  "requires": [],
+  "requiredBy": [],
+  "icon": "web_asset"
+}

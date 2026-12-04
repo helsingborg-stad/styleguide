@@ -1,0 +1,77 @@
+@use "../../sass/mixin/tokens";
+
+$_: "c-appheader";
+
+@include tokens.create($_, getComponentTokens($_));
+
+// The bar at the top of a site shown as an app: [start actions] title [end actions].
+// Extends under the status bar of an installed web app (viewport-fit=cover).
+.#{$_} {
+    --#{$_}--background: #{tokens.getRawValue($_, "color--secondary")};
+    --#{$_}--color: #{tokens.getRawValue($_, "color--secondary-contrast")};
+    --#{$_}--height: #{tokens.getCalculatedValue($_, "base", 7)};
+    --#{$_}--button-size: #{tokens.getCalculatedValue($_, "base", 6)};
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: minmax(var(--#{$_}--height), 1fr) auto minmax(var(--#{$_}--height), 1fr);
+    align-items: center;
+    min-height: var(--#{$_}--height);
+    padding: env(safe-area-inset-top) tokens.getCalculatedValue($_, "base", 1) 0;
+    background: var(--#{$_}--background);
+    color: var(--#{$_}--color);
+
+    &.#{$_}--primary {
+        --#{$_}--background: #{tokens.getRawValue($_, "color--primary")};
+        --#{$_}--color: #{tokens.getRawValue($_, "color--primary-contrast")};
+    }
+
+    .#{$_}__start,
+    .#{$_}__end {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+    }
+
+    .#{$_}__end {
+        justify-content: flex-end;
+    }
+
+    .#{$_}__title {
+        overflow: hidden;
+        margin: 0;
+        font-family: tokens.getRawValue($_, "font-family-heading");
+        font-size: tokens.getRawValue($_, "font-size-300");
+        font-weight: 700;
+        text-align: center;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .#{$_}__button {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: var(--#{$_}--button-size);
+        height: var(--#{$_}--button-size);
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -4px;
+        }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+}
