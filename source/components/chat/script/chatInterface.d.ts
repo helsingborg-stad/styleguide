@@ -8,6 +8,7 @@ interface ChatInterface {
 	updateMessage(message: MessageInterface): void;
 	getElement(): HTMLElement;
 	getScrollContainer(): HTMLElement;
+	scrollToBottom(): void;
 	showTypingIndicator(label?: string): void;
 	hideTypingIndicator(): void;
 	isTypingIndicatorVisible(): boolean;
@@ -19,10 +20,10 @@ interface ChatInterface {
 	showFooter(): void;
 	hideFooter(): void;
 	isFooterVisible(): boolean;
-	addFooterContent(content: Node): Node;
+	addFooterContent(content: Node, options?: FooterContentOptions): Node;
 	removeFooterContent(content: Node): void;
 	clearFooterContent(): void;
-	setFooterContent(content: Node): void;
+	setFooterContent(content: Node, options?: FooterContentOptions): void;
 	getFooterContent(): string;
 	isFooterEmpty(): boolean;
 	disable(): void;

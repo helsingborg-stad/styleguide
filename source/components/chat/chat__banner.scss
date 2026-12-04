@@ -8,6 +8,7 @@ $token: "c-chat";
     --#{$_}--max-height: calc(#{tokens.getRawValue($token, "base")} * 20);
 
     display: block;
+    height: max-content;
     max-height: 0;
     overflow: hidden;
     color: var(--#{$_}--color);

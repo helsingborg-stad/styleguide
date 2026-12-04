@@ -1,5 +1,6 @@
 import type InfoHandler from './handler/infoHandler';
 import type MessageHandler from './handler/messageHandler';
+import { scrollToBottom } from './helper/scroll';
 
 class Chat implements ChatInterface {
 	constructor(
@@ -39,6 +40,14 @@ class Chat implements ChatInterface {
 
 	public getScrollContainer(): HTMLElement {
 		return this.messagesScrollContainer;
+	}
+
+	/**
+	 * Scrolls the message area to the bottom on the next animation frame,
+	 * so newly added or edited content is accounted for.
+	 */
+	public scrollToBottom(): void {
+		scrollToBottom(this.messagesScrollContainer);
 	}
 
 	public enableSend(): void {
@@ -85,8 +94,8 @@ class Chat implements ChatInterface {
 		return this.footer.isVisible();
 	}
 
-	public addFooterContent(content: Node): Node {
-		return this.footer.add(content);
+	public addFooterContent(content: Node, options?: FooterContentOptions): Node {
+		return this.footer.add(content, options);
 	}
 
 	public removeFooterContent(content: Node): void {
@@ -97,8 +106,8 @@ class Chat implements ChatInterface {
 		this.footer.clear();
 	}
 
-	public setFooterContent(content: Node): void {
-		this.footer.setContent(content);
+	public setFooterContent(content: Node, options?: FooterContentOptions): void {
+		this.footer.setContent(content, options);
 	}
 
 	public getFooterContent(): string {
