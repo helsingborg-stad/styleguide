@@ -66,6 +66,50 @@ describe('Footer', () => {
 		expect(footer.getContent()).toBe('');
 	});
 
+	it('does not reserve space by default', () => {
+		footer.add(document.createElement('span'));
+
+		expect(element.classList.contains('c-chat__footer--reserve-space')).toBe(false);
+	});
+
+	it('reserves space while content added with reserveSpace is in the footer', () => {
+		const floating = footer.add(document.createElement('span'));
+		const reserved = footer.add(document.createElement('div'), { reserveSpace: true });
+
+		expect(element.classList.contains('c-chat__footer--reserve-space')).toBe(true);
+
+		footer.remove(floating);
+		expect(element.classList.contains('c-chat__footer--reserve-space')).toBe(true);
+
+		footer.remove(reserved);
+		expect(element.classList.contains('c-chat__footer--reserve-space')).toBe(false);
+	});
+
+	it('stops reserving space when cleared', () => {
+		footer.add(document.createElement('div'), { reserveSpace: true });
+
+		footer.clear();
+
+		expect(element.classList.contains('c-chat__footer--reserve-space')).toBe(false);
+	});
+
+	it('uses the reserveSpace option of setContent', () => {
+		footer.setContent(document.createElement('div'), { reserveSpace: true });
+		expect(element.classList.contains('c-chat__footer--reserve-space')).toBe(true);
+
+		footer.setContent(document.createElement('div'));
+		expect(element.classList.contains('c-chat__footer--reserve-space')).toBe(false);
+	});
+
+	it('stops reserving space when reserved content was removed outside the footer API', () => {
+		const reserved = footer.add(document.createElement('div'), { reserveSpace: true });
+		(reserved as HTMLElement).remove();
+
+		footer.add(document.createElement('span'));
+
+		expect(element.classList.contains('c-chat__footer--reserve-space')).toBe(false);
+	});
+
 	it('replaces all content with setContent', () => {
 		footer.add(document.createElement('span'));
 		const replacement = document.createElement('strong');
