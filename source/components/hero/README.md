@@ -1,0 +1,41 @@
+# Hero
+
+Hero provides default image/video, two-column and call-to-action layouts. The default and two-column templates share `Hero.partials.text` in the component library.
+
+## Design settings
+
+The layout panel exposes five shared multipliers. Each defaults to **1**, preserving the initial appearance of each view:
+
+| Setting | Effect |
+| --- | --- |
+| Height Multiplier | Scales the preferred viewport height (small 40vh, normal 50vh, large 70vh) and CTA media proportions. Base-unit minimums of 40/50/60 remain fixed, and content can grow the section beyond its preferred height. |
+| Content Width Multiplier | Scales the initial content width of each view. Content remains constrained by its surrounding layout. |
+| Container Padding Multiplier | Scales built-in container padding, including inherited inset scaling. Default-view content padding is enabled by Content Background. |
+| Content Element Whitespace Multiplier | Scales spacing between content elements, including text and action buttons. |
+| Vertical Whitespace Multiplier | Scales outer content margins, two-column outer padding and CTA vertical whitespace. |
+
+Size-specific dimensions and aspect ratios are implementation defaults, not separate design controls. Shared base and spacing tokens remain dependencies without local controls. Layout multipliers use new variable names where the old settings represented absolute base-unit counts, so earlier overrides cannot accidentally produce extreme scaling.
+
+## Colors and content containers
+
+- Background Color selects the Hero background and unboxed text contrast.
+- Content Container Color independently selects the boxed content surface and contrast, including containers configured by legacy arguments.
+- The overlay always uses the global alpha color.
+- Content Background (`--c-hero--content-background-enabled`, 0/1) controls the content surface, contrast, inner padding and overlay visibility. The legacy `has-content-background-color` class supplies an on default; an explicit setting overrides it.
+- Rounded corners and shadows can be switched independently, and both are gated by the content background.
+
+Legacy `contentBackgroundColor` and `textColor` arguments supply fallback custom properties, so design settings can override them.
+
+## Inheritance, typography and alignment
+
+Content padding uses the shared inset `consume` and `responsive-resolve` mixins. Hero captures `--inherit-inset-multiplier` at its boundary and carries it to its content. Default-view padding scales at 350px and 500px container widths, with the larger inherited value taking precedence. CTA retains its built-in responsive padding and also consumes inherited inset scaling.
+
+Font sizes use shared typography defaults with local title, byline and body multipliers. Alignment controls apply above 744px; existing arguments supply defaults. In the two-column view, horizontal alignment places the text column on the left or right of the image (Center retains the balanced text-first layout). Vertical alignment positions the text stack within its column. Text elements stretch across the column so text alignment visibly aligns headings and body text. Image Animation selects None or Ken Burns, with live pause/resume controls in every view. Reduced-motion preferences disable text entrances and Ken Burns animation.
+
+## Tests
+
+`source/components/hero/tests/hero.spec.ts` checks the exact panel inventory, every control's computed rendering effect, multipliers across views, inset inheritance, color isolation, legacy defaults and reset behavior. Assertions measure computed styles and dimensions rather than custom-property strings.
+
+## Municipio migration
+
+Municipio upgrade 73 moves the former Hero Customizer settings into `tokens.component.__general__.hero`: text and content alignment, content surface and contrast, container enablement, shadows, rounded corners and image animation. Existing Design overrides and scoped values win. Literal custom colors are preserved. Legacy theme mods are removed only after the replacement is successfully saved; invalid stored design data or a failed save stops the upgrade for a retry.
