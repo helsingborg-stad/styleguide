@@ -20,8 +20,8 @@
         "text": "Renders a large hero area, without text. Overlay should not be visible."
     },
     "contentBackgroundColor": {
-        "heading": "With content background color",
-        "text": "Renders a hero with a background color for the content area."
+        "heading": "With content container",
+        "text": "Enables the content container using the boolean argument; colors come from the Design palette."
     },
     "contentAlignment": {
         "heading": "Content alignment",

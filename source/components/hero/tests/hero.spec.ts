@@ -2,6 +2,7 @@ import { expect, type Locator, type Page, test } from '@playwright/test';
 
 const hero = '.c-hero--default.c-hero--normal:not(.c-hero--stretch):not(.c-hero--has-content-background-color)';
 const content = `${hero} .c-hero__content`;
+const boxedHero = '#hero-content-container';
 const cases = [
 	['Title Size Multiplier', 'title-size-multiplier', `${hero} .c-hero__title`, 'font-size', '1', '1.5'],
 	['Byline Size Multiplier', 'byline-size-multiplier', `${hero} .c-hero__byline`, 'font-size', '1', '1.5'],
@@ -85,6 +86,7 @@ test.describe('Hero – design panel rendered effects', () => {
 		// use the actual PHP-rendered variant rather than a synthetic test component.
 		await page.route('**/components/hero', async (route) => {
 			const response = await route.fetch();
+			expect(response.status(), 'Hero documentation must render before fixture setup').toBe(200);
 			let body = await response.text();
 			const cta = body.match(/<section[^>]*class="[^"]*c-hero--callToActions[^"]*"[^>]*>[\s\S]*?<\/section>/)?.[0];
 			if (!cta) throw new Error('Missing PHP-rendered call-to-action fixture');
@@ -288,9 +290,21 @@ test.describe('Hero – design panel rendered effects', () => {
 		await setControl(page, 'content-background-enabled', '0');
 		expect(await paintedColor(title)).toEqual(await paintedColor(root));
 	});
-	test('content swatch overrides legacy container colors without changing the hero background or overlay', async ({ page }) => {
-		const root = page.locator('.c-hero--has-content-background-color').first(),
+	test('content-container example uses the boolean argument without inline colors', async ({ page }) => {
+		const root = page.locator(boxedHero),
 			box = root.locator('.c-hero__content');
+		await expect(root).toHaveCount(1);
+		await expect(root).toHaveClass(/c-hero--has-content-background-color/);
+		await expect(box).toBeAttached();
+		expect(parseFloat(await computed(box, 'padding-top'))).toBeGreaterThan(0);
+		expect(parseFloat(await computed(box, 'margin-bottom'))).toBeGreaterThan(0);
+		expect(await box.getAttribute('style')).toBeNull();
+	});
+	test('content swatch changes the enabled container without changing the hero background or overlay', async ({ page }) => {
+		const root = page.locator(boxedHero),
+			box = root.locator('.c-hero__content');
+		await expect(root).toHaveClass(/c-hero--has-content-background-color/);
+		await expect(box).toBeAttached();
 		const before = [await computed(box, 'background-color'), await computed(root, 'background-color'), await computed(root.locator('.c-hero__overlay'), 'background-color')];
 		await setControl(page, 'content-background-enabled', '1');
 		await row(page, 'color--surface').locator('.db-swatch-select-option[aria-selected="false"]').first().click();
@@ -313,8 +327,11 @@ test.describe('Hero – design panel rendered effects', () => {
 		expect(parseFloat(await computed(target, 'margin-bottom'))).toBeGreaterThan(0);
 		await expect(page.locator(`${hero} .c-hero__overlay`).first()).toHaveCSS('opacity', '1');
 	});
-	test('background off overrides legacy content colors and padding', async ({ page }) => {
-		const target = page.locator('.c-hero--has-content-background-color .c-hero__content').first();
+	test('background off overrides the contentBackground argument and removes padding', async ({ page }) => {
+		const root = page.locator(boxedHero);
+		await expect(root).toHaveClass(/c-hero--has-content-background-color/);
+		const target = root.locator('.c-hero__content');
+		await expect(target).toBeAttached();
 		await setControl(page, 'content-background-enabled', '1');
 		expect(parseFloat(await computed(target, 'padding-top'))).toBeGreaterThan(0);
 		await setControl(page, 'content-background-enabled', '0');

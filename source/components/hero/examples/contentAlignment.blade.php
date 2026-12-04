@@ -5,7 +5,7 @@
     "title" => "Donec ullamcorper nulla.",
     "byline" => "This is a byline",
     "paragraph" => "Aenean lacinia bibendum nulla sed consectetur. Aenean lacinia bibendum nulla sed consectetur. Donec ullamcorper nulla non metus auctor fringilla.",
-    "contentBackgroundColor" => "#FFFFFF",
+    "contentBackground" => true,
     "contentAlignmentHorizontal" => "center",
     "contentAlignmentVertical" => "center",
 ])
