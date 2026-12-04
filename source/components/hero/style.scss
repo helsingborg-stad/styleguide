@@ -13,6 +13,16 @@ $_: "c-hero";
 @include tokens.create($_, getComponentTokens($_), $emitDefaultTokenVariables: true);
 @include insetMultiplier.property();
 
+@property --inherit-margin-top {
+    syntax: "*";
+    inherits: false;
+}
+
+@property --inherit-margin-bottom {
+    syntax: "*";
+    inherits: false;
+}
+
 .#{$_} {
     --#{$_}--color-overlay: var(--color--alpha);
     --#{$_}--background-color: #{tokens.getRawValue($_, "color--alpha")};
