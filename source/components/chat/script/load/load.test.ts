@@ -14,6 +14,7 @@ describe('Load', () => {
 			updateMessage: jest.fn(),
 			getElement: jest.fn(),
 			getScrollContainer: jest.fn(),
+			scrollToBottom: jest.fn(),
 			showTypingIndicator: jest.fn(),
 			hideTypingIndicator: jest.fn(),
 			isTypingIndicatorVisible: jest.fn(),

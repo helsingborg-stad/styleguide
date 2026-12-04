@@ -8,6 +8,7 @@ interface ChatInterface {
 	updateMessage(message: MessageInterface): void;
 	getElement(): HTMLElement;
 	getScrollContainer(): HTMLElement;
+	scrollToBottom(): void;
 	showTypingIndicator(label?: string): void;
 	hideTypingIndicator(): void;
 	isTypingIndicatorVisible(): boolean;
