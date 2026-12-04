@@ -7,6 +7,9 @@ $token: "c-chat";
  * Floating footer: takes no space in the layout and overlays the bottom of
  * the message area, just above the input. Height 0 + flex-end makes the
  * content overflow upwards.
+ *
+ * With the --reserve-space modifier (content added with reserveSpace) the
+ * visible footer gets its natural height and pushes the input down instead.
  */
 .#{$_} {
     --#{$_}--color: #{tokens.getRawValue($token, "color--surface-contrast")};
@@ -33,6 +36,11 @@ $token: "c-chat";
     &.is-visible {
         opacity: 1;
         transform: translateY(0);
+
+        // Content added with reserveSpace pushes the input down instead of covering the messages.
+        &.#{$_}--reserve-space {
+            height: auto;
+        }
 
         > * {
             pointer-events: auto;

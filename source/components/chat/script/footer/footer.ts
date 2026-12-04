@@ -1,5 +1,7 @@
 class Footer implements FooterInterface {
 	private isVisibleClass = 'is-visible';
+	private reserveSpaceClass = 'c-chat__footer--reserve-space';
+	private reservedContent = new Set<Node>();
 
 	public constructor(private footerElement: HTMLElement) {}
 
@@ -23,8 +25,14 @@ class Footer implements FooterInterface {
 	 * Appends content to the footer.
 	 * Returns the added node, keep it to remove it later.
 	 */
-	public add(content: Node): Node {
+	public add(content: Node, options: FooterContentOptions = {}): Node {
 		this.getFooter().appendChild(content);
+
+		if (options.reserveSpace) {
+			this.reservedContent.add(content);
+		}
+
+		this.updateReserveSpace();
 
 		return content;
 	}
@@ -36,6 +44,9 @@ class Footer implements FooterInterface {
 		if (this.has(content)) {
 			this.getFooter().removeChild(content);
 		}
+
+		this.reservedContent.delete(content);
+		this.updateReserveSpace();
 	}
 
 	/**
@@ -43,6 +54,8 @@ class Footer implements FooterInterface {
 	 */
 	public clear(): void {
 		this.getFooter().replaceChildren();
+		this.reservedContent.clear();
+		this.updateReserveSpace();
 	}
 
 	public has(content: Node): boolean {
@@ -60,8 +73,28 @@ class Footer implements FooterInterface {
 	/**
 	 * Replaces all footer content with the given content.
 	 */
-	public setContent(content: Node): void {
+	public setContent(content: Node, options: FooterContentOptions = {}): void {
 		this.getFooter().replaceChildren(content);
+		this.reservedContent.clear();
+
+		if (options.reserveSpace) {
+			this.reservedContent.add(content);
+		}
+
+		this.updateReserveSpace();
+	}
+
+	/**
+	 * The footer takes up space in the layout while it holds content added with reserveSpace.
+	 */
+	private updateReserveSpace(): void {
+		this.reservedContent.forEach((content) => {
+			if (!this.has(content)) {
+				this.reservedContent.delete(content);
+			}
+		});
+
+		this.getFooter().classList.toggle(this.reserveSpaceClass, this.reservedContent.size > 0);
 	}
 }
 

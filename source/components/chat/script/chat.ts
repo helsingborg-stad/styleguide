@@ -94,8 +94,8 @@ class Chat implements ChatInterface {
 		return this.footer.isVisible();
 	}
 
-	public addFooterContent(content: Node): Node {
-		return this.footer.add(content);
+	public addFooterContent(content: Node, options?: FooterContentOptions): Node {
+		return this.footer.add(content, options);
 	}
 
 	public removeFooterContent(content: Node): void {
@@ -106,8 +106,8 @@ class Chat implements ChatInterface {
 		this.footer.clear();
 	}
 
-	public setFooterContent(content: Node): void {
-		this.footer.setContent(content);
+	public setFooterContent(content: Node, options?: FooterContentOptions): void {
+		this.footer.setContent(content, options);
 	}
 
 	public getFooterContent(): string {
