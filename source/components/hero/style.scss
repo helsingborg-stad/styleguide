@@ -25,6 +25,7 @@ $_: "c-hero";
 
 .#{$_} {
     --#{$_}--color-overlay: var(--color--alpha);
+    --#{$_}--unboxed-text-color: #{tokens.getRawValue($_, "color--alpha-contrast")};
     --#{$_}--background-color: #{tokens.getRawValue($_, "color--alpha")};
     --#{$_}--content-border-radius: #{tokens.getCalculatedValue($_, "border-radius")};
     --#{$_}--control-color: #{tokens.getRawValue($_, "color--primary")};
@@ -149,8 +150,13 @@ $_: "c-hero";
         --#{$_}--content-background-default: 1;
     }
 
+    // Overlay text follows the global overlay palette, independently of the hero background.
+    &.#{$_}--overlay:is(.#{$_}--image, .#{$_}--video) {
+        --#{$_}--unboxed-text-color: var(--color--alpha-contrast);
+    }
+
     /** Sub elements */
-    &.#{$_}--overlay .#{$_}__overlay {
+    &.#{$_}--overlay:is(.#{$_}--image, .#{$_}--video) .#{$_}__overlay {
         position: absolute;
         inset: 0;
         z-index: 1;
@@ -200,13 +206,13 @@ $_: "c-hero";
 
     @include insetMultiplier.responsive-resolve($_, $selector: ".#{$_}__content");
 
-    &.#{$_}--overlay .#{$_}__content :is(.#{$_}__title, .#{$_}__byline, .#{$_}__meta, .#{$_}__body) {
+    &.#{$_}--overlay:is(.#{$_}--image, .#{$_}--video) .#{$_}__content :is(.#{$_}__title, .#{$_}__byline, .#{$_}__meta, .#{$_}__body) {
         text-shadow: 0 0 0.8rem rgb(0 0 0 / calc(0.4 * (1 - var(--#{$_}--content-background-active))));
     }
 
     &:not(.#{$_}--callToActions) .#{$_}__content {
         background-color: color-mix(in srgb, var(--#{$_}--color--surface, var(--#{$_}--content-background-color, #{tokens.getDefaultRawValue($_, "color--surface")})) calc(var(--#{$_}--content-background-active) * 100%), transparent);
-        color: color-mix(in srgb, var(--#{$_}--color--surface-contrast, var(--#{$_}--content-text-color, #{tokens.getDefaultRawValue($_, "color--surface-contrast")})) calc(var(--#{$_}--content-background-active) * 100%), #{tokens.getRawValue($_, "color--alpha-contrast")});
+        color: color-mix(in srgb, var(--#{$_}--color--surface-contrast, var(--#{$_}--content-text-color, #{tokens.getDefaultRawValue($_, "color--surface-contrast")})) calc(var(--#{$_}--content-background-active) * 100%), var(--#{$_}--unboxed-text-color));
         margin-block: calc(#{tokens.getRawValue($_, "base")} * 3 * var(--#{$_}--vertical-whitespace-multiplier, 1));
     }
 
@@ -242,7 +248,7 @@ $_: "c-hero";
         animation: hero-slide-in var(--#{$_}--text-duration, 1s) var(--ease-out) both;
     }
 
-    &.#{$_}--overlay {
+    &.#{$_}--overlay:is(.#{$_}--image, .#{$_}--video) {
 
         .#{$_}__title,
         .#{$_}__byline,

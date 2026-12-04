@@ -18,9 +18,9 @@ Size-specific dimensions and aspect ratios are implementation defaults, not sepa
 
 ## Colors and content containers
 
-- Background Color selects the Hero background and unboxed text contrast.
+- Background Color selects the Hero background and unboxed text contrast when there is no background media overlay.
 - Content Container Color independently selects the boxed content surface and contrast, including containers configured by legacy arguments.
-- The overlay always uses the global alpha color.
+- Image/video overlays use the global alpha color and alpha contrast for unboxed text. The `c-hero--image` and `c-hero--video` modifiers indicate actual media; without media, no overlay is rendered. The “Hero without an image” example demonstrates background palette contrast.
 - Content Background (`--c-hero--content-background-enabled`, 0/1) controls the content surface, contrast, inner padding and overlay visibility. The legacy `has-content-background-color` class supplies an on default; an explicit setting overrides it.
 - Rounded corners and shadows can be switched independently, and both are gated by the content background.
 

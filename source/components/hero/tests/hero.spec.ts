@@ -275,6 +275,76 @@ test.describe('Hero – design panel rendered effects', () => {
 			await expect.poll(() => paintedColor(paragraph), `Paragraph contrast for swatch ${index}`).toEqual(expected);
 		}
 	});
+	test('hero without media uses background contrast and never renders an overlay', async ({ page }) => {
+		await setControl(page, 'content-background-enabled', '0');
+		const root = page.locator('#hero-without-image');
+		await expect(root).toBeAttached();
+		await expect(root).not.toHaveClass(/c-hero--(?:image|video|overlay)(?:\s|$)/);
+		await expect(root.locator('.c-hero__image, .c-hero__video, .c-hero__overlay')).toHaveCount(0);
+		const text = root.locator('.c-hero__title, .c-hero__byline, .c-hero__body');
+		await expect(text).toHaveCount(3);
+		// A deliberately different global overlay contrast must not color this text.
+		await root.evaluate((element: HTMLElement) => element.style.setProperty('--color--alpha-contrast', '#ff00ff'));
+		const options = row(page, 'color--alpha').locator('.db-swatch-select-option');
+		expect(await options.count()).toBeGreaterThan(1);
+		const backgrounds = new Set<string>();
+		for (let index = 0; index < await options.count(); index++) {
+			await options.nth(index).click();
+			backgrounds.add(await computed(root, 'background-color'));
+			const expected = await paintedColor(options.nth(index).locator('.db-swatch-select-chip-contrast'));
+			for (const element of await text.all()) {
+				await expect.poll(() => paintedColor(element)).toEqual(expected);
+			}
+		}
+		expect(backgrounds.size).toBeGreaterThan(1);
+		const before = await paintedColor(text.first());
+		// Older markup may still include the overlay class without a media modifier.
+		await root.evaluate((element) => element.classList.add('c-hero--overlay'));
+		expect(await paintedColor(text.first())).toEqual(before);
+		await expect(text.first()).toHaveCSS('text-shadow', 'none');
+	});
+	test('hero without media uses content-container contrast when enabled', async ({ page }) => {
+		await setControl(page, 'content-background-enabled', '1');
+		const root = page.locator('#hero-without-image');
+		const before = await computed(root, 'background-color');
+		const options = row(page, 'color--surface').locator('.db-swatch-select-option');
+		expect(await options.count()).toBeGreaterThan(1);
+		for (let index = 0; index < await options.count(); index++) {
+			await options.nth(index).click();
+			const expected = await paintedColor(options.nth(index).locator('.db-swatch-select-chip-contrast'));
+			for (const element of await root.locator('.c-hero__title, .c-hero__byline, .c-hero__body').all()) {
+				await expect.poll(() => paintedColor(element)).toEqual(expected);
+			}
+		}
+		expect(await computed(root, 'background-color')).toBe(before);
+		await expect(root.locator('.c-hero__overlay')).toHaveCount(0);
+	});
+	for (const media of ['image', 'video'] as const) {
+		test(`unboxed ${media} text follows the global overlay contrast for every background swatch`, async ({ page }) => {
+			await setControl(page, 'content-background-enabled', '0');
+			const root = media === 'image' ? page.locator(hero).first() : page.locator('.c-hero--video').first();
+			await expect(root).toHaveClass(/c-hero--overlay/);
+			await expect(root).toHaveClass(new RegExp(`c-hero--${media}(?:\\s|$)`));
+			await expect(root.locator(`.c-hero__${media}`)).toBeAttached();
+			const text = root.locator('.c-hero__content :is(.c-hero__title, .c-hero__byline, .c-hero__body)');
+			expect(await text.count()).toBeGreaterThanOrEqual(media === 'image' ? 3 : 2);
+			const options = row(page, 'color--alpha').locator('.db-swatch-select-option');
+			expect(await options.count()).toBeGreaterThan(1);
+			for (const lightOverlay of [false, true]) {
+				await root.evaluate((element: HTMLElement, light) => {
+					element.style.setProperty('--color--alpha', light ? 'rgb(255 255 255 / 80%)' : 'rgb(0 0 0 / 80%)');
+					element.style.setProperty('--color--alpha-contrast', light ? '#000000' : '#ffffff');
+				}, lightOverlay);
+				await expect(root.locator('.c-hero__overlay')).toHaveCSS('background-color', lightOverlay ? 'rgba(255, 255, 255, 0.8)' : 'rgba(0, 0, 0, 0.8)');
+				for (let index = 0; index < await options.count(); index++) {
+					await options.nth(index).click();
+					for (const element of await text.all()) {
+						await expect.poll(() => paintedColor(element)).toEqual(lightOverlay ? [0, 0, 0, 255] : [255, 255, 255, 255]);
+					}
+				}
+			}
+		});
+	}
 	test('background swatch leaves the global overlay and boxed content colors unchanged', async ({ page }) => {
 		await setControl(page, 'content-background-enabled', '1');
 		const root = page.locator(hero).first(),
@@ -287,8 +357,6 @@ test.describe('Hero – design panel rendered effects', () => {
 		expect(await computed(box, 'background-color')).toBe(before[1]);
 		expect(await computed(title, 'color')).toBe(before[2]);
 		expect(await computed(overlay, 'background-color')).toBe(before[3]);
-		await setControl(page, 'content-background-enabled', '0');
-		expect(await paintedColor(title)).toEqual(await paintedColor(root));
 	});
 	test('content-container example uses the boolean argument without inline colors', async ({ page }) => {
 		const root = page.locator(boxedHero),

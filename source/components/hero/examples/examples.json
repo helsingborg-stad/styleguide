@@ -11,6 +11,10 @@
         "heading": "Video hero",
         "text": "Renders a hero with an autoplaying, muted video background and playback controls."
     },
+    "withoutImage": {
+        "heading": "Hero without an image",
+        "text": "Uses the selected Background Color and its text contrast without an overlay. Content Background switches the text to the Content Container Color palette."
+    },
     "large": {
         "heading": "Large hero",
         "text": "Renders a large hero area."
