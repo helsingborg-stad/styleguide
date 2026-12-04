@@ -1824,7 +1824,7 @@ export class ComponentCustomizerRuntime {
 			const isLogotypeMask = componentName === 'logotype' && currentVariable === '--c-logotype--mask-enabled';
 			// Hero arguments also supply per-instance defaults through modifier classes.
 			// Keep explicit choices, even when they match the metadata's general default.
-			const isHeroInstanceDefault = componentName === 'hero' && ['content-background-enabled', 'rounded-enabled', 'shadow-enabled', 'horizontal-alignment', 'vertical-alignment', 'text-alignment'].some((name) => currentVariable === `--c-hero--${name}`);
+			const isHeroInstanceDefault = componentName === 'hero' && ['image-animation', 'content-background-enabled', 'rounded-enabled', 'shadow-enabled', 'horizontal-alignment', 'vertical-alignment', 'text-alignment'].some((name) => currentVariable === `--c-hero--${name}`);
 			const shouldRemoveOverride = !nextValue || (this.activeThemeMode === 'base' && !options.preserveMatchingDefault && !isLogotypeMask && !isHeroInstanceDefault && nextValue === currentDefaultValue);
 			if (shouldRemoveOverride) {
 				delete this.overrides[scopeKey][componentName][currentVariable];

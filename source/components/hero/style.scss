@@ -103,15 +103,21 @@ $_: "c-hero";
     }
 
     &.#{$_}--animation-type-kenny {
-        .#{$_}__image {
-            @include ken-burns.ken-burns();
-        }
+        --#{$_}--image-animation-default: ken-burns-animation 40s ease infinite;
+    }
 
-        @media (prefers-reduced-motion: reduce) {
-            .#{$_}__image {
-                animation: none;
-            }
-        }
+    .#{$_}__image,
+    .#{$_}__group-image {
+        animation: var(--#{$_}--image-animation, var(--#{$_}--image-animation-default, none));
+    }
+
+    .#{$_}__image.is-paused,
+    .#{$_}__group-image.is-paused {
+        animation-play-state: paused;
+    }
+
+    .#{$_}__controls[hidden] {
+        display: none;
     }
 
     // A preferred viewport height is a floor, never a cap on content.
@@ -450,6 +456,11 @@ $_: "c-hero";
     }
     @media (prefers-reduced-motion: reduce) {
         .#{$_}__title, .#{$_}__byline, .#{$_}__meta, .#{$_}__body {
+            animation: none;
+        }
+
+        .#{$_}__image,
+        .#{$_}__group-image {
             animation: none;
         }
     }

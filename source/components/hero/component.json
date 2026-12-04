@@ -322,6 +322,22 @@
 					"max": 2000,
 					"unit": "ms",
 					"step": 50
+				},
+				{
+					"variable": "--image-animation",
+					"label": "Image Animation",
+					"type": "select",
+					"default": "none",
+					"options": [
+						{
+							"value": "none",
+							"label": "None"
+						},
+						{
+							"value": "ken-burns-animation 40s ease infinite",
+							"label": "Ken Burns"
+						}
+					]
 				}
 			]
 		}

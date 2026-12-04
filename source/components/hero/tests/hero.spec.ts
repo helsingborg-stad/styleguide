@@ -33,7 +33,7 @@ const mediaCases = ['small', 'normal', 'large'].flatMap((size) => [
 	{ label: `${size[0].toUpperCase() + size.slice(1)} Wide Media Ratio`, variable: 'height-multiplier', size, width: 1000 },
 ]);
 const proportions = ['small', 'normal', 'large'].map((size) => ({ label: `${size[0].toUpperCase() + size.slice(1)} Preferred Height`, size }));
-const expectedLabels = [...cases.map((c) => c[0]), ...colorCases.map((c) => c[0]), 'Content Background'];
+const expectedLabels = [...cases.map((c) => c[0]), ...colorCases.map((c) => c[0]), 'Content Background', 'Image Animation'];
 
 function row(page: Page, variable: string): Locator {
 	return page.locator(`db-control-row[data-variable="--c-hero--${variable}"]`);
@@ -210,6 +210,50 @@ test.describe('Hero – design panel rendered effects', () => {
 				});
 			}
 			await expect.poll(() => computed(target, property)).not.toBe(before);
+		});
+	}
+	test('image animation changes rendered motion and supports pause, off and reduced motion', async ({ page }) => {
+		const root = page.locator(hero).first(),
+			image = root.locator('.c-hero__image');
+		const control = root.locator('.c-hero__controls');
+		// Keep playback controls clear of the floating Design panel.
+		await root.evaluate((e) => (e.style.width = '600px'));
+		await expect(image).toHaveCSS('animation-name', 'none');
+		await expect(control).toBeHidden();
+		await setControl(page, 'image-animation', 'ken-burns-animation 40s ease infinite');
+		await expect(image).toHaveCSS('animation-name', 'ken-burns-animation');
+		await expect(image).toHaveCSS('animation-duration', '40s');
+		await root.hover();
+		await control.click();
+		await expect(image).toHaveCSS('animation-play-state', 'paused');
+		await control.click();
+		await expect(image).toHaveCSS('animation-play-state', 'running');
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await expect(image).toHaveCSS('animation-name', 'none');
+		await expect(control).toBeHidden();
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await setControl(page, 'image-animation', 'none');
+		await expect(image).toHaveCSS('animation-name', 'none');
+		await expect(control).toBeHidden();
+	});
+	for (const [name, selector, imageSelector] of [
+		['two-column', '.c-hero--twoColumn', '.c-hero__group-image'],
+		['call-to-action', '.c-hero--callToActions.c-hero--normal', '.c-hero__image'],
+	]) {
+		test(`image animation also affects ${name} media`, async ({ page }) => {
+			const root = page.locator(selector),
+				image = root.locator(imageSelector);
+			await root.evaluate((e) => (e.style.width = '600px'));
+			await setControl(page, 'image-animation', 'ken-burns-animation 40s ease infinite');
+			await expect(image).toHaveCSS('animation-name', 'ken-burns-animation');
+			const before = await computed(image, 'transform');
+			await image.evaluate((e) => {
+				e.getAnimations()[0].currentTime = 20000;
+			});
+			expect(await computed(image, 'transform')).not.toBe(before);
+			await root.hover();
+			await root.locator('.c-hero__controls').click();
+			await expect(image).toHaveCSS('animation-play-state', 'paused');
 		});
 	}
 	test('CTA title and paragraph use the selected background swatch contrast', async ({ page }) => {

@@ -30,8 +30,12 @@ Legacy `contentBackgroundColor` and `textColor` arguments supply fallback custom
 
 Content padding uses the shared inset `consume` and `responsive-resolve` mixins. Hero captures `--inherit-inset-multiplier` at its boundary and carries it to its content. Default-view padding scales at 350px and 500px container widths, with the larger inherited value taking precedence. CTA retains its built-in responsive padding and also consumes inherited inset scaling.
 
-Font sizes use shared typography defaults with local title, byline and body multipliers. Alignment controls apply above 744px; existing arguments supply defaults. In the two-column view, horizontal alignment places the text column on the left or right of the image (Center retains the balanced text-first layout). Vertical alignment positions the text stack within its column. Text elements stretch across the column so text alignment visibly aligns headings and body text. Reduced-motion preferences disable text entrances and Ken Burns animation.
+Font sizes use shared typography defaults with local title, byline and body multipliers. Alignment controls apply above 744px; existing arguments supply defaults. In the two-column view, horizontal alignment places the text column on the left or right of the image (Center retains the balanced text-first layout). Vertical alignment positions the text stack within its column. Text elements stretch across the column so text alignment visibly aligns headings and body text. Image Animation selects None or Ken Burns, with live pause/resume controls in every view. Reduced-motion preferences disable text entrances and Ken Burns animation.
 
 ## Tests
 
 `source/components/hero/tests/hero.spec.ts` checks the exact panel inventory, every control's computed rendering effect, multipliers across views, inset inheritance, color isolation, legacy defaults and reset behavior. Assertions measure computed styles and dimensions rather than custom-property strings.
+
+## Municipio migration
+
+Municipio upgrade 73 moves the former Hero Customizer settings into `tokens.component.__general__.hero`: text and content alignment, content surface and contrast, container enablement, shadows, rounded corners and image animation. Existing Design overrides and scoped values win. Literal custom colors are preserved. Legacy theme mods are removed only after the replacement is successfully saved; invalid stored design data or a failed save stops the upgrade for a retry.
