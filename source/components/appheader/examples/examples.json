@@ -7,6 +7,6 @@
     "with-actions": {
         "grid": "",
         "heading": "AppHeader - Back button and actions",
-        "text": "With a back button and actions (share, favorite) in the end slot, in the primary colour."
+        "text": "With a back button and actions (share, favorite) in the after slot, as basic buttons that inherit the bar colour, in the primary colour."
     }
 }

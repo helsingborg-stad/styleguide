@@ -4,13 +4,11 @@
   "name": "AppHeader",
   "slug": "appheader",
   "tokens": [
-    "base",
+    "space",
     "color--primary",
     "color--primary-contrast",
     "color--secondary",
-    "color--secondary-contrast",
-    "font-family-heading",
-    "font-size-300"
+    "color--secondary-contrast"
   ],
   "description": "The AppHeader component is the bar at the top of a site shown as an app: a title, an optional back button and room for actions such as share or favorite.",
   "tags": [
@@ -23,7 +21,10 @@
     "header",
     "appfooter"
   ],
-  "requires": [],
+  "requires": [
+    "button",
+    "typography"
+  ],
   "requiredBy": [],
   "icon": "web_asset"
 }

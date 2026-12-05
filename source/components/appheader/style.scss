@@ -4,22 +4,23 @@ $_: "c-appheader";
 
 @include tokens.create($_, getComponentTokens($_));
 
-// The bar at the top of a site shown as an app: [start actions] title [end actions].
+// The bar at the top of a site shown as an app: [back button + before] title [after].
 // Extends under the status bar of an installed web app (viewport-fit=cover).
+// Buttons are @button (basic, color inherit) and the title is @typography, so they bring their own styles.
 .#{$_} {
     --#{$_}--background: #{tokens.getRawValue($_, "color--secondary")};
     --#{$_}--color: #{tokens.getRawValue($_, "color--secondary-contrast")};
-    --#{$_}--height: #{tokens.getCalculatedValue($_, "base", 7)};
-    --#{$_}--button-size: #{tokens.getCalculatedValue($_, "base", 6)};
+    --#{$_}--height: #{tokens.getCalculatedValue($_, "space", 7)};
 
     position: sticky;
     top: 0;
     z-index: 100;
     display: grid;
-    grid-template-columns: minmax(var(--#{$_}--height), 1fr) auto minmax(var(--#{$_}--height), 1fr);
+    // The sides are as wide as their buttons; the title takes the rest and is cut when it is too long.
+    grid-template-columns: minmax(var(--#{$_}--height), max-content) minmax(0, 1fr) minmax(var(--#{$_}--height), max-content);
     align-items: center;
     min-height: var(--#{$_}--height);
-    padding: env(safe-area-inset-top) tokens.getCalculatedValue($_, "base", 1) 0;
+    padding: env(safe-area-inset-top) tokens.getCalculatedValue($_, "space", 1) 0;
     background: var(--#{$_}--background);
     color: var(--#{$_}--color);
 
@@ -28,50 +29,24 @@ $_: "c-appheader";
         --#{$_}--color: #{tokens.getRawValue($_, "color--primary-contrast")};
     }
 
-    .#{$_}__start,
-    .#{$_}__end {
+    .#{$_}__before,
+    .#{$_}__after {
         display: flex;
         align-items: center;
         min-width: 0;
     }
 
-    .#{$_}__end {
+    .#{$_}__after {
         justify-content: flex-end;
     }
 
+    // One line, centered and cut with an ellipsis when it is too long.
     .#{$_}__title {
         overflow: hidden;
         margin: 0;
-        font-family: tokens.getRawValue($_, "font-family-heading");
-        font-size: tokens.getRawValue($_, "font-size-300");
-        font-weight: 700;
+        color: inherit;
         text-align: center;
         text-overflow: ellipsis;
         white-space: nowrap;
-    }
-
-    .#{$_}__button {
-        display: inline-flex;
-        flex: 0 0 auto;
-        align-items: center;
-        justify-content: center;
-        width: var(--#{$_}--button-size);
-        height: var(--#{$_}--button-size);
-        padding: 0;
-        border: 0;
-        border-radius: 50%;
-        background: transparent;
-        color: inherit;
-        text-decoration: none;
-        cursor: pointer;
-
-        &:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: -4px;
-        }
-
-        &[hidden] {
-            display: none;
-        }
     }
 }

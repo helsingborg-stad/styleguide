@@ -4,15 +4,18 @@
   "name": "AppFooter",
   "slug": "appfooter",
   "tokens": [
-    "base",
+    "space",
+    "border-width",
     "color--primary",
     "color--secondary",
     "color--surface",
     "color--surface-contrast",
     "color--surface-border",
-    "font-family-heading"
+    "font-family-heading",
+    "font-size-90",
+    "font-weight-bold"
   ],
-  "description": "The AppFooter component is the tab bar at the bottom of a site shown as an app: a row of tabs with an icon and a label.",
+  "description": "The AppFooter component is the tab bar at the bottom of a site shown as an app: a horizontal Nav with an icon and a label per menu item.",
   "tags": [
     "appfooter",
     "app",
@@ -25,7 +28,9 @@
     "appheader",
     "nav"
   ],
-  "requires": [],
+  "requires": [
+    "nav"
+  ],
   "requiredBy": [],
   "icon": "tabs"
 }

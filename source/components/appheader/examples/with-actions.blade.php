@@ -1,16 +1,25 @@
 @appHeader([
     'title' => 'Evenemang',
     'backHref' => '#',
+    'backLabel' => 'Back',
     'color' => 'primary',
 ])
-    @slot('end')
-        <button type="button" class="c-appheader__button" aria-label="Share">
-            @icon(['icon' => 'share', 'size' => 'md'])
-            @endicon
-        </button>
-        <button type="button" class="c-appheader__button" aria-label="Save as favorite">
-            @icon(['icon' => 'favorite', 'size' => 'md'])
-            @endicon
-        </button>
+    @slot('after')
+        @button([
+            'style' => 'basic',
+            'color' => 'inherit',
+            'icon' => 'share',
+            'text' => 'Share',
+            'classListText' => ['u-sr__only'],
+        ])
+        @endbutton
+        @button([
+            'style' => 'basic',
+            'color' => 'inherit',
+            'icon' => 'favorite',
+            'text' => 'Save as favorite',
+            'classListText' => ['u-sr__only'],
+        ])
+        @endbutton
     @endslot
 @endappHeader
