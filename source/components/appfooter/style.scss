@@ -28,13 +28,11 @@ $_: "c-appfooter";
     // The tab height is the Nav's own (height lg, or md with icon only). With icon only, the labels are
     // kept for screen readers (u-sr__only).
 
-    // One tab per item, as wide as its label, with the same space between the labels and at the edges, so
-    // that the bar is symmetric whatever the label lengths. Targets the Nav's own modifiers, so that the tab
-    // bar wins over the gap between items of a horizontal Nav.
+    // Equally wide tabs, so that the icons are evenly spaced and the bar is symmetric. Targets the Nav's own
+    // modifiers, so that the tab bar wins over the gap between items of a horizontal Nav.
     .#{$_}__nav.c-nav--horizontal.c-nav--depth-1 {
         display: grid;
-        grid-template-columns: repeat(var(--#{$_}--items), auto);
-        justify-content: space-between;
+        grid-template-columns: repeat(var(--#{$_}--items), minmax(0, 1fr));
         gap: 0;
         padding-inline: tokens.getCalculatedValue($_, "space", 1);
     }
@@ -53,11 +51,10 @@ $_: "c-appfooter";
         align-items: center;
         justify-content: center;
         gap: tokens.getCalculatedValue($_, "space", 0.5);
-        // Together with the bar's padding: the space at the edges, and a wider tap area for short labels.
-        padding: 0 tokens.getCalculatedValue($_, "space", 1);
+        padding: 0;
         color: tokens.getRawValue($_, "color--surface-contrast");
         font-family: tokens.getRawValue($_, "font-family-heading");
-        font-size: tokens.getRawValue($_, "font-size-90");
+        font-size: tokens.getRawValue($_, "font-size-80");
         font-weight: tokens.getRawValue($_, "font-weight-bold");
         text-decoration: none;
 
