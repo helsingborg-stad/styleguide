@@ -6,7 +6,7 @@ $_: "c-appfooter";
 @include tokens.create($_, getComponentTokens($_));
 
 // The tab bar at the bottom of a site shown as an app: a horizontal @nav with one tab per menu item.
-// Fixed to the bottom, above the home indicator (safe area).
+// Fixed to the bottom, with room for the home indicator (safe area).
 .#{$_} {
     --#{$_}--active: #{tokens.getRawValue($_, "color--secondary")};
     --#{$_}--items: 4;
@@ -16,7 +16,8 @@ $_: "c-appfooter";
     bottom: 0;
     left: 0;
     z-index: 100;
-    padding-bottom: env(safe-area-inset-bottom);
+    // The home indicator area is shared above and below the tabs, so they are centered in the bar.
+    padding-block: calc(env(safe-area-inset-bottom) / 2);
     border-top: tokens.getCalculatedValue($_, "border-width", 1) solid tokens.getRawValue($_, "color--surface-border");
     background: tokens.getRawValue($_, "color--surface");
 
