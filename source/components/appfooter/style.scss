@@ -27,8 +27,9 @@ $_: "c-appfooter";
     // The tab height is the Nav's own (height lg, or md with icon only). With icon only, the labels are
     // kept for screen readers (u-sr__only).
 
-    // One tab per item, equally wide.
-    .#{$_}__nav {
+    // One tab per item, equally wide. Targets the Nav's own modifiers, so that the tab bar wins over the
+    // gap between items of a horizontal Nav.
+    .#{$_}__nav.c-nav--horizontal.c-nav--depth-1 {
         display: grid;
         grid-template-columns: repeat(var(--#{$_}--items), minmax(0, 1fr));
         gap: 0;
