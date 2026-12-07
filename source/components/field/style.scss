@@ -132,6 +132,12 @@ $fields: "input, input[type=" color"], input[type=" text"], input[type=" search"
             &[type="week"] {
                 background-image: none;
 
+                // iOS centers the value; align it like the other fields.
+
+                &::-webkit-date-and-time-value {
+                    text-align: start;
+                }
+
                 &::-webkit-calendar-picker-indicator {
                     opacity: 0;
                     width: 0;

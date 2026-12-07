@@ -12,7 +12,7 @@
     "color--surface-contrast",
     "color--surface-border",
     "font-family-heading",
-    "font-size-90",
+    "font-size-80",
     "font-weight-bold"
   ],
   "description": "The AppFooter component is the tab bar at the bottom of a site shown as an app: a horizontal Nav with an icon and a label per menu item.",
