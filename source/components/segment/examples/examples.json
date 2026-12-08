@@ -57,6 +57,6 @@
     },
     "compressed": {
         "heading": "Compressed Card Section",
-        "text": "Cards with --c-segment--compressed: 1 in a container named compressed-posts-list become compact rows when the container is narrower than sm (576px). Here the list is 375px wide."
+        "text": "Cards with --c-segment--compressed: 1 in a container named compressed-list become compact rows when the container is narrower than sm (576px). Here the list is 375px wide."
     }
 }

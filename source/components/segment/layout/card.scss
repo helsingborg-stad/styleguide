@@ -143,12 +143,12 @@ $_observe-breakpoint-md: 768px;
 }
 // Compressed: the card as a compact row, a small square image with the text beside it, so that more cards fit on a
 // narrow screen. Opt-in per card with --c-segment--compressed: 1, for cards in a container named
-// compressed-posts-list (e.g. a list of posts) that is narrower than sm. A card cannot query its own custom property,
+// compressed-list (e.g. a list of posts) that is narrower than sm. A card cannot query its own custom property,
 // so only its children are styled: the image is placed at the start and the content beside it.
 $_compressed-image: tokens.getCalculatedValue($c, "space", 14);
 $_compressed-gap: tokens.getCalculatedValue($c, "space", 2);
 
-@container compressed-posts-list (width < #{$_observe-breakpoint-sm}) {
+@container compressed-list (width < #{$_observe-breakpoint-sm}) {
     @container style(--#{$c}--compressed: 1) {
         // The same specificity as the card's own rules (.c-segment.c-segment--card), and after them.
         .#{$c}.#{$c}--card {
