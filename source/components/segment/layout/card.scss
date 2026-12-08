@@ -141,3 +141,63 @@ $_observe-breakpoint-md: 768px;
         min-height: initial;
     }
 }
+// Compressed: the card as a compact row, a small square image with the text beside it, so that more cards fit on a
+// narrow screen. Opt-in per card with --c-segment--compressed: 1, for cards in a container named
+// compressed-posts-list (e.g. a list of posts) that is narrower than sm. A card cannot query its own custom property,
+// so only its children are styled: the image is placed at the start and the content beside it.
+$_compressed-image: tokens.getCalculatedValue($c, "space", 14);
+$_compressed-gap: tokens.getCalculatedValue($c, "space", 2);
+
+@container compressed-posts-list (width < #{$_observe-breakpoint-sm}) {
+    @container style(--#{$c}--compressed: 1) {
+        .#{$c}--card {
+            > .#{$c}__image-container,
+            > .#{$c}__image {
+                position: absolute;
+                inset-block-start: 0;
+                inset-inline-start: 0;
+                width: $_compressed-image;
+            }
+
+            .#{$c}__image {
+                aspect-ratio: 1;
+            }
+
+            > .#{$c}__floating {
+                inset-block-start: tokens.getCalculatedValue($c, "space", 0.5);
+                inset-inline: tokens.getCalculatedValue($c, "space", 0.5) auto;
+            }
+
+            > .#{$c}__content {
+                margin: 0 0 0 calc(#{$_compressed-image} + #{$_compressed-gap});
+                min-height: $_compressed-image;
+                width: auto;
+            }
+
+            .#{$c}__content-card,
+            .#{$c}__content-card.c-card.c-card--flat {
+                border: 0;
+                background: none;
+                box-shadow: none;
+            }
+
+            .#{$c}__content-card .c-card__paint-container {
+                padding: 0;
+            }
+
+            // Headings at most two lines, with the base line height so that accents on a third line (Å) do not show.
+            .#{$c}__content :is(h1, h2, h3, h4, h5, h6) {
+                display: -webkit-box;
+                overflow: hidden;
+                line-height: tokens.getRawValue($c, "line-height-base");
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2;
+            }
+        }
+
+        .#{$c}--card.#{$c}--no-image > .#{$c}__content {
+            margin-inline-start: 0;
+            min-height: 0;
+        }
+    }
+}

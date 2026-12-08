@@ -54,5 +54,9 @@
     "tall-content": {
         "heading": "Split Section With Tall Content",
         "text": "Demonstrates a split segment where the content column becomes taller than the image, causing the image to stretch to full height."
+    },
+    "compressed": {
+        "heading": "Compressed Card Section",
+        "text": "Cards with --c-segment--compressed: 1 in a container named compressed-posts-list become compact rows when the container is narrower than sm (576px). Here the list is 375px wide."
     }
 }
