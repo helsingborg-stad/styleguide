@@ -150,7 +150,8 @@ $_compressed-gap: tokens.getCalculatedValue($c, "space", 2);
 
 @container compressed-posts-list (width < #{$_observe-breakpoint-sm}) {
     @container style(--#{$c}--compressed: 1) {
-        .#{$c}--card {
+        // The same specificity as the card's own rules (.c-segment.c-segment--card), and after them.
+        .#{$c}.#{$c}--card {
             > .#{$c}__image-container,
             > .#{$c}__image {
                 position: absolute;
@@ -195,7 +196,7 @@ $_compressed-gap: tokens.getCalculatedValue($c, "space", 2);
             }
         }
 
-        .#{$c}--card.#{$c}--no-image > .#{$c}__content {
+        .#{$c}.#{$c}--card.#{$c}--no-image > .#{$c}__content {
             margin-inline-start: 0;
             min-height: 0;
         }
