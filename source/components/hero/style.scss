@@ -13,8 +13,19 @@ $_: "c-hero";
 @include tokens.create($_, getComponentTokens($_), $emitDefaultTokenVariables: true);
 @include insetMultiplier.property();
 
+@property --inherit-margin-top {
+    syntax: "*";
+    inherits: false;
+}
+
+@property --inherit-margin-bottom {
+    syntax: "*";
+    inherits: false;
+}
+
 .#{$_} {
     --#{$_}--color-overlay: var(--color--alpha);
+    --#{$_}--unboxed-text-color: #{tokens.getRawValue($_, "color--alpha-contrast")};
     --#{$_}--background-color: #{tokens.getRawValue($_, "color--alpha")};
     --#{$_}--content-border-radius: #{tokens.getCalculatedValue($_, "border-radius")};
     --#{$_}--control-color: #{tokens.getRawValue($_, "color--primary")};
@@ -124,10 +135,8 @@ $_: "c-hero";
     // Each size also retains a base-unit minimum on short viewports.
     @each $size, $values in (small: (40, 40vh), normal: (50, 50vh), large: (60, 70vh)) {
         &.#{$_}--#{$size} {
-            min-height: max(
-                #{tokens.getCalculatedValue($_, "base", list.nth($values, 1))},
-                calc(#{list.nth($values, 2)} * var(--#{$_}--height-multiplier, 1))
-            );
+            min-height: max(#{tokens.getCalculatedValue($_, "base", list.nth($values, 1))},
+                calc(#{list.nth($values, 2)} * var(--#{$_}--height-multiplier, 1)));
         }
     }
 
@@ -139,8 +148,12 @@ $_: "c-hero";
         --#{$_}--content-background-default: 1;
     }
 
+    &.#{$_}--overlay:is(.#{$_}--image, .#{$_}--video) {
+        --#{$_}--unboxed-text-color: var(--color--alpha-contrast);
+    }
+
     /** Sub elements */
-    &.#{$_}--overlay .#{$_}__overlay {
+    &.#{$_}--overlay:is(.#{$_}--image, .#{$_}--video) .#{$_}__overlay {
         position: absolute;
         inset: 0;
         z-index: 1;
@@ -152,12 +165,29 @@ $_: "c-hero";
         align-self: flex-end;
     }
 
-    &.#{$_}--content-horizontal__center { --#{$_}--horizontal-default: center; }
-    &.#{$_}--content-horizontal__right { --#{$_}--horizontal-default: flex-end; }
-    &.#{$_}--content-vertical__top { --#{$_}--vertical-default: flex-start; }
-    &.#{$_}--content-vertical__center { --#{$_}--vertical-default: center; }
-    &.#{$_}--text-align__center { --#{$_}--text-align-default: center; }
-    &.#{$_}--text-align__right { --#{$_}--text-align-default: right; }
+    &.#{$_}--content-horizontal__center {
+        --#{$_}--horizontal-default: center;
+    }
+
+    &.#{$_}--content-horizontal__right {
+        --#{$_}--horizontal-default: flex-end;
+    }
+
+    &.#{$_}--content-vertical__top {
+        --#{$_}--vertical-default: flex-start;
+    }
+
+    &.#{$_}--content-vertical__center {
+        --#{$_}--vertical-default: center;
+    }
+
+    &.#{$_}--text-align__center {
+        --#{$_}--text-align-default: center;
+    }
+
+    &.#{$_}--text-align__right {
+        --#{$_}--text-align-default: right;
+    }
 
     @container hero (min-width: #{$containerWidthMd}) {
         .#{$_}__container {
@@ -182,26 +212,32 @@ $_: "c-hero";
         }
 
         > :nth-child(n + 2):not(.#{$_}__group),
-        .#{$_}__content--link > :nth-child(n + 2) {
-            --inherit-margin-top: #{calc(#{tokens.getRawValue($_, "space")} * var(--base) * 2 * var(--#{$_}--content-whitespace-multiplier, 1))};
-            margin-top: var(--inherit-margin-top);
+        .#{$_}__content--link> :nth-child(n + 2) {
+            --inherit-margin-top: calc(#{tokens.getRawValue($_, "space")} * var(--base) * 2 * var(--#{$_}--content-whitespace-multiplier, 1));
         }
+
+        margin-top: var(--inherit-margin-top);
     }
 
     @include insetMultiplier.responsive-resolve($_, $selector: ".#{$_}__content");
 
-    &.#{$_}--overlay .#{$_}__content :is(.#{$_}__title, .#{$_}__byline, .#{$_}__meta, .#{$_}__body) {
+    &.#{$_}--overlay:is(.#{$_}--image, .#{$_}--video) .#{$_}__content :is(.#{$_}__title, .#{$_}__byline, .#{$_}__meta, .#{$_}__body) {
         text-shadow: 0 0 0.8rem color-mix(in srgb, var(--color--alpha) calc(80% * (1 - var(--#{$_}--content-background-active))), transparent);
     }
 
     &:not(.#{$_}--callToActions) .#{$_}__content {
-        background-color: color-mix(in srgb, var(--#{$_}--color--surface, #{tokens.getDefaultRawValue($_, "color--surface")}) calc(var(--#{$_}--content-background-active) * 100%), transparent);
-        color: color-mix(in srgb, var(--#{$_}--color--surface-contrast, #{tokens.getDefaultRawValue($_, "color--surface-contrast")}) calc(var(--#{$_}--content-background-active) * 100%), #{tokens.getRawValue($_, "color--alpha-contrast")});
+        background-color: color-mix(in srgb, var(--#{$_}--color--surface, var(--#{$_}--content-background-color, #{tokens.getDefaultRawValue($_, "color--surface")})) calc(var(--#{$_}--content-background-active) * 100%), transparent);
+        color: color-mix(in srgb, var(--#{$_}--color--surface-contrast, var(--#{$_}--content-text-color, #{tokens.getDefaultRawValue($_, "color--surface-contrast")})) calc(var(--#{$_}--content-background-active) * 100%), var(--#{$_}--unboxed-text-color));
         margin-block: calc(#{tokens.getRawValue($_, "base")} * 3 * var(--#{$_}--vertical-whitespace-multiplier, 1));
     }
 
-    &.#{$_}--apply-rounded-corners { --#{$_}--rounded-default: 1; }
-    &.#{$_}--apply-shadows { --#{$_}--shadow-default: 1; }
+    &.#{$_}--apply-rounded-corners {
+        --#{$_}--rounded-default: 1;
+    }
+
+    &.#{$_}--apply-shadows {
+        --#{$_}--shadow-default: 1;
+    }
 
     .#{$_}__content {
         --#{$_}--shadow-active: calc(var(--#{$_}--shadow-enabled, var(--#{$_}--shadow-default, 0)) * var(--#{$_}--content-background-active));
@@ -217,7 +253,10 @@ $_: "c-hero";
         text-decoration: none;
     }
 
-    .#{$_}__title, .#{$_}__byline, .#{$_}__body, .#{$_}__meta {
+    .#{$_}__title,
+    .#{$_}__byline,
+    .#{$_}__body,
+    .#{$_}__meta {
         color: inherit;
     }
 
@@ -232,7 +271,7 @@ $_: "c-hero";
         animation: hero-slide-in var(--#{$_}--text-duration, 1s) var(--ease-out) both;
     }
 
-    &.#{$_}--overlay {
+    &.#{$_}--overlay:is(.#{$_}--image, .#{$_}--video) {
 
         .#{$_}__title,
         .#{$_}__byline,
@@ -358,7 +397,7 @@ $_: "c-hero";
             color: inherit;
         }
 
-        .#{$_}__title > [data-component="typography"] {
+        .#{$_}__title>[data-component="typography"] {
             --inherit-font-size: calc(var(--#{$_}--title-size-multiplier, 1) * var(--#{$_}--font-size-title));
         }
 
@@ -443,8 +482,13 @@ $_: "c-hero";
             }
         }
     }
+
     @media (prefers-reduced-motion: reduce) {
-        .#{$_}__title, .#{$_}__byline, .#{$_}__meta, .#{$_}__body {
+
+        .#{$_}__title,
+        .#{$_}__byline,
+        .#{$_}__meta,
+        .#{$_}__body {
             animation: none;
         }
 

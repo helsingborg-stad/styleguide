@@ -1,17 +1,17 @@
 import Banner from './script/banner/banner';
 import Chat from './script/chat';
 import Clear from './script/clear/clear';
+import Footer from './script/footer/footer';
 import InfoHandler from './script/handler/infoHandler';
 import MessageHandler from './script/handler/messageHandler';
-import PendingMessageHandler from './script/handler/pendingMessageHandler';
 import InfoFactory from './script/info/infoFactory';
 import InfoRenderer from './script/info/infoRenderer';
 import ChatInput from './script/input/chatInput';
 import Load from './script/load/load';
 import MessageFactory from './script/messages/messageFactory';
 import MessageRenderer from './script/messages/messageRenderer';
-import PendingMessageManager from './script/messages/pendingMessageManager';
 import StorageFactory from './script/storage/storageFactory';
+import TypingIndicator from './script/typing/typingIndicator';
 
 /**
  * Initializes all chat component instances on the page.
@@ -31,8 +31,9 @@ export function init() {
 				const sendButton = chatContainer.querySelector('[data-js-chat-send]') as HTMLInputElement | null;
 				const chatInfoTemplate = chatContainer.querySelector('[data-js-info-template]') as HTMLTemplateElement | null;
 				const bannerElement = chatContainer.querySelector('[data-js-chat-banner]') as HTMLElement | null;
+				const footerElement = chatContainer.querySelector('[data-js-chat-footer]') as HTMLElement | null;
 
-				if (!id || !messagesContainer || !messagesScrollContainer || !replyMessageTemplate || !userMessageTemplate || !chatInput || !sendButton || !chatInputContainer || !chatInfoTemplate || !bannerElement) {
+				if (!id || !messagesContainer || !messagesScrollContainer || !replyMessageTemplate || !userMessageTemplate || !chatInput || !sendButton || !chatInputContainer || !chatInfoTemplate || !bannerElement || !footerElement) {
 					console.error('Chat component initialization failed: Missing required attributes or elements.');
 					return;
 				}
@@ -45,14 +46,14 @@ export function init() {
 				const store = new StorageFactory().create(id, shouldPersistByDefault);
 				const clear = new Clear(store);
 				const messageRenderer = new MessageRenderer(messagesContainer, messagesScrollContainer);
-				const infoRenderer = new InfoRenderer(messagesContainer);
-				const pendingMessageManager = new PendingMessageManager(messageFactory);
-				const messageHandler = new MessageHandler(chatContainer as HTMLElement, messageFactory, store, messageRenderer, pendingMessageManager);
-				const pendingMessageHandler = new PendingMessageHandler(chatContainer as HTMLElement, pendingMessageManager, messageRenderer, store);
+				const infoRenderer = new InfoRenderer(messagesContainer, messagesScrollContainer);
+				const messageHandler = new MessageHandler(chatContainer as HTMLElement, messageFactory, store, messageRenderer);
 				const infoHandler = new InfoHandler(chatContainer as HTMLElement, infoFactory, infoRenderer, store);
 				const banner = new Banner(bannerElement);
+				const footer = new Footer(footerElement);
+				const typingIndicator = new TypingIndicator(chatContainer as HTMLElement, footer);
 
-				const chat = new Chat(chatContainer as HTMLElement, messagesScrollContainer as HTMLElement, input, clear, banner, messageHandler, pendingMessageHandler, infoHandler, shouldPersistByDefault);
+				const chat = new Chat(chatContainer as HTMLElement, messagesScrollContainer as HTMLElement, input, clear, banner, footer, messageHandler, typingIndicator, infoHandler, shouldPersistByDefault);
 
 				new Load(chat, store, messagesScrollContainer).load();
 				chat.init();

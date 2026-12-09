@@ -3,6 +3,8 @@
 @use "./chat__input";
 @use "./chat__info";
 @use "./chat__banner";
+@use "./chat__footer";
+@use "./chat__typing-indicator";
 
 $_: "c-chat";
 
@@ -30,6 +32,7 @@ $_: "c-chat";
         position: sticky;
         top: 0;
         display: flex;
+        height: max-content;
         gap: calc(tokens.getRawValue($_, "base") * 1.5);
         z-index: 1;
         padding: var(--#{$_}--section-padding-block) var(--#{$_}--section-padding-inline);

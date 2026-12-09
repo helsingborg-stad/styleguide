@@ -20,6 +20,11 @@
 
     document.addEventListener('chat:initialized', (e) => {
         const chat = e.detail;
+
+        if (chat.getElement().getAttribute('data-js-chat') !== 'example-chat') {
+            return;
+        }
+
         chat.setBannerContent("I'm a banner and will be removed in 5 seconds.");
         chat.showBanner();
 
@@ -39,11 +44,12 @@
 			}
 
             chat.disableSend();
-            const pendingMessage = chat.addPendingMessage();
+            chat.showTypingIndicator('Chatbot is typing');
             const responseToCome = getRandomResponse();
 
             setTimeout(() => {
-                chat.editMessage(responseToCome, pendingMessage);
+                chat.hideTypingIndicator();
+                chat.addMessage(responseToCome, true);
                 chat.enableSend();
             }, Math.random() * (2000 - 500) + 500);
 

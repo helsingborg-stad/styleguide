@@ -17,7 +17,6 @@ The layout panel exposes five shared multipliers. Each defaults to **1**, preser
 Size-specific dimensions and aspect ratios are implementation defaults, not separate design controls. Shared base and spacing tokens remain dependencies without local controls. Layout multipliers use new variable names where the old settings represented absolute base-unit counts, so earlier overrides cannot accidentally produce extreme scaling.
 
 ## Colors and content containers
-
 - Background Color selects the Hero background and unboxed text contrast.
 - Content Container Color independently selects the boxed content surface and contrast, for enabled content containers.
 - The overlay always uses the global alpha color.
@@ -37,5 +36,4 @@ Font sizes use shared typography defaults with local title, byline and body mult
 `source/components/hero/tests/hero.spec.ts` checks the exact panel inventory, every control's computed rendering effect, multipliers across views, inset inheritance, color isolation, legacy defaults and reset behavior. Assertions measure computed styles and dimensions rather than custom-property strings.
 
 ## Municipio migration
-
 Municipio upgrade 73 moves the former Hero Customizer settings into `tokens.component.__general__.hero`: text and content alignment, content surface and contrast, container enablement, shadows, rounded corners and image animation. Existing Design overrides and scoped values win. Legacy colors are mapped to existing palette pairs, with contrast derived from the chosen pair. Upgrade 74 also normalizes colors already stored in every Hero scope and color scheme and removes retired literal fallback variables. Legacy theme mods are removed only after the replacement is successfully saved; invalid stored design data or a failed save stops the upgrade for a retry.

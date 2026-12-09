@@ -1,4 +1,5 @@
 @hero([
+    "id" => "hero-content-container",
     "image" => "https://fastly.picsum.photos/id/1026/1500/1000.jpg?hmac=Jtdb98ZCenyIyfC6ENZwUMLCzTz7Yl2hZBmGW8TCfUI",
     "size" => "normal",
     "overlay" => "neutral",
