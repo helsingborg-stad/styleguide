@@ -80,7 +80,7 @@
       "color--surface-contrast",
       "color--surface-border",
       "font-family-heading",
-      "font-size-90",
+      "font-size-80",
       "font-weight-bold"
     ],
     "description": "The AppFooter component is the tab bar at the bottom of a site shown as an app: a horizontal Nav with an icon and a label per menu item.",
@@ -3010,7 +3010,8 @@
       "corner-shape",
       "color--alpha",
       "color--surface-contrast",
-      "color--alpha-contrast"
+      "color--alpha-contrast",
+      "line-height-base"
     ],
     "description": "The Segment component provides a reusable pattern for segment in the interface.",
     "tags": [
