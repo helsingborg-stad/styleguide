@@ -21,14 +21,14 @@ const cases = [
 	['Text Entrance Duration', 'text-duration', `${hero} .c-hero__title`, 'animation-duration', '500ms', '1500ms'],
 ] as const;
 const colorCases = [
-	['Surface', 'color--surface', content, 'background-color'],
-	['Alpha Color', 'color--alpha', hero, 'background-color'],
-	['Primary', 'color--primary', '.c-hero--small .c-hero__animation-pause-button', 'color'],
+	['Content Container Color', 'color--surface', content, 'background-color'],
+	['Background Color', 'color--alpha', hero, 'background-color'],
+	['Media Controls Color', 'color--primary', '.c-hero--small .c-hero__animation-pause-button', 'color'],
 ] as const;
 const panelCases = [
-	['Border Radius', 'border-radius', content, 'border-top-left-radius', '1', '3'],
+	['Corner Radius', 'border-radius', content, 'border-top-left-radius', '1', '3'],
 	['Corner Shape', 'corner-shape', content, 'corner-shape', 'round', 'bevel'],
-	['Drop Shadow Intensity', 'shadow-amount', content, 'filter', '0.5', '1.5'],
+	['Shadow Amount', 'shadow-amount', content, 'filter', '0.5', '1.5'],
 	['Size', 'space', `${hero} .c-hero__body`, 'margin-top', '1', '2'],
 ] as const;
 const mediaCases = ['small', 'normal', 'large'].flatMap((size) => [
@@ -36,7 +36,7 @@ const mediaCases = ['small', 'normal', 'large'].flatMap((size) => [
 	{ label: `${size[0].toUpperCase() + size.slice(1)} Wide Media Ratio`, variable: 'height-multiplier', size, width: 1000 },
 ]);
 const proportions = ['small', 'normal', 'large'].map((size) => ({ label: `${size[0].toUpperCase() + size.slice(1)} Preferred Height`, size }));
-const expectedLabels = [...panelCases, ...colorCases].map(([label]) => label).sort();
+const expectedLabels = [...[...panelCases, ...colorCases, ...cases].map(([label]) => label), 'Content Background', 'Image Animation'].sort();
 
 /** Apply a Hero override without requiring the customizer to expose it. */
 async function setHeroOverride(page: Page, variable: string, value: string) {
@@ -126,6 +126,17 @@ test.describe('Hero – rendered effects', () => {
 		const labels = page.locator('.db-builder-customizer db-control-row:visible .db-control-row-label-text');
 		await expect(labels).toHaveCount(expectedLabels.length);
 		expect((await labels.allTextContents()).map((label) => label.trim()).sort()).toEqual(expectedLabels);
+	});
+	test('alignment and content background controls change the hero', async ({ page }) => {
+		await openPanel(page);
+		const container = page.locator(`${hero} .c-hero__container`).first();
+		await setControl(page, 'horizontal-alignment', 'flex-end');
+		await expect(container).toHaveCSS('justify-content', 'flex-end');
+		const target = page.locator(content).first();
+		await setControl(page, 'content-background-enabled', '0');
+		const before = await computed(target, 'background-color');
+		await setControl(page, 'content-background-enabled', '1');
+		await expect.poll(() => computed(target, 'background-color')).not.toBe(before);
 	});
 	for (const [label, variable, selector, property, a, b] of panelCases) {
 		test(`${label} control changes computed ${property}`, async ({ page }) => {
