@@ -133,7 +133,6 @@ $fields: "input, input[type=" color"], input[type=" text"], input[type=" search"
                 background-image: none;
 
                 // iOS centers the value; align it like the other fields.
-
                 &::-webkit-date-and-time-value {
                     text-align: start;
                 }
