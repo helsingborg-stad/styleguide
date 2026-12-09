@@ -212,11 +212,10 @@ $_: "c-hero";
         }
 
         > :nth-child(n + 2):not(.#{$_}__group),
-        .#{$_}__content--link> :nth-child(n + 2) {
+        .#{$_}__content--link > :nth-child(n + 2) {
             --inherit-margin-top: calc(#{tokens.getRawValue($_, "space")} * var(--base) * 2 * var(--#{$_}--content-whitespace-multiplier, 1));
+            margin-top: var(--inherit-margin-top);
         }
-
-        margin-top: var(--inherit-margin-top);
     }
 
     @include insetMultiplier.responsive-resolve($_, $selector: ".#{$_}__content");
