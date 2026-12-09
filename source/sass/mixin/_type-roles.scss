@@ -1,0 +1,53 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+
+// Endpoints in CSS pixels at the reference root size of 16px.
+$roles: (
+    "h6": (16, 16),
+    "h5": (18, 18),
+    "h4": (20, 20),
+    "h3": (22, 26),
+    "h2": (24, 32),
+    "h1": (28, 44),
+    "display": (32, 56),
+    "brand-lockup": (18, 24),
+    "lead": (18, 18),
+    "small": (14, 14),
+    "eyebrow": (12, 12),
+);
+
+// Signed adjustment in reference pixels at Compact (-1) and Expressive (+1).
+// The offsets keep the H2-to-H1 jump twice the H3-to-H2 jump.
+$profile-offsets: ("h3": 1, "h2": 2, "h1": 4, "display": 6);
+
+@function size($role, $axis: null) {
+    $bounds: map.get($roles, $role);
+    $min: list.nth($bounds, 1);
+    $max: list.nth($bounds, 2);
+    $size: math.div($min, 16) * 1rem;
+
+    @if $axis != null and $min != $max {
+        $slope: math.div($max - $min, 960 - 320);
+        $intercept: math.div($min - $slope * 320, 16) * 1rem;
+        $size: clamp(#{$size}, #{$intercept} + #{$slope * 100}#{$axis}, #{math.div($max, 16) * 1rem});
+    }
+
+    $offset: map.get($profile-offsets, $role);
+    @if $offset == null {
+        @return $size;
+    }
+
+    // Existing saved ratios interpolate between the profiles. Ratios outside
+    // the profile range still work for numbered tokens and stop here at ±1.
+    $ratio: var(--font-size-scale-ratio, 1.25);
+    $compact: clamp(-1, (#{$ratio} - 1.25) / 0.125, 0);
+    $expressive: clamp(0, (#{$ratio} - 1.25) / 0.083, 1);
+    @return calc(#{$size} + #{math.div($offset, 16) * 1rem} * (#{$compact} + #{$expressive}));
+}
+
+@mixin roles($axis: null) {
+    @each $role, $bounds in $roles {
+        --type-size-#{$role}: #{size($role, $axis)};
+    }
+}

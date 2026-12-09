@@ -2,6 +2,8 @@
 
 This document explains how to use the `component-design-tokens.json` file to build a dynamic component customization UI.
 
+For the heading roles, fluid sizing rules, and compatibility with numbered font sizes, see [Responsive typography](docs/responsive-typography.md).
+
 ## Overview
 
 The design tokens JSON file provides a structured definition of all customizable CSS custom properties (design tokens) for each component. It includes:

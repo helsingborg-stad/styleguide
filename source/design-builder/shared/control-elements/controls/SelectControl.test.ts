@@ -50,6 +50,17 @@ describe('SelectControl', () => {
 		);
 	});
 
+	it('shows an existing value that is not among the preset options', () => {
+		const control = document.createElement('select-control');
+		control.setAttribute('options', JSON.stringify({ '1.125': 'Compact', '1.250': 'Balanced' }));
+		control.setAttribute('value', '1.200');
+		document.body.appendChild(control);
+
+		const select = control.querySelector('select') as HTMLSelectElement;
+		expect(select.value).toBe('1.200');
+		expect(select.selectedOptions[0].textContent).toBe('Custom (1.200)');
+	});
+
 	it('handles empty options gracefully', () => {
 		const selectControl = document.createElement('select-control');
 		document.body.appendChild(selectControl);

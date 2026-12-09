@@ -20,17 +20,16 @@
 				{
 					"variable": "--base-font-size",
 					"label": "Base Font Size",
-					"description": "Root font size. All typographic sizes derive from this.",
+					"description": "Reading size for body text and the base for legacy numbered sizes.",
 					"type": "select",
-					"default": "16px",
-					"unit": "px",
+					"default": "1rem",
 					"options": [
 						{
-							"value": "16px",
+							"value": "1rem",
 							"label": "Standard"
 						},
 						{
-							"value": "18px",
+							"value": "1.125rem",
 							"label": "Large"
 						}
 					]
@@ -231,29 +230,21 @@
 				{
 					"variable": "--font-size-scale-ratio",
 					"label": "Type Scale",
-					"description": "Multiplier that generates all font sizes from the base.",
+					"description": "Adjusts the contrast between larger headings. Body text stays the same size. Also controls legacy numbered sizes.",
 					"type": "select",
 					"default": "1.250",
 					"options": [
 						{
-							"value": "1.067",
-							"label": "Minor Second"
-						},
-						{
 							"value": "1.125",
-							"label": "Major Second"
-						},
-						{
-							"value": "1.200",
-							"label": "Minor Third"
+							"label": "Compact (1.125)"
 						},
 						{
 							"value": "1.250",
-							"label": "Major Third"
+							"label": "Balanced (1.250)"
 						},
 						{
 							"value": "1.333",
-							"label": "Perfect Fourth"
+							"label": "Expressive (1.333)"
 						}
 					]
 				},
@@ -505,7 +496,7 @@
 				{
 					"variable": "--font-size-200",
 					"label": "Font Size 200",
-					"description": "One step above base in the type scale. Equivalent to h6/subtitle.",
+					"description": "One step above base in the legacy type scale.",
 					"type": "range",
 					"default": "calc(var(--base-font-size) * pow(var(--font-size-scale-ratio), 1))",
 					"locked": true
@@ -513,7 +504,7 @@
 				{
 					"variable": "--font-size-300",
 					"label": "Font Size 300",
-					"description": "Two steps above base in the type scale. Equivalent to h5.",
+					"description": "Two steps above base in the legacy type scale.",
 					"type": "range",
 					"default": "calc(var(--base-font-size) * pow(var(--font-size-scale-ratio), 2))",
 					"locked": true
@@ -521,7 +512,7 @@
 				{
 					"variable": "--font-size-400",
 					"label": "Font Size 400",
-					"description": "Three steps above base in the type scale. Equivalent to h4.",
+					"description": "Three steps above base in the legacy type scale.",
 					"type": "range",
 					"default": "calc(var(--base-font-size) * pow(var(--font-size-scale-ratio), 3))",
 					"locked": true
@@ -529,7 +520,7 @@
 				{
 					"variable": "--font-size-500",
 					"label": "Font Size 500",
-					"description": "Four steps above base in the type scale. Equivalent to h3.",
+					"description": "Four steps above base in the legacy type scale.",
 					"type": "range",
 					"default": "calc(var(--base-font-size) * pow(var(--font-size-scale-ratio), 4))",
 					"locked": true
@@ -537,7 +528,7 @@
 				{
 					"variable": "--font-size-600",
 					"label": "Font Size 600",
-					"description": "Five steps above base in the type scale. Equivalent to h2.",
+					"description": "Five steps above base in the legacy type scale.",
 					"type": "range",
 					"default": "calc(var(--base-font-size) * pow(var(--font-size-scale-ratio), 5))",
 					"locked": true
@@ -545,7 +536,7 @@
 				{
 					"variable": "--font-size-700",
 					"label": "Font Size 700",
-					"description": "Six steps above base in the type scale. Equivalent to h1.",
+					"description": "Six steps above base in the legacy type scale.",
 					"type": "range",
 					"default": "calc(var(--base-font-size) * pow(var(--font-size-scale-ratio), 6))",
 					"locked": true
@@ -553,7 +544,7 @@
 				{
 					"variable": "--font-size-800",
 					"label": "Font Size 800",
-					"description": "Seven steps above base in the type scale. Larger than h1.",
+					"description": "Seven steps above base in the legacy type scale.",
 					"type": "range",
 					"default": "calc(var(--base-font-size) * pow(var(--font-size-scale-ratio), 7))",
 					"locked": true
