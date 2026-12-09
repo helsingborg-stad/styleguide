@@ -136,7 +136,7 @@ $_: "c-hero";
     @each $size, $values in (small: (40, 40vh), normal: (50, 50vh), large: (60, 70vh)) {
         &.#{$_}--#{$size} {
             min-height: max(#{tokens.getCalculatedValue($_, "base", list.nth($values, 1))},
-                calc(#{list.nth($values, 2)} * var(--#{$_}--height-multiplier, 1)));
+            calc(#{list.nth($values, 2)} * var(--#{$_}--height-multiplier, 1)));
         }
     }
 
