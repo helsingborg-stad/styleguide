@@ -27,7 +27,7 @@ const colorCases = [
 	['Content Container Color', 'color--surface', content, 'background-color'],
 	['Background Color', 'color--alpha', hero, 'background-color'],
 	['Media Controls Color', 'color--primary', '.c-hero--small .c-hero__animation-pause-button', 'color'],
-	['Shadow Color', 'shadow-color', content, 'filter'],
+	['Shadow Color', 'shadow-palette', content, 'filter'],
 ] as const;
 const mediaCases = ['small', 'normal', 'large'].flatMap((size) => [
 	{ label: `${size[0].toUpperCase() + size.slice(1)} Compact Media Ratio`, variable: 'height-multiplier', size, width: 500 },
@@ -288,7 +288,7 @@ test.describe('Hero – design panel rendered effects', () => {
 		const options = row(page, 'color--alpha').locator('.db-swatch-select-option');
 		expect(await options.count()).toBeGreaterThan(1);
 		const backgrounds = new Set<string>();
-		for (let index = 0; index < await options.count(); index++) {
+		for (let index = 0; index < (await options.count()); index++) {
 			await options.nth(index).click();
 			backgrounds.add(await computed(root, 'background-color'));
 			const expected = await paintedColor(options.nth(index).locator('.db-swatch-select-chip-contrast'));
@@ -309,7 +309,7 @@ test.describe('Hero – design panel rendered effects', () => {
 		const before = await computed(root, 'background-color');
 		const options = row(page, 'color--surface').locator('.db-swatch-select-option');
 		expect(await options.count()).toBeGreaterThan(1);
-		for (let index = 0; index < await options.count(); index++) {
+		for (let index = 0; index < (await options.count()); index++) {
 			await options.nth(index).click();
 			const expected = await paintedColor(options.nth(index).locator('.db-swatch-select-chip-contrast'));
 			for (const element of await root.locator('.c-hero__title, .c-hero__byline, .c-hero__body').all()) {
@@ -336,7 +336,7 @@ test.describe('Hero – design panel rendered effects', () => {
 					element.style.setProperty('--color--alpha-contrast', light ? '#000000' : '#ffffff');
 				}, lightOverlay);
 				await expect(root.locator('.c-hero__overlay')).toHaveCSS('background-color', lightOverlay ? 'rgba(255, 255, 255, 0.8)' : 'rgba(0, 0, 0, 0.8)');
-				for (let index = 0; index < await options.count(); index++) {
+				for (let index = 0; index < (await options.count()); index++) {
 					await options.nth(index).click();
 					for (const element of await text.all()) {
 						await expect.poll(() => paintedColor(element)).toEqual(lightOverlay ? [0, 0, 0, 255] : [255, 255, 255, 255]);
