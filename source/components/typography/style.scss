@@ -146,6 +146,7 @@ h6,
 .h6,
 .#{$_}__variant--h6 {
     max-width: 100%;
+    text-wrap-style: balance;
     overflow-wrap: anywhere;
     margin: var(--inherit-margin-top, 1em) 0 var(--inherit-margin-bottom, 0.25em) 0;
 
@@ -237,6 +238,15 @@ h6,
     letter-spacing: tokens.getRawValue($_, "letter-spacing-heading");
 }
 
+.#{$_}__variant--headline,
+.#{$_}__variant--title,
+.#{$_}__variant--subtitle,
+.#{$_}__variant--marketing,
+.u-type-display {
+    text-wrap-style: balance;
+    overflow-wrap: anywhere;
+}
+
 .#{$_}__variant--headline {
     @include applyScaledFontSize(roleSize("font-size-headline", "h2", "font-size-600"), "headline-font-size-multiplier", true);
     font-weight: tokens.getRawValue($_, "font-weight-heading");
@@ -299,7 +309,6 @@ h6,
 
 .#{$_}__variant--marketing,
 .u-type-display {
-    overflow-wrap: anywhere;
     font-family: tokens.getRawValue($_, "font-family-heading");
     @include applyScaledFontSize(roleSize("font-size-marketing", "display", "font-size-800"), "marketing-font-size-multiplier", true);
     font-weight: tokens.getRawValue($_, "font-weight-heading");

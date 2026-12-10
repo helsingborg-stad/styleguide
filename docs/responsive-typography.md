@@ -27,7 +27,7 @@ H2 is about 20% larger than H3 at the narrow end and 24% larger at the wide end.
 
 ## Apply the roles
 
-Typography keeps the theme's unitless heading line height and heading weight. Long words can break if needed. The hero balances title lines where supported. Body and lead use the body rhythm.
+Typography keeps the theme's unitless heading line height and heading weight. Heading and Display styles balance their lines where supported. Long words can break if needed. Body and lead use the body rhythm.
 
 Use the Marketing variant or `u-type-display` for Display styling. Use the class when you need Display on a semantic heading. Avoid hard line breaks added solely to fit a particular screen.
 
