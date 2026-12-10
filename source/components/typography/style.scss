@@ -48,13 +48,14 @@ $_: "c-typography";
 
 // Preserve the derived alias and the existing per-component size controls.
 @function roleSize($alias, $role, $legacyToken) {
-    @return var(--#{$_}--#{$alias}, var(--inherit-font-size, var(--#{$_}--#{$legacyToken}, var(--type-size-#{$role}, var(--#{$_}--#{$alias}-default)))));
+    @return var(--#{$_}--#{$alias}, var(--inherit-font-size, var(--#{$_}--#{$legacyToken}, var(--c-typography--role-size-#{$role}, var(--#{$_}--#{$alias}-default)))));
 }
 
 // Take the ratio of two lengths without requiring typed division support.
 @supports (opacity: tan(atan2(1rem, 1rem))) {
+
     :root {
-        --type-reading-size-factor: calc(1 + max(0, tan(atan2(var(--base-font-size, 1rem), 1rem)) - 1) / 3);
+        --#{$_}--reading-size-factor: calc(1 + max(0, tan(atan2(var(--base-font-size, 1rem), 1rem)) - 1) / 3);
     }
 }
 
@@ -102,6 +103,7 @@ $_: "c-typography";
 }
 
 // Apply the width unit where the role is consumed, inside the owning layout.
+
 .o-type-container {
     container: typography / inline-size;
 }
@@ -111,6 +113,7 @@ $_: "c-typography";
 }
 
 @container typography (inline-size >= 0px) {
+
     :where(.o-type-container *) {
         @include type-roles.roles(cqi);
     }

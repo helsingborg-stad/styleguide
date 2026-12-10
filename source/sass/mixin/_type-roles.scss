@@ -65,7 +65,7 @@ $profile-offsets: ("h3": $h3-offset, "h2": $h2-offset, "display": 6);
     // Scale the resolved heading by a third of the relative reading-size
     // increase. H6 already follows the body size through the heading floor.
     @if list.index(("h2", "h3", "h4", "h5", "display"), $role) {
-        $size: calc(#{$size} * var(--type-reading-size-factor, 1));
+        $size: calc(#{$size} * var(--c-typography--reading-size-factor, 1));
     }
 
     @if $role == "display" {
@@ -77,8 +77,8 @@ $profile-offsets: ("h3": $h3-offset, "h2": $h2-offset, "display": 6);
 }
 
 @mixin roles($axis: null) {
-    --type-size-h1: #{size("h1", $axis)};
+    --c-typography--role-size-h1: #{size("h1", $axis)};
     @each $role, $bounds in $roles {
-        --type-size-#{$role}: #{size($role, $axis)};
+        --c-typography--role-size-#{$role}: #{size($role, $axis)};
     }
 }

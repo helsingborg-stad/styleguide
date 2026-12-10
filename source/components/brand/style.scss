@@ -60,6 +60,7 @@ $_: "c-brand";
 }
 // The standard text lockup participates in layout. Explicit aspect-ratio
 // instances retain the fixed SVG treatment.
+
 .c-brand__container--flow {
     min-inline-size: 0;
     max-inline-size: 100%;
