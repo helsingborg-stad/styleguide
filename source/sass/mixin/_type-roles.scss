@@ -16,10 +16,12 @@ $roles: (
     "eyebrow": (12, 12),
 );
 
-// Saved ratios interpolate between the three profile anchors.
+// Saved ratios interpolate between the profile anchors and the slider maximum.
 $ratio: var(--font-size-scale-ratio, 1.25);
 $compact: clamp(-1, (#{$ratio} - 1.25) / 0.125, 0);
 $expressive: clamp(0, (#{$ratio} - 1.25) / 0.083, 1);
+// Above Expressive, increase the size offsets while keeping the H1 step ratio.
+$above-expressive: clamp(0, (#{$ratio} - 1.333) / 0.167, 1);
 $profile-offsets: ("h3": 1, "h2": 2, "display": 6);
 
 // H1 takes a 1×, 1.5×, or 1.85× step from H2, using the H3-to-H2
@@ -45,7 +47,7 @@ $profile-offsets: ("h3": 1, "h2": 2, "display": 6);
 
     $offset: map.get($profile-offsets, $role);
     @if $offset != null {
-        $size: calc(#{$size} + #{math.div($offset, 16) * 1rem} * (#{$compact} + #{$expressive}));
+        $size: calc(#{$size} + #{math.div($offset, 16) * 1rem} * (#{$compact} + #{$expressive} + #{$above-expressive}));
     }
 
     // Scale the resolved heading by a third of the relative reading-size

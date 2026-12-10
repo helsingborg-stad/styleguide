@@ -57,23 +57,35 @@ test('Type Scale changes responsive headings in the Design Builder preview', asy
 	const category = page.locator('[data-category-id="typography"]');
 	const toggle = category.getByRole('button', { name: /Typography/ });
 	if ((await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
-	const scale = category.locator('[data-variable="--font-size-scale-ratio"] select');
+	const scale = category.getByRole('slider', { name: 'Type Scale', exact: true });
 	const preview = page.locator('.db-preview');
 	const headings = preview.getByRole('heading', { name: /^Heading [123]$/ });
 	const body = preview.getByText(/quick brown fox/);
 	const bodySize = await body.evaluate((element) => getComputedStyle(element).fontSize);
 
+	const readSizes = () => headings.evaluateAll((elements) => elements.map((element) => parseFloat(getComputedStyle(element).fontSize)));
 	for (const [option, expectedJump] of [
-		['1.125', 1],
-		['1.250', 1.5],
-		['1.333', 1.85],
+		['1.1', 1],
+		['1.15', 1.1],
+		['1.25', 1.5],
+		['1.35', 1.85],
 	] as const) {
-		await scale.selectOption(option);
+		await scale.fill(option);
 		await expect.poll(async () => {
-			const [h1, h2, h3] = await headings.evaluateAll((elements) => elements.map((element) => parseFloat(getComputedStyle(element).fontSize)));
+			const [h1, h2, h3] = await readSizes();
 			return (h1 - h2) / (h2 - h3);
 		}).toBeCloseTo(expectedJump, 2);
 	}
+	const [expressiveH1] = await readSizes();
+	await scale.press('End');
+	await expect(scale).toHaveValue('1.5');
+	await expect.poll(async () => {
+		const [h1, h2, h3] = await readSizes();
+		return { increase: Math.round((h1 - expressiveH1) * 100) / 100, jump: Math.round(((h1 - h2) / (h2 - h3)) * 100) / 100 };
+	}).toEqual({ increase: 3.46, jump: 1.85 });
+
+	await scale.press('ArrowLeft');
+	await expect(scale).toHaveValue('1.45');
 	await expect(body).toHaveCSS('font-size', bodySize);
 });
 
