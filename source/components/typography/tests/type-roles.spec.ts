@@ -16,18 +16,30 @@ test('heading hierarchy follows the text slot and wraps at enlarged text sizes',
 		fixture.locator('h1, h2, h3, .u-type-display').evaluateAll((elements) => elements.map((element) => parseFloat(getComputedStyle(element).fontSize)));
 
 	for (const [width, sizes] of [
-		[320, [27, 24, 22, 32]],
-		[640, [34, 28, 24, 44]],
-		[960, [41, 32, 26, 56]],
+		[320, [32.25, 25.8, 21.5, 34.83]],
+		[640, [36.925, 29.02, 23.75, 44]],
+		[960, [41.6, 32.24, 26, 56]],
 	] as const) {
 		await fixture.evaluate((element, inlineSize) => (element.style.inlineSize = `${inlineSize}px`), width);
 		expect(await readSizes()).toEqual([...sizes]);
 	}
 
+	for (const width of [320, 640, 960]) {
+		await fixture.evaluate((element, inlineSize) => (element.style.inlineSize = `${inlineSize}px`), width);
+		for (const ratio of ['1.1', '1.25', '1.5', '2']) {
+			await page.locator('html').evaluate((element, value) => element.style.setProperty('--font-size-scale-ratio', value), ratio);
+			const [h1, h2, h3, display] = await readSizes();
+			expect(h2 / h3).toBeGreaterThanOrEqual(1.195);
+			expect(h2 / h3).toBeLessThanOrEqual(1.245);
+			expect(display).toBeGreaterThan(h1);
+		}
+	}
+	await page.locator('html').evaluate((element) => element.style.removeProperty('--font-size-scale-ratio'));
+
 	await page.setViewportSize({ width: 320, height: 900 });
-	expect(await readSizes()).toEqual([27, 24, 22, 32]);
+	expect(await readSizes()).toEqual([32.25, 25.8, 21.5, 34.83]);
 	await page.locator('html').evaluate((element) => (element.style.fontSize = '200%'));
-	expect(await readSizes()).toEqual([54, 48, 44, 64]);
+	expect(await readSizes()).toEqual([64.5, 51.6, 43, 69.66]);
 	expect(await fixture.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
 });
 
@@ -37,10 +49,10 @@ test('hero display type follows the text slot on a wide viewport', async ({ page
 	const hero = page.locator('.c-hero--default:has(.c-hero__title.c-typography__variant--h1)').first();
 	const title = hero.locator('.c-hero__title.c-typography__variant--h1');
 	await hero.evaluate((element) => (element.style.inlineSize = '320px'));
-	await expect(title).toHaveCSS('font-size', '32px');
+	await expect(title).toHaveCSS('font-size', '34.83px');
 
 	await hero.evaluate((element) => (element.style.inlineSize = '960px'));
-	expect(await title.evaluate((element) => parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThan(32);
+	expect(await title.evaluate((element) => parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThan(34.83);
 
 	await page.setViewportSize({ width: 320, height: 900 });
 	await hero.evaluate((element) => (element.style.inlineSize = '100%'));
@@ -48,7 +60,7 @@ test('hero display type follows the text slot on a wide viewport', async ({ page
 		element.textContent = 'Kultur- och fritidsförvaltningen i Helsingborgs kommun';
 	});
 	await page.locator('html').evaluate((element) => (element.style.fontSize = '200%'));
-	await expect(title).toHaveCSS('font-size', '64px');
+	await expect(title).toHaveCSS('font-size', '69.66px');
 	expect(await title.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
 });
 
@@ -76,16 +88,26 @@ test('Type Scale changes responsive headings in the Design Builder preview', asy
 			return (h1 - h2) / (h2 - h3);
 		}).toBeCloseTo(expectedJump, 2);
 	}
-	const [expressiveH1] = await readSizes();
+	await scale.fill('1.5');
+	const [previousMaxH1] = await readSizes();
 	await scale.press('End');
-	await expect(scale).toHaveValue('1.5');
+	await expect(scale).toHaveValue('2');
 	await expect.poll(async () => {
 		const [h1, h2, h3] = await readSizes();
-		return { increase: Math.round((h1 - expressiveH1) * 100) / 100, jump: Math.round(((h1 - h2) / (h2 - h3)) * 100) / 100 };
-	}).toEqual({ increase: 3.46, jump: 1.85 });
+		return { increase: Math.round((h1 - previousMaxH1) * 100) / 100, jump: Math.round(((h1 - h2) / (h2 - h3)) * 100) / 100 };
+	}).toEqual({ increase: 3.25, jump: 1.85 });
 
+	const legacySize = await preview.evaluate((element) => {
+		const sample = document.createElement('span');
+		sample.style.fontSize = 'var(--font-size-800)';
+		element.append(sample);
+		const size = parseFloat(getComputedStyle(sample).fontSize);
+		sample.remove();
+		return size;
+	});
+	expect(legacySize).toBeCloseTo(273.375, 2);
 	await scale.press('ArrowLeft');
-	await expect(scale).toHaveValue('1.45');
+	await expect(scale).toHaveValue('1.95');
 	await expect(body).toHaveCSS('font-size', bodySize);
 });
 

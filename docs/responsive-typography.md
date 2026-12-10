@@ -9,15 +9,15 @@ The table shows Balanced profile sizes in CSS pixel equivalents at a 16px root. 
 | Body / H6 | 16 | 16 | 16 | Reading text or a low-level heading, distinguished by weight |
 | H5 | 18 | 18 | 18 | Small subsection |
 | H4 / Subtitle | 20 | 20 | 20 | Subsection |
-| H3 / Title | 22 | 24 | 26 | Group or component title |
-| H2 / Headline | 24 | 28 | 32 | Major section |
-| H1 / Page title | 27 | 34 | 41 | Main page title |
-| Display / Marketing | 32 | 44 | 56 | Editorial hero or brand statement |
+| H3 / Title | 21.5 | 23.8 | 26 | Group or component title |
+| H2 / Headline | 25.8 | 29 | 32.2 | Major section |
+| H1 / Page title | 32.3 | 36.9 | 41.6 | Main page title |
+| Display / Marketing | 34.8 | 44 | 56 | Editorial hero or brand statement |
 | Brand lockup | 18 | 21 | 24 | Name alongside a logo |
 | Lead | 18 | 18 | 18 | Introductory text |
 | Small / Eyebrow | 14 / 12 | 14 / 12 | 14 / 12 | Secondary text or a short label |
 
-H1 uses the gap from H3 to H2 as its reference. Compact repeats that step (1×), Balanced takes a larger step (1.5×), and Expressive nearly doubles it (1.85×). The rule holds at every width. The [role map](../source/sass/mixin/_type-roles.scss) defines the other endpoints and derives their curves from the reference widths.
+H2 is about 20% larger than H3 at the narrow end and 24% larger at the wide end. Both roles use the same reference widths and proportionate profile offsets. Display stays at least 8% above H1. H1 uses the gap from H3 to H2 as its reference. Compact repeats that step (1×), Balanced takes a larger step (1.5×), and Expressive nearly doubles it (1.85×). The rule holds at every width. The [role map](../source/sass/mixin/_type-roles.scss) defines the other endpoints and derives their curves from the reference widths.
 
 ## Choose the reference width
 
@@ -33,7 +33,7 @@ Typography keeps the theme's unitless heading line height and heading weight. Lo
 
 Use the Marketing variant or `u-type-display` for Display styling. Use the class when you need Display on a semantic heading. Avoid hard line breaks added solely to fit a particular screen.
 
-The Type Scale slider adjusts H3, H2, H1, and Display independently of the reading size. The slider runs from 1.10 to 1.50 in steps of 0.05. Balanced is 1.25. Compact (1.125) and Expressive (1.333) remain reference points for the sizing curve. Above Expressive, headings continue growing with the H2-to-H1 step held at 1.85× the previous step. At the maximum, H1 ranges from about 35.4px to 50.8px. Intermediate values update the preview as you drag. At a 16px root, Compact subtracts 1, 2, and 6px from H3, H2, and Display. Expressive adds the same amounts. The resulting H1 ranges are 23–35px in Compact, 27–41px in Balanced, and about 31.6–47px in Expressive. Saved custom ratios interpolate within these bounds. Numbered `--font-size-*` tokens continue to use the original ratio calculation for legacy consumers. Explicit typography aliases, inherited font-size hooks, and existing component size overrides still take precedence over role defaults. Multipliers apply after resolution. The reference table assumes the Standard body size and default multipliers. H1–H5 and Display grow by one third of the relative increase in Base Font Size. Moving from 16px to 18px grows body text by 12.5% and those headings by about 4.2%. Balanced H1 grows from 27px to about 28.1px in a narrow slot and from 41px to about 42.7px in a wide slot. H6 follows the body size floor. This proportional adjustment preserves the ratio between the upper heading gaps.
+The Type Scale slider adjusts H3, H2, H1, and Display independently of the reading size. The slider runs from 1.10 to 2.00 in steps of 0.05. Balanced is 1.25. Compact (1.125) and Expressive (1.333) remain reference points for the sizing curve. Above Expressive, headings continue growing with the H2-to-H1 step held at 1.85× the previous step. At the maximum, H1 ranges from about 40px to 50px. Intermediate values update the preview as you drag. At a 16px root, Compact subtracts 1, 1.22, and 6px from H3, H2, and Display. Expressive adds the same amounts. The resulting H1 ranges are 29–37px in Compact, 32–42px in Balanced, and about 35–45px in Expressive. Saved custom ratios interpolate within these bounds. Numbered `--font-size-*` tokens retain their original calculation through 1.50. Their ratio stops there so legacy sizes with high exponents remain within the previous range. Explicit typography aliases, inherited font-size hooks, and existing component size overrides still take precedence over role defaults. Multipliers apply after resolution. The reference table assumes the Standard body size and default multipliers. H1–H5 and Display grow by one third of the relative increase in Base Font Size. Moving from 16px to 18px grows body text by 12.5% and those headings by about 4.2%. Balanced H1 grows from 32.3px to about 33.6px in a narrow slot and from 41.6px to about 43.3px in a wide slot. H6 follows the body size floor. This proportional adjustment preserves the ratio between the upper heading gaps.
 
 ## Review a change
 

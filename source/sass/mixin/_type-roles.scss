@@ -2,13 +2,20 @@
 @use "sass:map";
 @use "sass:math";
 
+// Set the section-heading contrast at the two reference widths. Both headings
+// interpolate over the same widths, so the gap stays proportional in between.
+$h3-narrow: 21.5;
+$h3-wide: 26;
+$h2-narrow-ratio: 1.2;
+$h2-wide-ratio: 1.24;
+
 // Endpoints in CSS pixels at the reference root size of 16px.
 $roles: (
     "h6": (16, 16),
     "h5": (18, 18),
     "h4": (20, 20),
-    "h3": (22, 26),
-    "h2": (24, 32),
+    "h3": ($h3-narrow, $h3-wide),
+    "h2": ($h3-narrow * $h2-narrow-ratio, $h3-wide * $h2-wide-ratio),
     "display": (32, 56),
     "brand-lockup": (18, 24),
     "lead": (18, 18),
@@ -21,8 +28,13 @@ $ratio: var(--font-size-scale-ratio, 1.25);
 $compact: clamp(-1, (#{$ratio} - 1.25) / 0.125, 0);
 $expressive: clamp(0, (#{$ratio} - 1.25) / 0.083, 1);
 // Above Expressive, increase the size offsets while keeping the H1 step ratio.
+// The last segment adds two more offset increments between 1.5 and 2.
 $above-expressive: clamp(0, (#{$ratio} - 1.333) / 0.167, 1);
-$profile-offsets: ("h3": 1, "h2": 2, "display": 6);
+// Apply about the same proportional step to profile offsets.
+$h3-offset: 1;
+$h2-offset: $h3-offset * math.div($h2-narrow-ratio + $h2-wide-ratio, 2);
+$extended: clamp(0, (#{$ratio} - 1.5) * 4, 2);
+$profile-offsets: ("h3": $h3-offset, "h2": $h2-offset, "display": 6);
 
 // H1 takes a 1×, 1.5×, or 1.85× step from H2, using the H3-to-H2
 // gap at the current width and reading size as its reference.
@@ -47,13 +59,18 @@ $profile-offsets: ("h3": 1, "h2": 2, "display": 6);
 
     $offset: map.get($profile-offsets, $role);
     @if $offset != null {
-        $size: calc(#{$size} + #{math.div($offset, 16) * 1rem} * (#{$compact} + #{$expressive} + #{$above-expressive}));
+        $size: calc(#{$size} + #{math.div($offset, 16) * 1rem} * (#{$compact} + #{$expressive} + #{$above-expressive} + #{$extended}));
     }
 
     // Scale the resolved heading by a third of the relative reading-size
     // increase. H6 already follows the body size through the heading floor.
     @if list.index(("h2", "h3", "h4", "h5", "display"), $role) {
-        @return calc(#{$size} * var(--type-reading-size-factor, 1));
+        $size: calc(#{$size} * var(--type-reading-size-factor, 1));
+    }
+
+    @if $role == "display" {
+        // Preserve the display tier when the heading scale is larger on narrow layouts.
+        @return max(#{$size}, calc(#{size("h1", $axis)} * 1.08));
     }
 
     @return $size;
