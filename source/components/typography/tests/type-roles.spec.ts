@@ -16,18 +16,18 @@ test('heading hierarchy follows the text slot and wraps at enlarged text sizes',
 		fixture.locator('h1, h2, h3, .u-type-display').evaluateAll((elements) => elements.map((element) => parseFloat(getComputedStyle(element).fontSize)));
 
 	for (const [width, sizes] of [
-		[320, [28, 24, 22, 32]],
-		[640, [36, 28, 24, 44]],
-		[960, [44, 32, 26, 56]],
+		[320, [27, 24, 22, 32]],
+		[640, [34, 28, 24, 44]],
+		[960, [41, 32, 26, 56]],
 	] as const) {
 		await fixture.evaluate((element, inlineSize) => (element.style.inlineSize = `${inlineSize}px`), width);
 		expect(await readSizes()).toEqual([...sizes]);
 	}
 
 	await page.setViewportSize({ width: 320, height: 900 });
-	expect(await readSizes()).toEqual([28, 24, 22, 32]);
+	expect(await readSizes()).toEqual([27, 24, 22, 32]);
 	await page.locator('html').evaluate((element) => (element.style.fontSize = '200%'));
-	expect(await readSizes()).toEqual([56, 48, 44, 64]);
+	expect(await readSizes()).toEqual([54, 48, 44, 64]);
 	expect(await fixture.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
 });
 
@@ -59,17 +59,37 @@ test('Type Scale changes responsive headings in the Design Builder preview', asy
 	if ((await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
 	const scale = category.locator('[data-variable="--font-size-scale-ratio"] select');
 	const preview = page.locator('.db-preview');
-	const heading = preview.getByText('Heading 1', { exact: true });
+	const headings = preview.getByRole('heading', { name: /^Heading [123]$/ });
 	const body = preview.getByText(/quick brown fox/);
-	const readSize = () => heading.evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
-
-	await scale.selectOption('1.250');
-	const balanced = await readSize();
 	const bodySize = await body.evaluate((element) => getComputedStyle(element).fontSize);
 
-	await scale.selectOption('1.125');
-	await expect.poll(readSize).toBeCloseTo(balanced - 4, 2);
-	await scale.selectOption('1.333');
-	await expect.poll(readSize).toBeCloseTo(balanced + 4, 2);
+	for (const [option, expectedJump] of [
+		['1.125', 1],
+		['1.250', 1.5],
+		['1.333', 1.85],
+	] as const) {
+		await scale.selectOption(option);
+		await expect.poll(async () => {
+			const [h1, h2, h3] = await headings.evaluateAll((elements) => elements.map((element) => parseFloat(getComputedStyle(element).fontSize)));
+			return (h1 - h2) / (h2 - h3);
+		}).toBeCloseTo(expectedJump, 2);
+	}
 	await expect(body).toHaveCSS('font-size', bodySize);
+});
+
+test('Base Font Size grows the preview heading by a smaller percentage than body text', async ({ page }) => {
+	await page.goto('/design-builder');
+	const base = page.locator('design-builder [data-variable="--base-font-size"] select');
+	const preview = page.locator('.db-preview');
+	const heading = preview.getByText('Heading 1', { exact: true });
+	const body = preview.getByText(/quick brown fox/);
+	const readHeadingSize = () => heading.evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+
+	await base.selectOption('1rem');
+	await expect(body).toHaveCSS('font-size', '16px');
+	const standardHeading = await readHeadingSize();
+
+	await base.selectOption('1.125rem');
+	await expect(body).toHaveCSS('font-size', '18px');
+	await expect.poll(readHeadingSize).toBeCloseTo(standardHeading * (1 + (18 / 16 - 1) / 3), 2);
 });

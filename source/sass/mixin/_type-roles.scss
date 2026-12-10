@@ -9,7 +9,6 @@ $roles: (
     "h4": (20, 20),
     "h3": (22, 26),
     "h2": (24, 32),
-    "h1": (28, 44),
     "display": (32, 56),
     "brand-lockup": (18, 24),
     "lead": (18, 18),
@@ -17,11 +16,22 @@ $roles: (
     "eyebrow": (12, 12),
 );
 
-// Signed adjustment in reference pixels at Compact (-1) and Expressive (+1).
-// The offsets keep the H2-to-H1 jump twice the H3-to-H2 jump.
-$profile-offsets: ("h3": 1, "h2": 2, "h1": 4, "display": 6);
+// Saved ratios interpolate between the three profile anchors.
+$ratio: var(--font-size-scale-ratio, 1.25);
+$compact: clamp(-1, (#{$ratio} - 1.25) / 0.125, 0);
+$expressive: clamp(0, (#{$ratio} - 1.25) / 0.083, 1);
+$profile-offsets: ("h3": 1, "h2": 2, "display": 6);
 
+// H1 takes a 1×, 1.5×, or 1.85× step from H2, using the H3-to-H2
+// gap at the current width and reading size as its reference.
 @function size($role, $axis: null) {
+    @if $role == "h1" {
+        $h2: size("h2", $axis);
+        $h3: size("h3", $axis);
+        $jump: calc(1.5 + 0.5 * #{$compact} + 0.35 * #{$expressive});
+        @return calc(#{$h2} + (#{$h2} - #{$h3}) * #{$jump});
+    }
+
     $bounds: map.get($roles, $role);
     $min: list.nth($bounds, 1);
     $max: list.nth($bounds, 2);
@@ -34,19 +44,21 @@ $profile-offsets: ("h3": 1, "h2": 2, "h1": 4, "display": 6);
     }
 
     $offset: map.get($profile-offsets, $role);
-    @if $offset == null {
-        @return $size;
+    @if $offset != null {
+        $size: calc(#{$size} + #{math.div($offset, 16) * 1rem} * (#{$compact} + #{$expressive}));
     }
 
-    // Existing saved ratios interpolate between the profiles. Ratios outside
-    // the profile range still work for numbered tokens and stop here at ±1.
-    $ratio: var(--font-size-scale-ratio, 1.25);
-    $compact: clamp(-1, (#{$ratio} - 1.25) / 0.125, 0);
-    $expressive: clamp(0, (#{$ratio} - 1.25) / 0.083, 1);
-    @return calc(#{$size} + #{math.div($offset, 16) * 1rem} * (#{$compact} + #{$expressive}));
+    // Scale the resolved heading by a third of the relative reading-size
+    // increase. H6 already follows the body size through the heading floor.
+    @if list.index(("h2", "h3", "h4", "h5", "display"), $role) {
+        @return calc(#{$size} * var(--type-reading-size-factor, 1));
+    }
+
+    @return $size;
 }
 
 @mixin roles($axis: null) {
+    --type-size-h1: #{size("h1", $axis)};
     @each $role, $bounds in $roles {
         --type-size-#{$role}: #{size($role, $axis)};
     }

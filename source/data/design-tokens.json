@@ -20,7 +20,7 @@
 				{
 					"variable": "--base-font-size",
 					"label": "Base Font Size",
-					"description": "Reading size for body text and the base for legacy numbered sizes.",
+					"description": "Sets the body text size. Larger reading sizes also increase headings slightly.",
 					"type": "select",
 					"default": "1rem",
 					"options": [
