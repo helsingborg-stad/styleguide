@@ -39,6 +39,10 @@ class SelectControl extends HTMLElement {
 		const isDisabled = this.hasAttribute('locked');
 		const value = this.getAttribute('value') || '';
 		const options = this.getOptions();
+		// Keep saved and theme-provided values visible even when they are not presets.
+		if (value && options.length && !options.some((option) => option.value === value)) {
+			options.unshift({ value, label: `Custom (${value})` });
+		}
 
 		const markup = () =>
 			html`

@@ -53,6 +53,7 @@ $_: "c-header";
 
     position: relative;
     inline-size: 100%;
+    container: brand-slot / inline-size;
     padding-block: var(--#{$_}--padding-y);
     padding-inline: var(--#{$_}--content-padding-inline);
     gap: var(--#{$_}--gap);
