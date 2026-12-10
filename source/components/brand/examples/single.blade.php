@@ -1,4 +1,4 @@
-<div style="max-width: 500px; container: brand-slot / inline-size">
+<div style="max-width: 500px">
     @brand([
         'logotype' => [
             'src'=> "/assets/img/brand-red.svg",

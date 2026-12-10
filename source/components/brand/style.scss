@@ -1,12 +1,11 @@
 @use "../../sass/mixin/tokens";
-@use "../../sass/mixin/type-roles";
 @use "../../sass/mixin/inherit";
 
 /* Component name */
 $_: "c-brand";
 
 /* Design tokens */
-@include tokens.create($_, getComponentTokens($_), $emitDefaultTokenVariables: true);
+@include tokens.create($_, getComponentTokens($_));
 @include inherit.property("line-height");
 
 .c-brand {
@@ -14,6 +13,7 @@ $_: "c-brand";
     --#{$_}--canvas-height: #{tokens.getCalculatedValue($_, "base", 12)};
     --#{$_}--gap: #{tokens.getCalculatedValue($_, "space", 3)};
     --#{$_}--text-color: #{tokens.getRawValue($_, "color--primary")};
+    --#{$_}--font-size: calc(var(--#{$_}--font-size-multiplier, 1) * #{tokens.getRawValue($_, "font-size-400")});
     --#{$_}--font-family: #{tokens.getRawValue($_, "font-family-heading")};
     --#{$_}--line-height: 1.2;
 
@@ -44,8 +44,7 @@ $_: "c-brand";
         flex: 0 1 auto;
         min-width: 0;
         height: 100%;
-        --#{$_}--role-size: #{type-roles.size("brand-lockup")};
-        font-size: var(--#{$_}--font-size, calc(var(--#{$_}--font-size-multiplier, 1) * var(--#{$_}--font-size-400, var(--#{$_}--role-size))));
+        font-size: var(--#{$_}--font-size);
         font-family: var(--#{$_}--font-family);
         color: var(--#{$_}--text-color);
         line-height: var(--#{$_}--line-height);
@@ -53,39 +52,7 @@ $_: "c-brand";
     }
 
     .c-brand__line {
-        font-size: inherit;
         white-space: nowrap;
         display: block;
-    }
-}
-// The standard text lockup participates in layout. Explicit aspect-ratio
-// instances retain the fixed SVG treatment.
-
-.c-brand__container--flow {
-    min-inline-size: 0;
-    max-inline-size: 100%;
-
-    &.c-brand__container {
-        height: auto;
-        flex-wrap: wrap;
-    }
-
-    .c-brand__logotype {
-        height: var(--c-brand--height);
-        max-inline-size: 100%;
-    }
-
-    .c-brand__text {
-        height: auto;
-        flex: 1 1 8rem;
-
-        @container brand-slot (inline-size >= 0px) {
-            --c-brand--role-size: #{type-roles.size("brand-lockup", cqi)};
-        }
-    }
-
-    .c-brand__line {
-        white-space: normal;
-        overflow-wrap: anywhere;
     }
 }
