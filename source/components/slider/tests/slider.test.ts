@@ -53,6 +53,74 @@ describe('Slider', () => {
 		document.removeEventListener(SLIDER_READY_EVENT, listener);
 	});
 
+	describe('narrow only', () => {
+		let resizeCallback: (() => void) | undefined;
+
+		beforeEach(() => {
+			resizeCallback = undefined;
+			(window as unknown as { ResizeObserver: unknown }).ResizeObserver = jest.fn((callback: () => void) => {
+				resizeCallback = callback;
+				return { observe: jest.fn(), disconnect: jest.fn() };
+			});
+		});
+
+		afterEach(() => {
+			delete (window as unknown as { ResizeObserver?: unknown }).ResizeObserver;
+		});
+
+		function createNarrowOnlySlider(): { element: HTMLElement; track: HTMLElement } {
+			const slider = createSlider();
+			slider.element.classList.add('c-slider--narrow-only');
+			slider.track.setAttribute('tabindex', '0');
+			slider.track.setAttribute('role', 'region');
+			slider.track.setAttribute('aria-roledescription', 'carousel');
+			return slider;
+		}
+
+		it('removes carousel semantics while laid out as a grid', () => {
+			const { element, track } = createNarrowOnlySlider();
+			track.style.overflowX = 'visible';
+
+			new Slider(element);
+
+			expect(element.hasAttribute('data-js-slider-static')).toBe(true);
+			expect(track.hasAttribute('tabindex')).toBe(false);
+			expect(track.hasAttribute('role')).toBe(false);
+			expect(track.hasAttribute('aria-roledescription')).toBe(false);
+			expect(track.hasAttribute('aria-label')).toBe(false);
+			element.querySelectorAll('.c-slider__item').forEach((slide) => {
+				expect(slide.hasAttribute('aria-label')).toBe(false);
+			});
+		});
+
+		it('restores carousel semantics when the container becomes narrow', () => {
+			const { element, track } = createNarrowOnlySlider();
+			track.style.overflowX = 'visible';
+			new Slider(element);
+
+			track.style.overflowX = 'auto';
+			resizeCallback?.();
+
+			expect(element.hasAttribute('data-js-slider-static')).toBe(false);
+			expect(track.getAttribute('tabindex')).toBe('0');
+			expect(track.getAttribute('role')).toBe('region');
+			expect(track.getAttribute('aria-roledescription')).toBe('carousel');
+			expect(track.getAttribute('aria-label')).toMatch(/^Slider/);
+			expect(element.querySelector('.c-slider__item')?.getAttribute('aria-label')).toBe('1 of 3');
+		});
+
+		it('keeps carousel semantics for sliders without the modifier', () => {
+			const { element, track } = createSlider();
+			track.setAttribute('tabindex', '0');
+			track.style.overflowX = 'visible';
+
+			new Slider(element);
+
+			expect(element.hasAttribute('data-js-slider-static')).toBe(false);
+			expect(track.getAttribute('tabindex')).toBe('0');
+		});
+	});
+
 	it('scrolls the track to the requested slide with goTo', () => {
 		const { element, track } = createSlider();
 		const slider = new Slider(element);

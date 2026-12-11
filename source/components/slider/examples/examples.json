@@ -34,6 +34,11 @@
         "heading": "Compact navigation with a next-slide peek",
         "text": "This example is deliberately constrained to a 32 rem container, so the next-card peek is visible here too. Below a 640 px slider container, the arrows move below the content for 44 px touch targets. When a title is supplied, the arrows instead share its row."
     },
+    "narrow_only": {
+        "grid": "",
+        "heading": "Narrow only",
+        "text": "Set narrowOnly to use the slider only in narrow containers. Below a 640 px slider container it scrolls sideways like any slider. From 640 px it becomes a plain grid with the same responsive columns, the arrows are hidden and the track is no longer announced or focusable as a carousel. Set --c-slider--bleed to let the scrolling track run into the surrounding gutter while slides still snap in line with the content, and --c-slider--scroll-gap to use another gap while the slider scrolls."
+    },
     "slider_with_segment": {
         "grid": "",
         "heading": "Slider with Segment",
