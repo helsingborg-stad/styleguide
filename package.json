@@ -62,7 +62,7 @@
         "chokidar-cli": "^3.0.0",
         "concurrently": "^9.2.1",
         "consola": "^2.15.3",
-        "cssnano": "^5.0.17",
+        "cssnano": "^10.1.0",
         "csstree-validator": "^4.0.1",
         "esbuild": "0.25.12",
         "jest": "^30.0.5",
