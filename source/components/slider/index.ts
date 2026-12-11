@@ -5,7 +5,7 @@ const PAUSE_TOGGLE = 'c-slider__autoslide-toggle';
 const IS_PAUSED = 'c-slider--is-paused';
 const SLIDER_ITEM = 'c-slider__item';
 const SLIDE_BY_PAGE = 'data-js-slider-slide-by-page';
-const MOBILE_ONLY = 'c-slider--mobile-only';
+const NARROW_ONLY = 'c-slider--narrow-only';
 const IS_STATIC = 'data-js-slider-static';
 const CAROUSEL_TRACK_ATTRIBUTES = ['tabindex', 'role', 'aria-roledescription'] as const;
 
@@ -53,7 +53,7 @@ export default class Slider {
         this.updateSlideMotionFromScroll();
         this.updateNavigation();
         this.setupNavigation();
-        this.setupMobileOnly();
+        this.setupNarrowOnly();
         this.setupAutoplay();
         this.dispatchReadyEvent();
     }
@@ -200,12 +200,12 @@ export default class Slider {
     }
 
     /**
-     * A mobile only slider is laid out as a grid in wider containers. While it
+     * A narrow only slider is laid out as a grid in wider containers. While it
      * is not scrollable it should not be announced or focusable as a carousel.
      */
-    private setupMobileOnly(): void {
+    private setupNarrowOnly(): void {
         const track = this.track;
-        if (!track || !this.sliderElement.classList.contains(MOBILE_ONLY) || typeof ResizeObserver === 'undefined') return;
+        if (!track || !this.sliderElement.classList.contains(NARROW_ONLY) || typeof ResizeObserver === 'undefined') return;
 
         const carouselAttributes = new Map(
             CAROUSEL_TRACK_ATTRIBUTES.map((name) => [name, track.getAttribute(name)]),

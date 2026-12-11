@@ -53,7 +53,7 @@ describe('Slider', () => {
 		document.removeEventListener(SLIDER_READY_EVENT, listener);
 	});
 
-	describe('mobile only', () => {
+	describe('narrow only', () => {
 		let resizeCallback: (() => void) | undefined;
 
 		beforeEach(() => {
@@ -68,9 +68,9 @@ describe('Slider', () => {
 			delete (window as unknown as { ResizeObserver?: unknown }).ResizeObserver;
 		});
 
-		function createMobileOnlySlider(): { element: HTMLElement; track: HTMLElement } {
+		function createNarrowOnlySlider(): { element: HTMLElement; track: HTMLElement } {
 			const slider = createSlider();
-			slider.element.classList.add('c-slider--mobile-only');
+			slider.element.classList.add('c-slider--narrow-only');
 			slider.track.setAttribute('tabindex', '0');
 			slider.track.setAttribute('role', 'region');
 			slider.track.setAttribute('aria-roledescription', 'carousel');
@@ -78,7 +78,7 @@ describe('Slider', () => {
 		}
 
 		it('removes carousel semantics while laid out as a grid', () => {
-			const { element, track } = createMobileOnlySlider();
+			const { element, track } = createNarrowOnlySlider();
 			track.style.overflowX = 'visible';
 
 			new Slider(element);
@@ -94,7 +94,7 @@ describe('Slider', () => {
 		});
 
 		it('restores carousel semantics when the container becomes narrow', () => {
-			const { element, track } = createMobileOnlySlider();
+			const { element, track } = createNarrowOnlySlider();
 			track.style.overflowX = 'visible';
 			new Slider(element);
 

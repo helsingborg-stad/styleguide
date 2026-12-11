@@ -2,7 +2,7 @@
     'autoSlide' => false,
     'slidesPerPage' => 4,
     'peekSlides' => true,
-    'classList' => ['c-slider--mobile-only'],
+    'narrowOnly' => true,
 ])
 
     @foreach (['Housing', 'Schools', 'Health and care', 'Culture and leisure'] as $index => $title)

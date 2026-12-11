@@ -6,6 +6,12 @@
 $_: "c-slider";
 $container-width-md: 640px;
 
+@property --c-slider--bleed {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
 @property --c-slider--peek-fade-left-opacity {
     syntax: "<number>";
     inherits: false;
@@ -46,7 +52,6 @@ $container-width-md: 640px;
     --#{$_}--autoplay-control-fade-duration: var(--duration-180);
     --#{$_}--gap: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--gap-multiplier));
     --#{$_}--padding: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--padding-multiplier));
-    --#{$_}--bleed: 0px;
     --#{$_}--shadow-clearance: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--shadow-clearance-multiplier));
     --#{$_}--configured-columns: 1;
     --#{$_}--font-family-heading: #{tokens.getRawValue($_, "font-family-heading")};
@@ -84,9 +89,9 @@ $container-width-md: 640px;
         position: relative;
         overflow-x: auto;
         overflow-y: hidden;
-        margin-inline: calc(var(--#{$_}--bleed) * -1);
+        margin-inline: calc(var(--#{$_}--bleed, 0px) * -1);
         padding-block: var(--#{$_}--shadow-clearance);
-        scroll-padding-inline: var(--#{$_}--bleed);
+        scroll-padding-inline: var(--#{$_}--bleed, 0px);
         overscroll-behavior-x: contain;
         scroll-behavior: smooth;
         scroll-snap-type: x mandatory;
@@ -108,7 +113,7 @@ $container-width-md: 640px;
             grid-template-rows: minmax(0, 1fr);
             height: 100%;
             min-width: 100%;
-            padding-inline: calc(var(--#{$_}--padding) + var(--#{$_}--bleed));
+            padding-inline: calc(var(--#{$_}--padding) + var(--#{$_}--bleed, 0px));
             position: relative;
             width: 100%;
 
@@ -280,10 +285,10 @@ $container-width-md: 640px;
 
     }
 
-    // Mobile only: a slider in narrow containers, a plain grid from the medium container width.
+    // Narrow only: a slider in narrow containers, a plain grid from the medium container width.
     @container slider (min-width: #{$container-width-md}) {
 
-        &.c-slider--mobile-only {
+        &.c-slider--narrow-only {
 
             .c-slider__container {
                 overflow: visible;
