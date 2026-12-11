@@ -64,7 +64,7 @@ $_: "c-button";
         --#{$_}-height: #{tokens.getCalculatedValue($_, "base", 8)};
         --#{$_}-min-width: #{tokens.getCalculatedValue($_, "base", 12)};
         --#{$_}-padding-x: #{tokens.getCalculatedValue($_, "space", 4)};
-        --#{$_}-font-size: #{tokens.getRawValue($_, "font-size-200")};
+        --#{$_}-font-size: #{tokens.getRawValue($_, "font-size-100")};
     }
 
     &__full-width {
