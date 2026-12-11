@@ -46,6 +46,7 @@ $container-width-md: 640px;
     --#{$_}--autoplay-control-fade-duration: var(--duration-180);
     --#{$_}--gap: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--gap-multiplier));
     --#{$_}--padding: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--padding-multiplier));
+    --#{$_}--bleed: 0px;
     --#{$_}--shadow-clearance: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--shadow-clearance-multiplier));
     --#{$_}--configured-columns: 1;
     --#{$_}--font-family-heading: #{tokens.getRawValue($_, "font-family-heading")};
@@ -83,7 +84,9 @@ $container-width-md: 640px;
         position: relative;
         overflow-x: auto;
         overflow-y: hidden;
+        margin-inline: calc(var(--#{$_}--bleed) * -1);
         padding-block: var(--#{$_}--shadow-clearance);
+        scroll-padding-inline: var(--#{$_}--bleed);
         overscroll-behavior-x: contain;
         scroll-behavior: smooth;
         scroll-snap-type: x mandatory;
@@ -96,21 +99,28 @@ $container-width-md: 640px;
 
         .c-slider__inner {
             --#{$_}--columns: 1;
-            --#{$_}--slide-width: calc((100% - (var(--#{$_}--columns) - 1) * var(--#{$_}--gap)) / var(--#{$_}--columns));
+            --#{$_}--track-gap: var(--#{$_}--scroll-gap, var(--#{$_}--gap));
+            --#{$_}--slide-width: calc((100% - (var(--#{$_}--columns) - 1) * var(--#{$_}--track-gap)) / var(--#{$_}--columns));
             display: grid;
-            gap: var(--#{$_}--gap);
+            gap: var(--#{$_}--track-gap);
             grid-auto-columns: var(--#{$_}--slide-width);
             grid-auto-flow: column;
             grid-template-rows: minmax(0, 1fr);
             height: 100%;
             min-width: 100%;
-            padding-inline: var(--#{$_}--padding);
+            padding-inline: calc(var(--#{$_}--padding) + var(--#{$_}--bleed));
             position: relative;
             width: 100%;
 
             .#{segment.$c}.#{segment.$c}--card {
                 --c-segment--min-height-card: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--segment-card-min-height-multiplier));
                 width: 100%;
+            }
+
+            > [data-js-slider-slide] {
+                // Custom slides marked for the script snap like slider items.
+                min-width: 0;
+                scroll-snap-align: start;
             }
 
             .c-slider__item {
@@ -270,11 +280,44 @@ $container-width-md: 640px;
 
     }
 
+    // Mobile only: a slider in narrow containers, a plain grid from the medium container width.
+    @container slider (min-width: #{$container-width-md}) {
+
+        &.c-slider--mobile-only {
+
+            .c-slider__container {
+                overflow: visible;
+                margin-inline: 0;
+                padding-block: 0;
+                scroll-snap-type: none;
+                mask-image: none;
+
+                .c-slider__inner {
+                    --#{$_}--track-gap: var(--#{$_}--gap);
+                    grid-auto-flow: row;
+                    grid-auto-columns: auto;
+                    grid-template-columns: repeat(var(--#{$_}--columns), minmax(0, 1fr));
+                    grid-template-rows: none;
+                    padding-inline: 0;
+
+                    .c-slider__item {
+                        opacity: 1;
+                        transition: none;
+                    }
+                }
+            }
+
+            .c-slider__arrows {
+                display: none;
+            }
+        }
+    }
+
     @mixin peek-styles {
 
         .c-slider__inner {
             --#{$_}--peek-width: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--peek-width-multiplier));
-            --#{$_}--slide-width: max(0px, calc((100% - var(--#{$_}--columns) * var(--#{$_}--gap) - var(--#{$_}--peek-width)) / var(--#{$_}--columns)));
+            --#{$_}--slide-width: max(0px, calc((100% - var(--#{$_}--columns) * var(--#{$_}--track-gap) - var(--#{$_}--peek-width)) / var(--#{$_}--columns)));
         }
 
         .c-slider__container .c-slider__inner .c-slider__item {
@@ -313,7 +356,7 @@ $container-width-md: 640px;
             @include peek-styles;
 
             .c-slider__inner {
-                --#{$_}--slide-width: calc(100% - var(--#{$_}--gap) - var(--#{$_}--peek-width));
+                --#{$_}--slide-width: calc(100% - var(--#{$_}--track-gap) - var(--#{$_}--peek-width));
             }
         }
     }
