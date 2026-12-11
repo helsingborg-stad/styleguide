@@ -1,7 +1,6 @@
 @use "../../sass/mixin/inset-multiplier" as insetMultiplier;
 @use "../../sass/mixin/inherit";
 @use "../../sass/mixin/tokens";
-@use "../../sass/mixin/compressed-typography";
 
 /* Inheritance properties */
 @include insetMultiplier.property();
@@ -48,10 +47,6 @@ $_: "c-card";
     corner-shape: tokens.getRawValue($_, "corner-shape");
     transition: background-color var(--duration-180) ease, border-color var(--duration-180) ease, color var(--duration-180) ease, filter var(--duration-180) ease, transform var(--duration-180) var(--ease-out);
     border: var(--#{$_}--border);
-
-    &>* {
-        @include compressed-typography.apply();
-    }
 
     /* switch to surface color tokens for nested components */
 
@@ -117,24 +112,12 @@ $_: "c-card";
         }
     }
 
-    /** Tell child components to inherit font-size from card for better typography scaling */
-    .#{$_}__heading {
-        --inherit-font-size: #{tokens.getRawValue($_, "font-size-200")};
-    }
-
     .#{$_}__header {
         width: 100%;
 
         .c-typography {
             --inherit-margin-bottom: 0;
             --inherit-margin-top: 0;
-            --inherit-font-size: #{tokens.getRawValue($_, "font-size-200")};
-        }
-
-        .c-typography+.c-typography {
-            --inherit-margin-bottom: 0;
-            --inherit-margin-top: 0;
-            --inherit-font-size: #{tokens.getRawValue($_, "font-size-100")};
         }
     }
 
