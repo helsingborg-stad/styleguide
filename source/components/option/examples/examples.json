@@ -31,6 +31,14 @@
         "heading": "Small size",
         "text": "Adding the c-option--sm modifier class via classList renders a smaller checkbox box and label font size."
     },
+    "filled": {
+        "heading": "Filled",
+        "text": "Adding the c-option--filled modifier class via classList gives the option a surface-colored background with a compact inner padding. Works for both checkbox and radio types."
+    },
+    "bordered": {
+        "heading": "Bordered",
+        "text": "Adding the c-option--bordered modifier class via classList draws a border around the option with inner padding. The border changes color on hover and when the option is checked. Combine it with c-option--filled for a background and border together, which uses the full bordered padding."
+    },
     "name": {
         "heading": "Custom name",
         "text": "The name parameter sets the HTML name attribute on the input; when omitted, the name is derived automatically from the label text."
