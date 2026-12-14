@@ -1,35 +1,45 @@
+import DOMPurify, { type Config } from 'dompurify';
+
 const ALLOWED_CLASS_NAMES = new Set<string>();
 
+const FORBIDDEN_TAGS = ['script', 'style', 'iframe', 'object', 'embed', 'form', 'link', 'meta', 'base', 'button', 'img', 'svg', 'math'];
+
+const PURIFY_CONFIG: Config = {
+    FORBID_TAGS: FORBIDDEN_TAGS,
+    FORBID_ATTR: ['style'],
+    ADD_ATTR: ['target'],
+};
+
 export function sanitizeMarkup(html: string): string {
-    return createSanitizedContainer(html).innerHTML;
+    return DOMPurify.sanitize(normalizeMarkup(html), PURIFY_CONFIG);
 }
 
 export function sanitizeMarkupToFragment(html: string): DocumentFragment {
-    const sanitizedContainer = createSanitizedContainer(html);
-    const fragment = document.createDocumentFragment();
-
-    Array.from(sanitizedContainer.childNodes).forEach((childNode) => {
-        fragment.appendChild(document.importNode(childNode, true));
-    });
-
-    return fragment;
+    return DOMPurify.sanitize(normalizeMarkup(html), { ...PURIFY_CONFIG, RETURN_DOM_FRAGMENT: true })
+        ?? document.createDocumentFragment();
 }
 
 /**
- * Parses the markup in an inert document (scripts and event handlers never run there),
- * then strips everything that is not allowed.
+ * Strips unsafe markup with DOMPurify, then applies the chat's own rules
+ * (allowed classes, line-break wrappers, empty elements, whitespace).
+ * The result is passed through DOMPurify once more by the callers above,
+ * so what reaches the DOM is always DOMPurify output.
  */
-function createSanitizedContainer(html: string): HTMLElement {
-    const temporaryContainer = new DOMParser().parseFromString(html, 'text/html').body;
+function normalizeMarkup(html: string): string {
+    const container = DOMPurify.sanitize(html, { ...PURIFY_CONFIG, RETURN_DOM: true });
 
-    sanitizeNode(temporaryContainer);
-    cleanupWhitespaceNodes(temporaryContainer);
+    if (!container) {
+        return '';
+    }
 
-    return temporaryContainer;
+    sanitizeNode(container);
+    cleanupWhitespaceNodes(container);
+
+    return container.innerHTML;
 }
 
 function sanitizeNode(node: Element): void {
-    const forbiddenTags = new Set(['script', 'style', 'iframe', 'object', 'embed', 'form', 'link', 'meta', 'base', 'button', 'img']);
+    const forbiddenTags = new Set(FORBIDDEN_TAGS);
     const forbiddenAttributes = new Set(['style']);
     const unsafeUrlAttributes = new Set(['href', 'src', 'action', 'formaction']);
     const unsafeUrlPattern = /^(javascript|data|vbscript):/i;

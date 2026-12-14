@@ -82,6 +82,7 @@
     },
     "dependencies": {
         "@helsingborg-stad/openstreetmap": "^0.53.6",
+        "dompurify": "^3.5.1",
         "vite-config-factory": "^1.1.2"
     },
     "jest": {
