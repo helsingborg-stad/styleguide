@@ -12,21 +12,21 @@ $_observe-breakpoint-xl: 1680px;
     --inherit-font-size: #{tokens.getRawValue($c, "font-size-300")};
 }
 
-@media (min-width: #{$_observe-breakpoint-sm}) {
+@container segment-content (min-width: #{$_observe-breakpoint-sm}) {
     .#{$c} .#{$c}__title,
     .#{$c} .#{$c}__title :is(h1, h2, h3, h4, h5, h6, [class*="c-typography__variant--"]) {
         --inherit-font-size: #{tokens.getRawValue($c, "font-size-400")};
     }
 }
 
-@media (min-width: #{$_observe-breakpoint-md}) {
+@container segment-content (min-width: #{$_observe-breakpoint-md}) {
     .#{$c} .#{$c}__title,
     .#{$c} .#{$c}__title :is(h1, h2, h3, h4, h5, h6, [class*="c-typography__variant--"]) {
         --inherit-font-size: #{tokens.getRawValue($c, "font-size-500")};
     }
 }
 
-@media (min-width: #{$_observe-breakpoint-md-lg}) {
+@container segment-content (min-width: #{$_observe-breakpoint-md-lg}) {
     .#{$c} .#{$c}__title,
     .#{$c} .#{$c}__title :is(h1, h2, h3, h4, h5, h6, [class*="c-typography__variant--"]) {
         --inherit-font-size: #{tokens.getRawValue($c, "font-size-600")};
