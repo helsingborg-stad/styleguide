@@ -1,6 +1,18 @@
 import { expect, test } from '@playwright/test';
 
-test('heading hierarchy follows the text slot and wraps at enlarged text sizes', async ({ page }) => {
+test('component inherited heading sizes take precedence over compressed typography', async ({ page }) => {
+	await page.setViewportSize({ width: 800, height: 900 });
+	await page.goto('/components/typography');
+	await page.evaluate(() => {
+		const fixture = document.createElement('div');
+		fixture.id = 'inherited-heading-fixture';
+		fixture.innerHTML = '<div style="--c-typography--h3-font-size: 12px"><h3 class="c-typography c-typography__variant--h3" style="--inherit-font-size: 24px">Heading</h3></div>';
+		document.body.prepend(fixture);
+	});
+	await expect(page.locator('#inherited-heading-fixture h3')).toHaveCSS('font-size', '24px');
+});
+
+test('heading hierarchy follows the viewport, not the text slot', async ({ page }) => {
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await page.goto('/components/typography');
 	await page.evaluate(() => {
@@ -16,8 +28,8 @@ test('heading hierarchy follows the text slot and wraps at enlarged text sizes',
 		fixture.locator('h1, h2, h3, .u-type-display').evaluateAll((elements) => elements.map((element) => parseFloat(getComputedStyle(element).fontSize)));
 
 	for (const [width, sizes] of [
-		[320, [32.25, 25.8, 21.5, 34.83]],
-		[640, [36.925, 29.02, 23.75, 44]],
+		[320, [41.6, 32.24, 26, 56]],
+		[640, [41.6, 32.24, 26, 56]],
 		[960, [41.6, 32.24, 26, 56]],
 	] as const) {
 		await fixture.evaluate((element, inlineSize) => (element.style.inlineSize = `${inlineSize}px`), width);
@@ -43,16 +55,16 @@ test('heading hierarchy follows the text slot and wraps at enlarged text sizes',
 	expect(await fixture.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
 });
 
-test('hero display type follows the text slot on a wide viewport', async ({ page }) => {
+test('hero display type follows the viewport, not the text slot', async ({ page }) => {
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await page.goto('/components/hero');
 	const hero = page.locator('.c-hero--default:has(.c-hero__title.c-typography__variant--h1)').first();
 	const title = hero.locator('.c-hero__title.c-typography__variant--h1');
 	await hero.evaluate((element) => (element.style.inlineSize = '320px'));
-	await expect(title).toHaveCSS('font-size', '34.83px');
+	await expect(title).toHaveCSS('font-size', '56px');
 
 	await hero.evaluate((element) => (element.style.inlineSize = '960px'));
-	expect(await title.evaluate((element) => parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThan(34.83);
+	await expect(title).toHaveCSS('font-size', '56px');
 
 	await page.setViewportSize({ width: 320, height: 900 });
 	await hero.evaluate((element) => (element.style.inlineSize = '100%'));
