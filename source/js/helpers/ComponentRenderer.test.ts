@@ -9,13 +9,13 @@ jest.mock('node:fs', () => {
 
 describe('ComponentRenderer', () => {
 
-    describe('buildCommand', () => {
+    describe('buildCommandArgs', () => {
 
-        it('builds command from parameters', () => {
+        it('builds command arguments from parameters', () => {
             const componentRenderer = new ComponentRenderer('/foo.php', "class", 'view', {})
-            const command = componentRenderer.buildCommand()
+            const args = componentRenderer.buildCommandArgs()
 
-            expect(command).toEqual(`php /foo.php "class" "view" '{}'`)
+            expect(args).toEqual(['php', '/foo.php', 'class', 'view', '{}'])
         })
     })
 

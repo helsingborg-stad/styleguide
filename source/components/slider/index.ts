@@ -281,13 +281,24 @@ export default class Slider {
 
     private lazyloadVideo(): void {
         this.slides.forEach((slide) => {
-            const sourceUrl = slide.getAttribute('data-js-slider-video');
+            const sourceUrl = this.getSafeVideoUrl(slide.getAttribute('data-js-slider-video'));
             const source = slide.querySelector<HTMLSourceElement>('video source');
             if (sourceUrl && source) {
                 source.src = sourceUrl;
                 source.closest('video')?.load();
             }
         });
+    }
+
+    private getSafeVideoUrl(url: string | null): string | null {
+        if (!url) return null;
+
+        try {
+            const parsedUrl = new URL(url, window.location.href);
+            return ['http:', 'https:', 'blob:'].includes(parsedUrl.protocol) ? parsedUrl.href : null;
+        } catch {
+            return null;
+        }
     }
 
     private addVideoControls(): void {

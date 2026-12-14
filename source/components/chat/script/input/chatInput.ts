@@ -1,4 +1,4 @@
-import { sanitizeMarkup } from "../helper/sanitize";
+import { sanitizeMarkup, sanitizeMarkupToFragment } from "../helper/sanitize";
 
 class ChatInput implements ChatInputInterface {
     private ACTION_BAR_ATTRIBUTE = 'data-js-chat-actions';
@@ -152,8 +152,10 @@ class ChatInput implements ChatInputInterface {
     private insertAtCaret(html: string): void {
         const selection = window.getSelection();
 
+        const fragment = sanitizeMarkupToFragment(html);
+
         if (!selection || selection.rangeCount === 0 || !this.input.contains(selection.anchorNode)) {
-            this.input.innerHTML += html;
+            this.input.appendChild(fragment);
             this.placeCaretAtEnd();
             return;
         }
@@ -161,7 +163,6 @@ class ChatInput implements ChatInputInterface {
         const range = selection.getRangeAt(0);
         range.deleteContents();
 
-        const fragment = range.createContextualFragment(html);
         const lastInsertedNode = fragment.lastChild;
         range.insertNode(fragment);
 

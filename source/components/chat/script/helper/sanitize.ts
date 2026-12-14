@@ -1,13 +1,31 @@
 const ALLOWED_CLASS_NAMES = new Set<string>();
 
 export function sanitizeMarkup(html: string): string {
-    const temporaryContainer = document.createElement('div');
-    temporaryContainer.innerHTML = html;
+    return createSanitizedContainer(html).innerHTML;
+}
+
+export function sanitizeMarkupToFragment(html: string): DocumentFragment {
+    const sanitizedContainer = createSanitizedContainer(html);
+    const fragment = document.createDocumentFragment();
+
+    Array.from(sanitizedContainer.childNodes).forEach((childNode) => {
+        fragment.appendChild(document.importNode(childNode, true));
+    });
+
+    return fragment;
+}
+
+/**
+ * Parses the markup in an inert document (scripts and event handlers never run there),
+ * then strips everything that is not allowed.
+ */
+function createSanitizedContainer(html: string): HTMLElement {
+    const temporaryContainer = new DOMParser().parseFromString(html, 'text/html').body;
 
     sanitizeNode(temporaryContainer);
     cleanupWhitespaceNodes(temporaryContainer);
 
-    return temporaryContainer.innerHTML;
+    return temporaryContainer;
 }
 
 function sanitizeNode(node: Element): void {
@@ -52,10 +70,11 @@ function sanitizeNode(node: Element): void {
 
 function replaceWrapperWithLineBreaks(element: Element): void {
     const lineBreakCount = Math.max(1, element.querySelectorAll('br').length);
-    const fragment = document.createDocumentFragment();
+    const ownerDocument = element.ownerDocument;
+    const fragment = ownerDocument.createDocumentFragment();
 
     Array.from({ length: lineBreakCount }).forEach(() => {
-        fragment.appendChild(document.createElement('br'));
+        fragment.appendChild(ownerDocument.createElement('br'));
     });
 
     element.replaceWith(fragment);
