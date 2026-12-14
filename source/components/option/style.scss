@@ -17,6 +17,8 @@ $_: "c-option";
     --#{$_}--font-color: inherit;
     --#{$_}--validity-font-color: inherit;
     --#{$_}--validity-icon-color: inherit;
+     --#{$_}--font-color-muted: #{tokens.getRawValue($_, "color--surface-contrast-muted")};
+    --#{$_}--description-font-size: #{tokens.getRawValue($_, "font-size-90")};
 
     display: inline flex;
     width: 100%;
@@ -40,14 +42,32 @@ $_: "c-option";
         cursor: pointer;
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: tokens.getCalculatedValue($_, "space", 1);
         width: 100%;
         padding: calc(var(--#{$_}--inner-padding--multiplier) * var(--#{$_}--inner-padding--size-multiplier) * #{tokens.getRawValue($_, "base")});
     }
 
-    .#{$_}__label-text {
+    .#{$_}__label-main {
+        display: flex;
+        align-items: center;
+        gap: tokens.getCalculatedValue($_, "space", 1.5);
+    }
+
+    .#{$_}__label-text,
+    .#{$_}__aside {
         font-size: var(--#{$_}--font-size);
         color: var(--#{$_}--validity-font-color, var(--#{$_}--font-color));
+    }
+
+    .#{$_}__description {
+        font-size: var(--#{$_}--description-font-size);
+        color: var( --#{$_}--font-color-muted);
+    }
+
+    .#{$_}__label-main-inner {
+        display: flex;
+        flex-direction: column;
     }
 
     // Sizes, sm, md, lg
@@ -61,6 +81,7 @@ $_: "c-option";
     }
 
     &.#{$_}--lg {
+        --#{$_}--description-font-size: #{tokens.getRawValue($_, "font-size-100")};
         --#{$_}--font-size: #{tokens.getRawValue($_, "font-size-200")};
         --#{$_}--inner-padding--size-multiplier: 2.5;
     }
@@ -77,6 +98,7 @@ $_: "c-option";
             --#{$_}--background-color: #{tokens.getRawValue($_, "color--secondary")};
             --#{$_}--icon-color: #{tokens.getRawValue($_, "color--secondary-contrast")};
             --#{$_}--font-color: #{tokens.getRawValue($_, "color--secondary-contrast")};
+            --#{$_}--font-color-muted: color-mix(in srgb, var(--#{$_}--background-color) 25%, var(--#{$_}--font-color) 75%);
         }
     }
 

@@ -43,6 +43,14 @@
         "heading": "Filled and bordered",
         "text": "Combining c-option--filled and c-option--bordered via classList gives the option both a surface-colored background and a border. The combination uses the full bordered inner padding instead of the compact filled padding."
     },
+    "aside": {
+        "heading": "Aside",
+        "text": "The aside slot allows adding supplementary content to the option, such as status tags or additional information, positioned to the right of the main label text."
+    },
+    "description": {
+        "heading": "Description",
+        "text": "The description slot allows adding a secondary line of text below the main label, providing additional context or instructions for the option."
+    },
     "name": {
         "heading": "Custom name",
         "text": "The name parameter sets the HTML name attribute on the input; when omitted, the name is derived automatically from the label text."
