@@ -21,9 +21,10 @@ $_: "c-option";
     display: inline flex;
     width: 100%;
     background-color: var(--#{$_}--background-color);
-    border: var(--#{$_}--border-size) solid var(--#{$_}--border-color);
+    outline: var(--#{$_}--border-size) solid var(--#{$_}--border-color);
+    outline-offset: calc(var(--#{$_}--border-size) * -1);
     border-radius: tokens.getCalculatedValue($_, "border-radius", 1);
-    transition: border-color var(--duration-180) var(--ease-out), background-color var(--duration-180) var(--ease-out);
+    transition: outline-color var(--duration-180) var(--ease-out), background-color var(--duration-180) var(--ease-out);
     --icon-color: var(--#{$_}--validity-icon-color, var(--#{$_}--icon-color));
 
     :focus-visible+label {
