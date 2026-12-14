@@ -9,11 +9,8 @@
 		"color--primary",
 		"corner-shape",
 		"font-size-100",
-		"font-size-300",
-		"font-size-500",
 		"space",
 		"color--alpha",
-		"shadow-color",
 		"shadow-amount",
 		"color--alpha-contrast",
 		"color--primary-contrast",
@@ -62,15 +59,21 @@
 					"includeStateColors": false
 				},
 				{
-					"token": "color--alpha",
-					"label": "Background Color",
-					"includeStateColors": false,
-					"description": "Hero background and unboxed text contrast. The overlay uses the global overlay color."
-				},
-				{
 					"token": "color--primary",
 					"label": "Media Controls Color",
 					"includeStateColors": false
+				}
+			]
+		},
+		{
+			"id": "colors-layout",
+			"label": "Layout Colors",
+			"settings": [
+				{
+					"token": "color--alpha",
+					"label": "Background Color",
+					"includeStateColors": false,
+					"description": "Hero background and unboxed text contrast. The overlay uses the global alpha color."
 				}
 			]
 		},
@@ -235,6 +238,10 @@
 					"max": 3,
 					"step": 0.05,
 					"unit": ""
+				},
+				{
+					"token": "space",
+					"label": "Size"
 				}
 			],
 			"description": "Shared adjustments to each view’s built-in proportions. 1 preserves the initial appearance."
@@ -282,10 +289,6 @@
 				{
 					"token": "corner-shape",
 					"label": "Corner Shape"
-				},
-				{
-					"token": "shadow-color",
-					"label": "Shadow Color"
 				},
 				{
 					"token": "shadow-amount",

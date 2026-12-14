@@ -1,4 +1,4 @@
-import { html, render } from 'lit-html';
+import { html, nothing, render } from 'lit-html';
 import { live } from 'lit-html/directives/live.js';
 
 export type RangeControlProps = {
@@ -21,7 +21,7 @@ class RangeControl extends HTMLElement {
 
 	// Specify which attributes to observe
 	static get observedAttributes() {
-		return ['value', 'min', 'max', 'step', 'locked', 'unit'];
+		return ['value', 'min', 'max', 'step', 'locked', 'unit', 'aria-label'];
 	}
 
 	// React to attribute changes
@@ -59,7 +59,7 @@ class RangeControl extends HTMLElement {
 
 		const markup = () =>
 			html`
-				<input type="range" min=${min} max=${max} step=${step} .value=${live(value)} ?disabled=${isDisabled} @input=${(e: Event) => this._onInput(e)}/>
+				<input type="range" aria-label=${this.getAttribute('aria-label') || nothing} min=${min} max=${max} step=${step} .value=${live(value)} ?disabled=${isDisabled} @input=${(e: Event) => this._onInput(e)}/>
 				<output>${this.formatOutput(value, unit)}</output>
             `;
 

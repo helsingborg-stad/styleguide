@@ -7,7 +7,6 @@ use PHPUnit\Framework\TestCase;
 
 class UnusedTokensTest extends TestCase
 {
-    private const SHADOW_TOKEN = 'shadow';
     private const SHADOW_REQUIRED_TOKENS = ['shadow-amount', 'shadow-color'];
     private const TOKEN_EXCEPTIONS = self::SHADOW_REQUIRED_TOKENS;
 
@@ -63,7 +62,11 @@ class UnusedTokensTest extends TestCase
         string $scssContents,
         string $component,
     ): void {
-        if (!self::styleFileUsesToken($scssContents, self::SHADOW_TOKEN)) {
+        // Only the calculated shadow helper depends on both foundation tokens.
+        // Local palette shadows can also use names such as --shadow-enabled.
+        $positional = '/tokens\\.getCalculatedValue\\s*\\([^,]+,\\s*[\'\"]shadow[\'\"]/m';
+        $named = '/tokens\\.getCalculatedValue\\s*\\([^)]*\\$token\\s*:\\s*[\'\"]shadow[\'\"]/m';
+        if (preg_match($positional, $scssContents) !== 1 && preg_match($named, $scssContents) !== 1) {
             return;
         }
 

@@ -117,7 +117,6 @@ $_: "c-card";
         }
     }
 
-    /** Tell child components to inherit font-size from card for better typography scaling */
     .#{$_}__heading {
         --inherit-font-size: #{tokens.getRawValue($_, "font-size-200")};
     }

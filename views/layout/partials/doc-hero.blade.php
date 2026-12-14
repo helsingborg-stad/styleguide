@@ -17,7 +17,7 @@
 
 @paper(['padding' => 5, 'classList' => ['u-margin__bottom--5']])
     <div class="o-grid o-grid--large u-align-items--center">
-        <div class="o-grid-12 o-grid-7@lg">
+        <div class="o-grid-12 o-grid-7@lg o-type-container">
             @tags([
                 'tagsStyle' => 'pill',
                 'tags' => $metaTags

@@ -239,7 +239,7 @@
 
             {{-- Typography --}}
             <div class="db-preview__section">
-                <div class="o-container">
+                <div class="o-container o-type-container">
                     @paper(['padding' => 4])
                         @typography(['element' => 'h1', 'variant' => 'h1'])
                             Heading 1

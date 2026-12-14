@@ -185,6 +185,7 @@ class DbControlRow extends HTMLElement {
 				return html`<rgba-control value=${this._value} ?locked=${setting.locked === true} placeholder=${setting.default} @change=${(e: Event) => this.onControlChange(e)} />`;
 			case 'range':
 				return html`<range-control
+					aria-label=${setting.label}
 					value=${Number.isNaN(parseFloat(this._value)) ? '0' : String(parseFloat(this._value))}
 					?locked=${setting.locked === true}
 					min=${setting.min !== undefined ? String(setting.min) : undefined}
