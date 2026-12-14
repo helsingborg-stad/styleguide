@@ -6,10 +6,12 @@ test('component inherited heading sizes take precedence over compressed typograp
 	await page.evaluate(() => {
 		const fixture = document.createElement('div');
 		fixture.id = 'inherited-heading-fixture';
-		fixture.innerHTML = '<div style="--c-typography--h3-font-size: 12px"><h3 class="c-typography c-typography__variant--h3" style="--inherit-font-size: 24px">Heading</h3></div>';
+		fixture.innerHTML = '<div style="--c-typography--compressed-h3-font-size: 12px"><h3 class="c-typography c-typography__variant--h3" style="--inherit-font-size: 24px">Heading</h3></div>';
 		document.body.prepend(fixture);
 	});
 	await expect(page.locator('#inherited-heading-fixture h3')).toHaveCSS('font-size', '24px');
+	await page.locator('#inherited-heading-fixture h3').evaluate((element) => element.style.setProperty('--c-typography--h3-font-size', '28px'));
+	await expect(page.locator('#inherited-heading-fixture h3')).toHaveCSS('font-size', '28px');
 });
 
 test('heading hierarchy follows the viewport, not the text slot', async ({ page }) => {

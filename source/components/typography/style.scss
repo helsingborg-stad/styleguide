@@ -48,7 +48,7 @@ $_: "c-typography";
 
 // Preserve the derived alias and the existing per-component size controls.
 @function roleSize($alias, $role, $legacyToken) {
-    @return var(--inherit-font-size, var(--#{$_}--#{$alias}, var(--#{$_}--#{$legacyToken}, var(--c-typography--role-size-#{$role}, var(--#{$_}--#{$alias}-default)))));
+    @return var(--#{$_}--#{$alias}, var(--inherit-font-size, var(--#{$_}--compressed-#{$alias}, var(--#{$_}--#{$legacyToken}, var(--c-typography--role-size-#{$role}, var(--#{$_}--#{$alias}-default))))));
 }
 
 // Take the ratio of two lengths without requiring typed division support.
