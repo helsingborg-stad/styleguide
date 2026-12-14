@@ -14,6 +14,9 @@ $_: "c-option";
     --#{$_}--border-color: none;
     --#{$_}--border-size: 0px;
     --#{$_}--icon-color: inherit;
+    --#{$_}--font-color: inherit;
+    --#{$_}--validity-font-color: inherit;
+    --#{$_}--validity-icon-color: inherit;
 
     display: inline flex;
     width: 100%;
@@ -21,6 +24,7 @@ $_: "c-option";
     border: var(--#{$_}--border-size) solid var(--#{$_}--border-color);
     border-radius: tokens.getCalculatedValue($_, "border-radius", 1);
     transition: border-color var(--duration-180) var(--ease-out), background-color var(--duration-180) var(--ease-out);
+    --icon-color: var(--#{$_}--validity-icon-color, var(--#{$_}--icon-color));
 
     :focus-visible+label {
         @include focus.focus();
@@ -42,6 +46,7 @@ $_: "c-option";
 
     .#{$_}__label-text {
         font-size: var(--#{$_}--font-size);
+        color: var(--#{$_}--validity-font-color, var(--#{$_}--font-color));
     }
 
     // Sizes, sm, md, lg
@@ -63,10 +68,14 @@ $_: "c-option";
     &.#{$_}--filled {
         --#{$_}--background-color: #{tokens.getRawValue($_, "color--surface")};
 
-        &:hover,
+        &:hover {
+            --#{$_}--background-color: #{tokens.getRawValue($_, "color--surface-alt")};
+        }
+
         &:has(.#{$_}__input:checked) {
             --#{$_}--background-color: #{tokens.getRawValue($_, "color--secondary")};
-            --icon-color: #{tokens.getRawValue($_, "color--secondary-contrast")};
+            --#{$_}--icon-color: #{tokens.getRawValue($_, "color--secondary-contrast")};
+            --#{$_}--font-color: #{tokens.getRawValue($_, "color--secondary-contrast")};
         }
     }
 
@@ -84,23 +93,28 @@ $_: "c-option";
         &:has(.#{$_}__input:checked) {
             --#{$_}--border-color: #{tokens.getRawValue($_, "color--secondary-border")};
         }
+
+        &:has(.#{$_}__input:checked) {
+            --#{$_}--border-size: #{tokens.getCalculatedValue($_, "border-width", 2)};
+        }
     }
     
     // Basic states, checked, invalid, valid
     &:has(.#{$_}__input:checked) {
-        --icon-color: #{tokens.getRawValue($_, "color--secondary")};
+        --#{$_}--icon-color: #{tokens.getRawValue($_, "color--secondary")};
     }
 
     &.is-invalid {
+        --#{$_}--validity-font-color: #{tokens.getRawValue($_, "color--danger")};
+        --#{$_}--validity-icon-color: #{tokens.getRawValue($_, "color--danger")};
+
         .#{$_}__label-text {
-            color: tokens.getRawValue($_, "color--danger");
             font-style: italic;
         }
-
-        --icon-color: #{tokens.getRawValue($_, "color--danger")};
     }
 
     &.is-valid {
-        --icon-color: #{tokens.getRawValue($_, "color--success")};
+        --#{$_}--validity-icon-color: #{tokens.getRawValue($_, "color--success")};
+        --#{$_}--validity-font-color: #{tokens.getRawValue($_, "color--success")};
     }
 }

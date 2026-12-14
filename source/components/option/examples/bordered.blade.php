@@ -18,10 +18,10 @@
 @endoption
 
 @option([
-    'type' => 'checkbox',
-    'label' => 'Filled and bordered checkbox',
-    'name' => 'filledBorderedCheck',
+    'type' => 'radio',
+    'label' => 'Bordered radio',
+    'name' => 'borderedRadio',
     'value' => '1',
-    'classList' => ['c-option--filled', 'c-option--bordered'],
+    'classList' => ['c-option--bordered'],
 ])
 @endoption

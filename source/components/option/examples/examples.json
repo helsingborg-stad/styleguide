@@ -37,7 +37,11 @@
     },
     "bordered": {
         "heading": "Bordered",
-        "text": "Adding the c-option--bordered modifier class via classList draws a border around the option with inner padding. The border changes color on hover and when the option is checked. Combine it with c-option--filled for a background and border together, which uses the full bordered padding."
+        "text": "Adding the c-option--bordered modifier class via classList draws a border around the option with inner padding. The border changes color on hover and when the option is checked. Works for both checkbox and radio types."
+    },
+    "filled-bordered": {
+        "heading": "Filled and bordered",
+        "text": "Combining c-option--filled and c-option--bordered via classList gives the option both a surface-colored background and a border. The combination uses the full bordered inner padding instead of the compact filled padding."
     },
     "name": {
         "heading": "Custom name",
