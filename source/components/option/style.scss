@@ -17,7 +17,7 @@ $_: "c-option";
     --#{$_}--font-color: inherit;
     --#{$_}--validity-font-color: inherit;
     --#{$_}--validity-icon-color: inherit;
-     --#{$_}--font-color-muted: #{tokens.getRawValue($_, "color--surface-contrast-muted")};
+    --#{$_}--font-color-muted: #{tokens.getRawValue($_, "color--surface-contrast-muted")};
     --#{$_}--description-font-size: #{tokens.getRawValue($_, "font-size-90")};
 
     display: inline flex;
