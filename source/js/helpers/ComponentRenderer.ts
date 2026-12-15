@@ -1,7 +1,7 @@
 import {dirname, resolve} from 'node:path'
 import util from 'node:util'
 import fs from 'node:fs'
-const exec = util.promisify(require('node:child_process').exec)
+const execFile = util.promisify(require('node:child_process').execFile)
 
 export type IComponentData = {}
 
@@ -28,14 +28,15 @@ export class ComponentRenderer implements IComponentRenderer {
     }
 
     async render(): Promise<HTMLElement> {
-        const command = this.buildCommand()
-        const { stdout } = await exec( command )
+        const [command, ...args] = this.buildCommandArgs()
+        const { stdout } = await execFile( command, args )
         return this.getComponentHTMLElement(stdout)
     }
 
-    buildCommand():string {
+    buildCommandArgs():string[] {
         const scriptPath = this.getScriptPath()
-        return `php ${scriptPath} "${this.componentClass}" "${this.view}" '${JSON.stringify(this.data)}'`;
+        // Arguments are passed straight to php (no shell), so paths and data cannot inject commands.
+        return ['php', scriptPath, this.componentClass, this.view, JSON.stringify(this.data)]
     }
 
     getComponentHTMLElement(componentHTML:string):HTMLElement {

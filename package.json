@@ -82,6 +82,7 @@
     },
     "dependencies": {
         "@helsingborg-stad/openstreetmap": "^0.53.6",
+        "dompurify": "^3.5.1",
         "vite-config-factory": "^1.1.2"
     },
     "jest": {
@@ -113,5 +114,11 @@
     },
     "publishConfig": {
         "registry": "https://npm.pkg.github.com/"
+    },
+    "overrides": {
+        "cross-spawn": "^7.1.1",
+        "css-what": "^8.1.0",
+        "glob": "^14.0.9",
+        "minimatch": "^11.0.13"
     }
 }
