@@ -23,6 +23,13 @@ if (document.readyState === 'loading') {
 
 function tryGetPopoverData(popoverElement: HTMLElement): PopoverData | null {
 	const id = popoverElement.id;
+
+	if (!id) {
+		console.error('Popover is missing an id.', popoverElement);
+
+		return null;
+	}
+
 	const horizontalPlacement = getHorizontalPlacement(popoverElement);
 	const verticalPlacement = getVerticalPlacement(popoverElement);
 	const relative = popoverElement.hasAttribute(PopoverEnums.RelativeAttribute);
@@ -31,12 +38,6 @@ function tryGetPopoverData(popoverElement: HTMLElement): PopoverData | null {
 
 	const relativeElement = getRelativeElement(popoverElement, popoverTarget, relative);
     const cover = popoverElement.hasAttribute(PopoverEnums.CoverAttribute);
-
-	if (!id || !popoverTarget) {
-		console.error(`Popover with id "${id}" or target "${popoverTarget}" is missing.`);
-
-		return null;
-	}
 
 	return { id, popoverElement, popoverTarget, relativeElement, horizontalPlacement, verticalPlacement, relative, cover };
 }
