@@ -3,6 +3,7 @@
     'label' => 'Option A',
     'name' => 'choice',
     'value' => 'a',
+    'size' => 'sm'
 ])
 @endoption
 
@@ -11,6 +12,7 @@
     'label' => 'Option B',
     'name' => 'choice',
     'value' => 'b',
+    'size' => 'md'
 ])
 @endoption
 
@@ -19,5 +21,6 @@
     'label' => 'Option C',
     'name' => 'choice',
     'value' => 'c',
+    'size' => 'lg'
 ])
 @endoption

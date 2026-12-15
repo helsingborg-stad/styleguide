@@ -6,7 +6,7 @@ export type PopoverPlacement = {
 export type PopoverData = {
 	id: string;
 	popoverElement: HTMLElement;
-	popoverTarget: HTMLElement;
+	popoverTarget: HTMLElement | null;
 	relativeElement: HTMLElement | null;
 	horizontalPlacement: PopoverHorizontalPlacement;
 	verticalPlacement: PopoverVerticalPlacement;
