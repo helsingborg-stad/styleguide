@@ -24,13 +24,13 @@ $_default-steps: (
     @return calc(var(--font-size-base, var(--base-font-size, 1rem)) * pow(var(--font-size-scale-ratio), #{$step}));
 }
 
-/// Outputs --c-typography--* custom properties for compressed typography.
+/// Outputs fallback custom properties for compressed typography.
 /// Intended to be included on a container whose inner typography should
 /// be scaled down relative to the global type scale.
 ///
 /// @param {Map} $steps [$_default-steps] - Map of typography token name → scale exponent
 @mixin apply($steps: $_default-steps) {
     @each $variable, $step in $steps {
-        --c-typography--#{$variable}: #{size($step)};
+        --c-typography--compressed-#{$variable}: #{size($step)};
     }
 }

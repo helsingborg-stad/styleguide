@@ -7,10 +7,17 @@ const SLIDER_ITEM = 'c-slider__item';
 const SLIDE_BY_PAGE = 'data-js-slider-slide-by-page';
 
 export const SLIDER_READY_EVENT = 'slider:ready';
+export const SLIDER_CHANGE_EVENT = 'slider:change';
+
+const SCROLL_SETTLE_DELAY = 150;
 
 type SliderReadyEventDetail = {
     sliderElement: Element;
     slider: Slider;
+};
+
+export type SliderChangeEventDetail = SliderReadyEventDetail & {
+    index: number;
 };
 
 export default class Slider {
@@ -21,6 +28,8 @@ export default class Slider {
     private readonly autoplayDelay: number;
     private autoplayTimer: number | undefined;
     private scrollAnimationFrame: number | undefined;
+    private scrollSettleTimer: number | undefined;
+    private currentIndex = 0;
 
     constructor(slider: Element) {
         this.sliderElement = slider as HTMLElement;
@@ -37,6 +46,7 @@ export default class Slider {
             return;
         }
 
+        this.currentIndex = this.getCurrentIndex();
         this.updateSlideMotionFromScroll();
         this.updateNavigation();
         this.setupNavigation();
@@ -54,6 +64,7 @@ export default class Slider {
         buttons.previous?.addEventListener('click', () => this.goBy(-this.getNavigationStep(), true));
         buttons.next?.addEventListener('click', () => this.goBy(this.getNavigationStep(), true));
         this.track?.addEventListener('scroll', () => this.handleScroll(), { passive: true });
+        this.track?.addEventListener('scrollend', () => this.handleScrollSettled());
         this.track?.addEventListener('keydown', (event) => this.handleKeydown(event));
     }
 
@@ -65,6 +76,25 @@ export default class Slider {
             this.updateNavigation();
             this.scrollAnimationFrame = undefined;
         });
+
+        // Fallback for browsers without the scrollend event.
+        window.clearTimeout(this.scrollSettleTimer);
+        this.scrollSettleTimer = window.setTimeout(() => this.handleScrollSettled(), SCROLL_SETTLE_DELAY);
+    }
+
+    /**
+     * Dispatches a change event once scrolling has settled on a new slide,
+     * so slides passed during a smooth scroll do not trigger intermediate changes.
+     */
+    private handleScrollSettled(): void {
+        window.clearTimeout(this.scrollSettleTimer);
+        this.scrollSettleTimer = undefined;
+
+        const index = this.getCurrentIndex();
+        if (index === this.currentIndex) return;
+
+        this.currentIndex = index;
+        this.dispatchChangeEvent(index);
     }
 
     /**
@@ -117,7 +147,7 @@ export default class Slider {
         this.goTo(this.getCurrentIndex() + offset, announce);
     }
 
-    private goTo(index: number, announce = false): void {
+    public goTo(index: number, announce = false): void {
         const targetIndex = Math.max(0, Math.min(index, this.getLastStartIndex()));
         const target = this.slides[targetIndex];
         if (announce) this.announceSlide(targetIndex);
@@ -130,7 +160,7 @@ export default class Slider {
         });
     }
 
-    private getCurrentIndex(): number {
+    public getCurrentIndex(): number {
         if (!this.track) return 0;
 
         return this.slides.reduce((currentIndex, slide, index) => {
@@ -268,6 +298,13 @@ export default class Slider {
 
     private setTrackLabel(): void {
         this.track?.setAttribute('aria-label', this.sliderElement.getAttribute('aria-label') ?? 'Slider');
+    }
+
+    private dispatchChangeEvent(index: number): void {
+        this.sliderElement.dispatchEvent(new CustomEvent<SliderChangeEventDetail>(SLIDER_CHANGE_EVENT, {
+            bubbles: true,
+            detail: { sliderElement: this.sliderElement, slider: this, index },
+        }));
     }
 
     private dispatchReadyEvent(): void {

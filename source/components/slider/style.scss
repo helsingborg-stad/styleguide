@@ -1,7 +1,6 @@
 @use "sass:meta";
 @use "sass:string";
 @use "../../sass/mixin/tokens";
-@use "../segment/style" as segment;
 
 $_: "c-slider";
 $container-width-md: 640px;
@@ -31,7 +30,6 @@ $container-width-md: 640px;
     --#{$_}--header-bottom-gap-multiplier: 2;
     --#{$_}--preamble-max-width: 75ch;
     --#{$_}--item-container-max-width-multiplier: 118;
-    --#{$_}--segment-card-min-height-multiplier: 70;
     --#{$_}--overlay-opacity: 0.8;
     --#{$_}--control-offset-multiplier: -1.5;
     --#{$_}--control-inset-multiplier: 2.5;
@@ -107,11 +105,6 @@ $container-width-md: 640px;
             padding-inline: var(--#{$_}--padding);
             position: relative;
             width: 100%;
-
-            .#{segment.$c}.#{segment.$c}--card {
-                --c-segment--min-height-card: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--segment-card-min-height-multiplier));
-                width: 100%;
-            }
 
             .c-slider__item {
                 inline-size: 100%;
@@ -287,13 +280,11 @@ $container-width-md: 640px;
             --#{$_}--peek-fade-left-opacity: 1;
             --#{$_}--peek-fade-right-opacity: 0;
             transition: --#{$_}--peek-fade-left-opacity var(--#{$_}--peek-fade-duration) ease,
-                --#{$_}--peek-fade-right-opacity var(--#{$_}--peek-fade-duration) ease;
-            mask-image: linear-gradient(
-                to right,
+            --#{$_}--peek-fade-right-opacity var(--#{$_}--peek-fade-duration) ease;
+            mask-image: linear-gradient(to right,
                 rgb(0 0 0 / var(--#{$_}--peek-fade-left-opacity)) 0,
                 #000 var(--#{$_}--peek-fade-width) calc(100% - var(--#{$_}--peek-fade-width)),
-                rgb(0 0 0 / var(--#{$_}--peek-fade-right-opacity)) 100%
-            );
+                rgb(0 0 0 / var(--#{$_}--peek-fade-right-opacity)) 100%);
         }
 
         &[data-js-slider-at-end] .c-slider__container,

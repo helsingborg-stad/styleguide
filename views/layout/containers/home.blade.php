@@ -1,7 +1,7 @@
 @extends('layout.master')
 
 @section('content')
-    <div class="container--doc l-docs--content">
+    <div class="container--doc l-docs--content o-type-container">
             @hasSection('doc-hero')
                 @yield('doc-hero')
             @else
