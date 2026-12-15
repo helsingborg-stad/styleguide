@@ -33,7 +33,7 @@ function tryGetPopoverData(popoverElement: HTMLElement): PopoverData | null {
 		return null;
 	}
 
-	const popoverTarget = document.querySelector(`[${PopoverEnums.PopoverTargetSelectorAttribute}="${CSS.escape(id)}"]`) as HTMLElement | null;
+	const popoverTarget = document.querySelector(`[${PopoverEnums.PopoverTargetSelectorAttribute}="${id}"]`) as HTMLElement | null;
 
 	const relativeElement = getRelativeElement(popoverElement, popoverTarget, relative);
     const cover = popoverElement.hasAttribute(PopoverEnums.CoverAttribute);
@@ -42,7 +42,7 @@ function tryGetPopoverData(popoverElement: HTMLElement): PopoverData | null {
 }
 
 function getRelativeElement(popoverElement: HTMLElement, popoverTarget: HTMLElement | null, relative: boolean): HTMLElement | null {
-	return (document.querySelector(`[${PopoverEnums.RelativeElementAttribute}="${CSS.escape(popoverElement.id)}"]`) || (relative ? popoverTarget : null)) as HTMLElement | null;
+	return (document.querySelector(`[${PopoverEnums.RelativeElementAttribute}="${popoverElement.id}"]`) || (relative ? popoverTarget : null)) as HTMLElement | null;
 }
 
 function getHorizontalPlacement(popoverElement: HTMLElement): PopoverHorizontalPlacement {
