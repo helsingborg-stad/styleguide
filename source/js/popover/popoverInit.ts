@@ -27,22 +27,22 @@ function tryGetPopoverData(popoverElement: HTMLElement): PopoverData | null {
 	const verticalPlacement = getVerticalPlacement(popoverElement);
 	const relative = popoverElement.hasAttribute(PopoverEnums.RelativeAttribute);
 
-	const popoverTarget = document.querySelector(`[${PopoverEnums.PopoverTargetSelectorAttribute}="${id}"]`) as HTMLElement | null;
-
-	const relativeElement = getRelativeElement(popoverElement, popoverTarget, relative);
-    const cover = popoverElement.hasAttribute(PopoverEnums.CoverAttribute);
-
-	if (!id || !popoverTarget) {
-		console.error(`Popover with id "${id}" or target "${popoverTarget}" is missing.`);
+	if (!id) {
+		console.error('Popover is missing an id.', popoverElement);
 
 		return null;
 	}
+
+	const popoverTarget = document.querySelector(`[${PopoverEnums.PopoverTargetSelectorAttribute}="${CSS.escape(id)}"]`) as HTMLElement | null;
+
+	const relativeElement = getRelativeElement(popoverElement, popoverTarget, relative);
+    const cover = popoverElement.hasAttribute(PopoverEnums.CoverAttribute);
 
 	return { id, popoverElement, popoverTarget, relativeElement, horizontalPlacement, verticalPlacement, relative, cover };
 }
 
 function getRelativeElement(popoverElement: HTMLElement, popoverTarget: HTMLElement | null, relative: boolean): HTMLElement | null {
-	return (document.querySelector(`[${PopoverEnums.RelativeElementAttribute}="${popoverElement.id}"]`) || (relative ? popoverTarget : null)) as HTMLElement | null;
+	return (document.querySelector(`[${PopoverEnums.RelativeElementAttribute}="${CSS.escape(popoverElement.id)}"]`) || (relative ? popoverTarget : null)) as HTMLElement | null;
 }
 
 function getHorizontalPlacement(popoverElement: HTMLElement): PopoverHorizontalPlacement {
