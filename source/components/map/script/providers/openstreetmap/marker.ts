@@ -1,8 +1,6 @@
 import type { CreateMarkerInterface, CreatePopupInterface, IconOptions, MarkerInterface } from '@helsingborg-stad/openstreetmap';
 import type { CreateMarker, MarkerConfig } from './openstreetmapInterface';
 
-// Relative to the built chunk in assets/dist/, so it works wherever the styleguide is served from.
-// Kept in a variable so Vite resolves it at runtime instead of looking for the file at build time.
 const iconSpritePath = './icons/material-symbols-outlined.svg';
 
 class Marker implements CreateMarker {
