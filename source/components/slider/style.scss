@@ -38,6 +38,7 @@ $container-width-md: 640px;
     --#{$_}--preamble-max-width: 75ch;
     --#{$_}--item-container-max-width-multiplier: 118;
     --#{$_}--segment-card-min-height-multiplier: 70;
+    --#{$_}--grid-min-column-width-multiplier: 32;
     --#{$_}--overlay-opacity: 0.8;
     --#{$_}--control-offset-multiplier: -1.5;
     --#{$_}--control-inset-multiplier: 2.5;
@@ -53,6 +54,7 @@ $container-width-md: 640px;
     --#{$_}--gap: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--gap-multiplier));
     --#{$_}--padding: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--padding-multiplier));
     --#{$_}--shadow-clearance: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--shadow-clearance-multiplier));
+    --#{$_}--grid-min-column-width: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--grid-min-column-width-multiplier));
     --#{$_}--configured-columns: 1;
     --#{$_}--font-family-heading: #{tokens.getRawValue($_, "font-family-heading")};
     --#{$_}--font-size-heading: #{tokens.getRawValue("", "font-size-400")};
@@ -301,7 +303,13 @@ $container-width-md: 640px;
                     --#{$_}--track-gap: var(--#{$_}--gap);
                     grid-auto-flow: row;
                     grid-auto-columns: auto;
-                    grid-template-columns: repeat(var(--#{$_}--columns), minmax(0, 1fr));
+                    grid-template-columns: repeat(
+                        auto-fill,
+                        minmax(
+                            min(100%, max(var(--#{$_}--grid-min-column-width), calc((100% - (var(--#{$_}--columns) - 1) * var(--#{$_}--gap)) / var(--#{$_}--columns)))),
+                            1fr
+                        )
+                    );
                     grid-template-rows: none;
                     padding-inline: 0;
 
