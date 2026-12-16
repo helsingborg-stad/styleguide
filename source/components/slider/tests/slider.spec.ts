@@ -56,7 +56,6 @@ test.describe('Slider – Design Center controls', () => {
 			['Layout', 'Peek Edge Fade', '--c-slider--peek-fade-width-multiplier'],
 			['Layout', 'Preamble Measure', '--c-slider--preamble-max-width'],
 			['Layout', 'Slide Content Maximum Width', '--c-slider--item-container-max-width-multiplier'],
-			['Layout', 'Segment Card Minimum Height', '--c-slider--segment-card-min-height-multiplier'],
 			['Header and Controls', 'Header Column Gap', '--c-slider--header-column-gap-multiplier'],
 			['Header and Controls', 'Header Row Gap', '--c-slider--header-row-gap-multiplier'],
 			['Header and Controls', 'Header Bottom Gap', '--c-slider--header-bottom-gap-multiplier'],
