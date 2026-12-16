@@ -1,8 +1,10 @@
 import type { CreateMarkerInterface, CreatePopupInterface, IconOptions, MarkerInterface } from '@helsingborg-stad/openstreetmap';
 import type { CreateMarker, MarkerConfig } from './openstreetmapInterface';
 
+const iconSpritePath = './icons/material-symbols-outlined.svg';
+
 class Marker implements CreateMarker {
-	private static readonly iconSprite = '/assets/dist/icons/material-symbols-outlined.svg';
+	private static readonly iconSprite = new URL(iconSpritePath, import.meta.url).href;
 	/**
 	 * @param markerCreator - Factory used to create map marker instances.
 	 * @param popupCreator  - Factory used to create popup instances bound to markers.
