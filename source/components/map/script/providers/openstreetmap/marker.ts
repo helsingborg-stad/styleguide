@@ -80,7 +80,7 @@ class Marker implements CreateMarker {
 	private getHighlightedMarkerContent(options: MarkerConfig): string {
 		const [color, icon] = this.getColorAndIcon(options);
 
-		return `<span style="background-color: white; border: solid 2px ${color}; color: ${color}; font-size: 20px; padding: 4px; border-radius: 50%;" class="interactive-map__highlighted-marker">${this.getSvg(icon)}</span>`;
+		return `<span style="display: inline-flex; background-color: white; border: solid 2px ${color}; color: ${color}; font-size: 20px; padding: 4px; border-radius: 50%;" class="interactive-map__highlighted-marker">${this.getSvg(icon)}</span>`;
 	}
 
 	/**
@@ -93,7 +93,7 @@ class Marker implements CreateMarker {
 	private getMarkerContent(options: MarkerConfig): string {
 		const [color, icon] = this.getColorAndIcon(options);
 
-		return `<span style="background-color: ${color}; border: solid 2px ${color}; color: white; font-size: 20px; padding: 4px; border-radius: 50%;">${this.getSvg(icon)}</span>`;
+		return `<span style="display: inline-flex; background-color: ${color}; border: solid 2px ${color}; color: white; font-size: 20px; padding: 4px; border-radius: 50%;">${this.getSvg(icon)}</span>`;
 	}
 
 	private getSvg(icon: string): string {
