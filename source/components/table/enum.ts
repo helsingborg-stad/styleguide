@@ -1,10 +1,10 @@
 
-export const enum SortOrder {
+export enum SortOrder {
     Ascending = 'asc',
     Descending = 'desc'
 }
 
-export const enum AttributeNames {
+export enum AttributeNames {
     HasTableSort = 'data-js-table-sort',
     HasTableFilter = 'data-js-table-filter',
     HasMultidimensional = 'data-js-table-multidimensional',

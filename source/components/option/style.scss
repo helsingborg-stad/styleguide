@@ -121,7 +121,7 @@ $_: "c-option";
             --#{$_}--border-size: #{tokens.getCalculatedValue($_, "border-width", 2)};
         }
     }
-    
+
     // Basic states, checked, invalid, valid
     &:has(.#{$_}__input:checked) {
         --#{$_}--icon-color: #{tokens.getRawValue($_, "color--secondary")};

@@ -1,4 +1,4 @@
-import { PAGINATION_ATTRIBUTES, PaginationNavigationCallbacks, type PaginationElements } from './interface';
+import { PAGINATION_ATTRIBUTES, type PaginationNavigationCallbacks, type PaginationElements } from './interface';
 
 /**
  * Encapsulates pagination navigation event handling and button state updates.
