@@ -3,7 +3,7 @@
     'label' => 'Bordered checkbox',
     'name' => 'borderedCheck',
     'value' => '1',
-    'classList' => ['c-option--bordered'],
+    'bordered' => true,
 ])
 @endoption
 
@@ -13,15 +13,15 @@
     'name' => 'borderedCheckChecked',
     'value' => '1',
     'checked' => true,
-    'classList' => ['c-option--bordered'],
+    'bordered' => true,
 ])
 @endoption
 
 @option([
-    'type' => 'checkbox',
-    'label' => 'Filled and bordered checkbox',
-    'name' => 'filledBorderedCheck',
+    'type' => 'radio',
+    'label' => 'Bordered radio',
+    'name' => 'borderedRadio',
     'value' => '1',
-    'classList' => ['c-option--filled', 'c-option--bordered'],
+    'bordered' => true,
 ])
 @endoption

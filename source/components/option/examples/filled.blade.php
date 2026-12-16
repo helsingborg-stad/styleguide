@@ -3,7 +3,7 @@
     'label' => 'Filled checkbox',
     'name' => 'filledCheck',
     'value' => '1',
-    'classList' => ['c-option--filled'],
+    'filled' => true,
 ])
 @endoption
 
@@ -13,7 +13,7 @@
     'name' => 'filledCheckChecked',
     'value' => '1',
     'checked' => true,
-    'classList' => ['c-option--filled'],
+    'filled' => true,
 ])
 @endoption
 
@@ -22,6 +22,6 @@
     'label' => 'Filled radio',
     'name' => 'filledRadio',
     'value' => '1',
-    'classList' => ['c-option--filled'],
+    'filled' => true,
 ])
 @endoption

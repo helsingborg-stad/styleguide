@@ -10,6 +10,7 @@
     "color--primary-contrast",
     "color--primary-border",
     "color--secondary-border",
+    "color--surface-contrast-muted",
     "color--surface",
     "color--danger",
     "color--success",
