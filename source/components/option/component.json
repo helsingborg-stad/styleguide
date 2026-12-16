@@ -9,6 +9,7 @@
     "color--secondary",
     "color--secondary-contrast",
     "color--secondary-border",
+    "color--surface-contrast-muted",
     "color--surface",
     "color--danger",
     "color--success",
