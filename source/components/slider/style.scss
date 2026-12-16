@@ -458,6 +458,18 @@ $container-width-md: 640px;
         }
     }
 
+    // Touch devices swipe, so the arrows can be left out there.
+    @media (hover: none) and (pointer: coarse) {
+
+        &.c-slider--hide-navigation-on-touch {
+
+            .c-slider__arrows,
+            &.c-slider--compact-navigation:not(.c-slider--has-title) .c-slider__arrows {
+                display: none;
+            }
+        }
+    }
+
     /** Modifiers */
 
     &--is-paused {

@@ -3,6 +3,7 @@
     'slidesPerPage' => 4,
     'peekSlides' => true,
     'narrowOnly' => true,
+    'hideNavigationOnTouch' => true,
 ])
 
     @foreach (['Housing', 'Schools', 'Health and care', 'Culture and leisure'] as $index => $title)

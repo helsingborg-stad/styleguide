@@ -37,7 +37,7 @@
     "narrow_only": {
         "grid": "",
         "heading": "Narrow only",
-        "text": "Set narrowOnly to use the slider only in narrow containers. Below a 640 px slider container it scrolls sideways like any slider. From 640 px it becomes a plain grid with the same responsive columns, but never narrower than --c-slider--grid-min-column-width, the arrows are hidden and the track is no longer announced or focusable as a carousel. Set --c-slider--bleed to let the scrolling track run into the surrounding gutter while slides still snap in line with the content, and --c-slider--scroll-gap to use another gap while the slider scrolls."
+        "text": "Set narrowOnly to use the slider only in narrow containers. Below a 640 px slider container it scrolls sideways like any slider. From 640 px it becomes a plain grid with the same responsive columns, but never narrower than --c-slider--grid-min-column-width, the arrows are hidden and the track is no longer announced or focusable as a carousel. Set --c-slider--bleed to let the scrolling track run into the surrounding gutter while slides still snap in line with the content, and --c-slider--scroll-gap to use another gap while the slider scrolls. hideNavigationOnTouch leaves out the arrows on touch devices, where users swipe."
     },
     "slider_with_segment": {
         "grid": "",
