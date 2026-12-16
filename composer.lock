@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "174a60367a4bba818207ce9113477934",
+    "content-hash": "77fa648b15267192d0018a587027ffe4",
     "packages": [
         {
             "name": "brick/math",
@@ -343,16 +343,16 @@
         },
         {
             "name": "helsingborg-stad/component-library",
-            "version": "6.9.6",
+            "version": "6.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/component-library.git",
-                "reference": "f97e096cd903e6dc05d8319f9158874eb925bb93"
+                "reference": "d7b541b22662cc0e49b9508c7df0fdbb31a67f54"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/helsingborg-stad/component-library/zipball/f97e096cd903e6dc05d8319f9158874eb925bb93",
-                "reference": "f97e096cd903e6dc05d8319f9158874eb925bb93",
+                "url": "https://api.github.com/repos/helsingborg-stad/component-library/zipball/d7b541b22662cc0e49b9508c7df0fdbb31a67f54",
+                "reference": "d7b541b22662cc0e49b9508c7df0fdbb31a67f54",
                 "shasum": ""
             },
             "require": {
@@ -386,9 +386,9 @@
             "description": "A library of components for use in WordPress",
             "support": {
                 "issues": "https://github.com/helsingborg-stad/component-library/issues",
-                "source": "https://github.com/helsingborg-stad/component-library/tree/6.9.6"
+                "source": "https://github.com/helsingborg-stad/component-library/tree/6.10.0"
             },
-            "time": "2026-12-16T09:30:15+00:00"
+            "time": "2026-12-16T13:05:13+00:00"
         },
         {
             "name": "helsingborg-stad/material-design-icons-json-svg-font-reduced",
