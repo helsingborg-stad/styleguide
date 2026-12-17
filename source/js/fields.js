@@ -36,13 +36,6 @@ class Fields {
 					this.getFieldWrapper(input).querySelector('.c-field__error').remove();
 				}
 			}
-
-			if (input.closest('.c-select--multiselect')) {
-				const multiSelect = input.closest('.c-select--multiselect');
-				multiSelect.querySelector('.c-select__options').addEventListener('click', (e) => {
-					this.form.dispatchEvent(formEmpty);
-				});
-			}
 		});
 		this.setValidationListeners(params);
 	}
