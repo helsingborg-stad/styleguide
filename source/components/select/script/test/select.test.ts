@@ -2,7 +2,7 @@ import { findByRole, getByRole, getByText } from '@testing-library/dom';
 import UserEvent from '@testing-library/user-event';
 import { renderComponent } from '../../../../js/helpers/ComponentRenderer';
 import { SelectComponentObserver } from '../../index';
-import { Select, SelectElementSelector } from '../select';
+import { SelectElementSelector } from '../selectConfig';
 
 interface ISelectData {
 	label: string;
@@ -43,6 +43,10 @@ async function renderSelectComponent(partialModalData: Partial<ISelectData>) {
 	new SelectComponentObserver();
 	return component;
 }
+
+// jsdom has no popover API.
+HTMLElement.prototype.togglePopover = jest.fn();
+HTMLElement.prototype.hidePopover = jest.fn();
 
 describe('Select', () => {
 	afterEach(() => {

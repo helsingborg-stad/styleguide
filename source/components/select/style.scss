@@ -304,7 +304,7 @@ $_: "c-select";
         }
     }
 
-    &.is-open {
+    &:has(.#{$_}__dropdown:popover-open) {
 
         .#{$_}__field-container .c-field__inner {
             border-bottom-left-radius: 0;
@@ -312,8 +312,6 @@ $_: "c-select";
         }
 
         .#{$_}__dropdown {
-            z-index: 6;
-            display: block;
             border-top: none;
             border-top-left-radius: 0;
             border-top-right-radius: 0;
@@ -332,14 +330,10 @@ $_: "c-select";
 
     .#{$_}__dropdown {
         animation: c-select-dropdown-expand var(--duration-180) var(--ease-out) both;
-        display: none;
         background-color: tokens.getRawValue($_, "color--surface");
-        position: absolute;
-        top: 100%;
-        width: 100%;
+        width: anchor-size(width);
         max-height: tokens.getCalculatedValue($_, "base", 30);
         overflow-y: auto;
-        z-index: 2;
         padding: tokens.getCalculatedValue($_, "base", 1) 0;
         border: var(--border-width-input, 1px) solid tokens.getRawValue($_, "color--surface-border");
         border-bottom-left-radius: tokens.getCalculatedValue($_, "border-radius");

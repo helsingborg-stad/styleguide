@@ -1,4 +1,6 @@
+import { Popover } from './script/popover';
 import { Select } from './script/select';
+import { createSelectConfig } from './script/selectConfig';
 
 export class SelectComponentObserver {
 	private readonly selectComponentElementAttribute = 'data-js-select-component'; //Add to main div of component
@@ -39,7 +41,10 @@ export class SelectComponentObserver {
 
 	public createInstance(selects: HTMLElement[]): void {
 		selects.forEach((select) => {
-			new Select(select);
+			const config = createSelectConfig(select);
+			const popover = new Popover(config.actionOverlay, config.dropdown).init();
+
+			new Select(config, popover);
 		});
 	}
 }

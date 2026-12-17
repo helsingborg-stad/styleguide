@@ -1,73 +1,36 @@
-export enum SelectElementSelector {
-	selectElementAttribute = 'data-js-select-element',
-	maxSelectionsAttribute = 'data-js-select-max',
-	selectClearAttribute = 'data-js-select-clear',
-	selectDropdownElementAttribute = 'data-js-dropdown-element',
-	selectDropdownOptionElementAttribute = 'data-js-dropdown-option',
-	actionOverlayElementAttribute = 'data-js-select-action-overlay',
-	placeholderAttribute = 'data-js-placeholder',
-	activeOptionCssClass = 'is-selected',
-	emptySelectCssClass = 'is-empty',
-	expandLessIconCssClass = 'c-icon--expand-less',
-	expandMoreIconCssClass = 'c-icon--expand-more',
-	searchFieldElementAttribute = 'data-js-select-search-input',
-}
+import type { Popover } from './popover';
+import { type SelectConfig, SelectElementSelector } from './selectConfig';
 
 export class Select {
-	private element: HTMLElement;
-	private selectElement: HTMLSelectElement;
-	private dropdownElement: HTMLElement;
-	private actionOverlayElement: HTMLElement;
-	private dropdownOptionElements: NodeListOf<HTMLElement>;
-	private clearButton: HTMLElement | null;
-	private dropDownElement: HTMLElement;
-	private expandLessIcon: HTMLElement;
-	private expandMoreIcon: HTMLElement;
-	private optionTemplate: HTMLTemplateElement;
-	private placeholderText: string;
-	private searchFieldElement: HTMLInputElement | null = null;
-
-	constructor(element: HTMLElement) {
-		this.element = element;
-		this.selectElement = this.getSelectElement();
-		this.dropdownElement = this.getDropdownElement();
-		this.actionOverlayElement = this.getActionOverlayElement();
-		this.dropdownOptionElements = this.getDropdownOptionElements();
-		this.dropDownElement = this.element.querySelector(`[${SelectElementSelector.selectDropdownElementAttribute}]`) as HTMLElement;
-		this.clearButton = this.element.querySelector(`[${SelectElementSelector.selectClearAttribute}]`);
-		this.expandLessIcon = this.element.querySelector(`.${SelectElementSelector.expandLessIconCssClass}`) as HTMLElement;
-		this.expandMoreIcon = this.element.querySelector(`.${SelectElementSelector.expandMoreIconCssClass}`) as HTMLElement;
-		this.placeholderText = this.element.querySelector(`[${SelectElementSelector.placeholderAttribute}]`)?.getAttribute(SelectElementSelector.placeholderAttribute) || '';
-		this.optionTemplate = this.element.querySelector('template') as HTMLTemplateElement;
-		this.searchFieldElement = this.element.querySelector(`[${SelectElementSelector.searchFieldElementAttribute}]`);
-
+	constructor(
+		private config: SelectConfig,
+		private popover: Popover,
+	) {
 		this.setupEventListeners();
 	}
 
 	setupEventListeners() {
 		this.setupOptionsObserver();
-		this.selectElement.addEventListener('focusin', (e) => this.triggerDropdown(e));
-		this.element.addEventListener('focusout', (e) => this.triggerBlurEvent(e));
-		this.selectElement.addEventListener('change', () => this.disableMultiSelectOptionsWhenMaxSelectionsReached());
-		this.selectElement.addEventListener('change', () => this.updatePlaceholderText());
-		this.selectElement.addEventListener('change', () => this.setIsEmptyState());
-		this.selectElement.addEventListener('change', () => this.updateClearButtonVisibilityState());
-		this.selectElement.addEventListener('change', () => this.closeSingleSelectDropdown());
-		this.actionOverlayElement.addEventListener('keydown', (event) => this.openDropdownOnSpacebar(event));
-		this.clearButton?.addEventListener('click', () => this.setSingleSelectValue(null));
-		this.element.addEventListener('classListChange', () => this.updateDropdownAriaStateOnTopElementClassListChange());
-		this.element.addEventListener('classListChange', () => this.updateExpandIconsAriaStateOnTopElementClassListChange());
-		this.actionOverlayElement.addEventListener('click', () => this.focusSearchInput());
-		this.searchFieldElement?.addEventListener('input', (e: Event) => this.handleSearchInput(e as InputEvent));
+		this.config.select.addEventListener('focusin', (e) => this.triggerDropdown(e));
+		this.config.element.addEventListener('focusout', (e) => this.triggerBlurEvent(e));
+		this.config.select.addEventListener('change', () => this.disableMultiSelectOptionsWhenMaxSelectionsReached());
+		this.config.select.addEventListener('change', () => this.updatePlaceholderText());
+		this.config.select.addEventListener('change', () => this.setIsEmptyState());
+		this.config.select.addEventListener('change', () => this.updateClearButtonVisibilityState());
+		this.config.select.addEventListener('change', () => this.closeSingleSelectDropdown());
+		this.config.actionOverlay.addEventListener('keydown', (event) => this.openDropdownOnSpacebar(event));
+		this.config.clearButton?.addEventListener('click', () => this.setSingleSelectValue(null));
+		this.config.actionOverlay.addEventListener('click', () => this.focusSearchInput());
+		this.config.searchField?.addEventListener('input', (e: Event) => this.handleSearchInput(e as InputEvent));
 
 		this.runFunctionsRequiredForInitialization();
 	}
 
 	focusSearchInput() {
-		if (this.searchFieldElement) {
-			this.searchFieldElement.value = '';
+		if (this.config.searchField) {
+			this.config.searchField.value = '';
 			setTimeout(() => {
-				this.searchFieldElement?.focus();
+				this.config.searchField?.focus();
 			}, 100); // slight delay to ensure dropdown is open
 		}
 	}
@@ -76,7 +39,7 @@ export class Select {
 		const target = e.target as HTMLInputElement;
 		const searchTerm = target.value.toLowerCase().trim();
 
-		const optionElements = this.dropdownElement.querySelectorAll<HTMLElement>(`[${SelectElementSelector.selectDropdownOptionElementAttribute}]`);
+		const optionElements = this.config.dropdown.querySelectorAll<HTMLElement>(`[${SelectElementSelector.selectDropdownOptionElementAttribute}]`);
 		let allHidden = true;
 		optionElements.forEach((optionElement) => {
 			const optionLabelElement = optionElement.querySelector('.c-select__option-label');
@@ -91,40 +54,23 @@ export class Select {
 		});
 
 		if (allHidden) {
-			this.element.classList.add('search-no-results');
+			this.config.element.classList.add('search-no-results');
 		} else {
-			this.element.classList.remove('search-no-results');
+			this.config.element.classList.remove('search-no-results');
 		}
 	}
 
 	isIos(): boolean {
-		return this.element.classList.contains('is-ios');
+		return this.config.element.classList.contains('is-ios');
 	}
 
 	isAndroid(): boolean {
-		return this.element.classList.contains('is-android');
-	}
-
-	updateExpandIconsAriaStateOnTopElementClassListChange(): void {
-		const isOpen = this.element.classList.contains('is-open');
-		this.expandMoreIcon.setAttribute('aria-hidden', Boolean(isOpen).toString());
-		this.expandLessIcon.setAttribute('aria-hidden', Boolean(!isOpen).toString());
-	}
-
-	updateDropdownAriaStateOnTopElementClassListChange(): void {
-		const isOpen = this.element.classList.contains('is-open');
-		this.dropDownElement.setAttribute('aria-hidden', Boolean(!isOpen).toString());
+		return this.config.element.classList.contains('is-android');
 	}
 
 	closeSingleSelectDropdown(): void {
 		if (!this.isMultiSelect()) {
-			const element = this.element.classList;
-			if (element.contains('is-open')) {
-				if (this.searchFieldElement) {
-					this.searchFieldElement.value = '';
-				}
-				element.remove('is-open');
-			}
+			this.popover.hide();
 		}
 	}
 
@@ -152,7 +98,7 @@ export class Select {
 	openDropdownOnSpacebar(event: KeyboardEvent): any {
 		if (event.key === ' ') {
 			event.preventDefault();
-			this.actionOverlayElement.click();
+			this.config.actionOverlay.click();
 		}
 	}
 
@@ -164,15 +110,6 @@ export class Select {
 		this.updateClearButtonVisibilityState();
 		this.updatePlaceholderText();
 		this.disableMultiSelectOptionsWhenMaxSelectionsReached();
-		this.setupClassListChangeEventDispatcher();
-	}
-
-	setupClassListChangeEventDispatcher() {
-		const classListChangeMutationObserver = new MutationObserver((mutations) => {
-			mutations.forEach((mutation) => mutation.attributeName === 'class' && mutation.target.dispatchEvent(new Event('classListChange')));
-		});
-
-		classListChangeMutationObserver.observe(this.element, { attributes: true });
 	}
 
 	// This function is used to trigger the dropdown the label is clicked
@@ -181,15 +118,15 @@ export class Select {
 			return;
 		}
 
-		this.actionOverlayElement.click();
-		this.actionOverlayElement.focus();
+		this.config.actionOverlay.click();
+		this.config.actionOverlay.focus();
 	}
 	// This method is used to trigger the blur event on the select element when the focus is moved outside of it
 	private triggerBlurEvent(e: FocusEvent) {
 		const relatedTarget = e.relatedTarget as HTMLElement | null;
 
-		if (!relatedTarget || !this.element.contains(relatedTarget)) {
-			this.selectElement.dispatchEvent(new Event('blur'));
+		if (!relatedTarget || !this.config.element.contains(relatedTarget)) {
+			this.config.select.dispatchEvent(new Event('blur'));
 		}
 	}
 
@@ -197,12 +134,12 @@ export class Select {
 		if (!this.isMultiSelect()) return;
 
 		const limitReached = this.maxSelectionsReached();
-		const optionElements = this.selectElement.querySelectorAll<HTMLOptionElement>('option');
+		const optionElements = this.config.select.querySelectorAll<HTMLOptionElement>('option');
 
 		optionElements.forEach((optionElement) => {
 			const disabled = limitReached && !optionElement.selected;
 			const optionListElementSelector = `[${SelectElementSelector.selectDropdownOptionElementAttribute}="${optionElement.value}"]`;
-			const optionListElement = this.dropdownElement.querySelector<HTMLElement>(optionListElementSelector);
+			const optionListElement = this.config.dropdown.querySelector<HTMLElement>(optionListElementSelector);
 
 			optionElement.disabled = disabled;
 			optionListElement?.setAttribute('aria-disabled', disabled ? 'true' : 'false');
@@ -210,11 +147,11 @@ export class Select {
 	}
 
 	updatePlaceholderText() {
-		const optionElements = this.selectElement.querySelectorAll<HTMLOptionElement>('option:checked');
+		const optionElements = this.config.select.querySelectorAll<HTMLOptionElement>('option:checked');
 		const placeholderText = Array.from(optionElements)
 			.map((option) => option.textContent?.trim())
 			.join(', ');
-		this.actionOverlayElement.textContent = placeholderText ? placeholderText : this.placeholderText;
+		this.config.actionOverlay.textContent = placeholderText ? placeholderText : this.config.placeholderText;
 	}
 
 	updateSelectedItemsListeners(updatedVisualOptionsList: NodeListOf<Element> | false = false): void {
@@ -229,10 +166,10 @@ export class Select {
 	}
 
 	updateClearButtonVisibilityState() {
-		const clearButton = this.element.querySelector(`[${SelectElementSelector.selectClearAttribute}]`);
+		const clearButton = this.config.clearButton;
 		if (!clearButton) return;
 
-		if (this.selectElement.value === '') {
+		if (this.config.select.value === '') {
 			clearButton?.setAttribute('aria-hidden', 'true');
 		} else {
 			clearButton?.setAttribute('aria-hidden', 'false');
@@ -251,7 +188,7 @@ export class Select {
 		}
 
 		selectedValues.forEach((value) => {
-			const option = this.dropdownElement.querySelector(`[${SelectElementSelector.selectDropdownOptionElementAttribute}="${value}"]`);
+			const option = this.config.dropdown.querySelector(`[${SelectElementSelector.selectDropdownOptionElementAttribute}="${value}"]`);
 			if (option instanceof HTMLElement) {
 				option.classList.add(SelectElementSelector.activeOptionCssClass);
 				option.setAttribute('aria-selected', 'true');
@@ -267,7 +204,7 @@ export class Select {
 	}
 
 	getMaxSelections(): number {
-		const maxSelections = this.selectElement.getAttribute(SelectElementSelector.maxSelectionsAttribute);
+		const maxSelections = this.config.select.getAttribute(SelectElementSelector.maxSelectionsAttribute);
 		return maxSelections ? parseInt(maxSelections) : 0;
 	}
 
@@ -290,8 +227,8 @@ export class Select {
 	}
 
 	getOptionElementByValue(value: string) {
-		for (let i = 0; i < this.selectElement.options.length; i++) {
-			const option = this.selectElement.options[i];
+		for (let i = 0; i < this.config.select.options.length; i++) {
+			const option = this.config.select.options[i];
 			if (option.value === value) {
 				return option;
 			}
@@ -299,30 +236,30 @@ export class Select {
 	}
 
 	dispatchSelectChangeEvent() {
-		this.selectElement.dispatchEvent(new Event('change'));
+		this.config.select.dispatchEvent(new Event('change'));
 	}
 
 	setSingleSelectValue(newValue: string | null) {
-		this.selectElement.value = newValue || '';
+		this.config.select.value = newValue || '';
 		this.dispatchSelectChangeEvent();
 	}
 
 	setIsEmptyState() {
-		if (this.selectElement.value === '') {
-			this.element.classList.add(SelectElementSelector.emptySelectCssClass);
+		if (this.config.select.value === '') {
+			this.config.element.classList.add(SelectElementSelector.emptySelectCssClass);
 		} else {
-			this.element.classList.remove(SelectElementSelector.emptySelectCssClass);
+			this.config.element.classList.remove(SelectElementSelector.emptySelectCssClass);
 		}
 	}
 
 	updateVisualRepresentation(): void {
-		this.selectElement.addEventListener('change', () => {
-			this.resetDropdownElement(this.dropdownElement);
+		this.config.select.addEventListener('change', () => {
+			this.resetDropdownElement(this.config.dropdown);
 
 			const selectedValues = this.getSelectedValues();
 			if (selectedValues.length) {
 				selectedValues.forEach((value) => {
-					const option = this.dropdownElement.querySelector(`[${SelectElementSelector.selectDropdownOptionElementAttribute}="${value}"]`);
+					const option = this.config.dropdown.querySelector(`[${SelectElementSelector.selectDropdownOptionElementAttribute}="${value}"]`);
 					if (option instanceof HTMLElement) {
 						option.classList.add(SelectElementSelector.activeOptionCssClass);
 						option.setAttribute('aria-selected', 'true');
@@ -365,12 +302,12 @@ export class Select {
 			options = [];
 		});
 
-		optionsObserver.observe(this.selectElement, observerOptions);
+		optionsObserver.observe(this.config.select, observerOptions);
 	}
 
 	addNewOptionsToList(options: HTMLOptionElement[]) {
 		options.forEach((option) => {
-			const optionTemplateClone = this.optionTemplate.content.cloneNode(true) as DocumentFragment;
+			const optionTemplateClone = this.config.optionTemplate.content.cloneNode(true) as DocumentFragment;
 			const dropdownOptionElement = optionTemplateClone.querySelector('.c-select__option') as HTMLElement;
 			if (!dropdownOptionElement || !optionTemplateClone) return;
 			dropdownOptionElement.dataset.jsDropdownOption = option.value;
@@ -381,41 +318,25 @@ export class Select {
 				optionLabelElement.textContent = option.textContent;
 			}
 
-			this.dropdownElement.appendChild(optionTemplateClone);
+			this.config.dropdown.appendChild(optionTemplateClone);
 		});
 
 		this.updateSelectedItemsListeners(this.getUpdatedVisualOptionsList());
 	}
 
 	getUpdatedVisualOptionsList() {
-		return this.dropdownElement.querySelectorAll(`[${SelectElementSelector.selectDropdownOptionElementAttribute}].is-fetched`) ?? false;
+		return this.config.dropdown.querySelectorAll(`[${SelectElementSelector.selectDropdownOptionElementAttribute}].is-fetched`) ?? false;
 	}
 
 	getSelectedValues(): string[] {
-		return this.isMultiSelect() ? Array.from(this.selectElement.selectedOptions).map((option) => option.value) : [this.selectElement.value];
+		return this.isMultiSelect() ? Array.from(this.config.select.selectedOptions).map((option) => option.value) : [this.config.select.value];
 	}
 
 	getVisualOptionsList(): NodeListOf<HTMLElement> {
-		return this.dropdownElement.querySelectorAll(`[${SelectElementSelector.selectDropdownOptionElementAttribute}]`);
-	}
-
-	getSelectElement(): HTMLSelectElement {
-		return this.element.querySelector(`[${SelectElementSelector.selectElementAttribute}]`) as HTMLSelectElement;
+		return this.config.dropdown.querySelectorAll(`[${SelectElementSelector.selectDropdownOptionElementAttribute}]`);
 	}
 
 	isMultiSelect(): boolean {
-		return this.selectElement.hasAttribute('multiple');
-	}
-
-	getDropdownElement(): HTMLElement {
-		return this.element.querySelector(`[${SelectElementSelector.selectDropdownElementAttribute}]`) as HTMLElement;
-	}
-
-	getActionOverlayElement(): HTMLElement {
-		return this.element.querySelector(`[${SelectElementSelector.actionOverlayElementAttribute}]`) as HTMLElement;
-	}
-
-	getDropdownOptionElements(): any {
-		return this.element.querySelectorAll(`[${SelectElementSelector.selectDropdownOptionElementAttribute}]`);
+		return this.config.select.hasAttribute('multiple');
 	}
 }
