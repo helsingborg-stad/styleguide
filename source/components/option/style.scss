@@ -1,394 +1,143 @@
-@use "../../sass/mixin/focus";
 @use "../../sass/mixin/tokens";
+@use "../../sass/mixin/focus";
 
 $_: "c-option";
 
 @include tokens.create($_, getComponentTokens($_));
 
 .#{$_} {
-    --#{$_}--font-size-btn-sm: 0.775rem;
-    --#{$_}--font-size-btn-md: #{tokens.getRawValue($_, "font-size-100")};
-    --#{$_}--color--disabled: #{tokens.getRawValue($_, "color--surface-muted")};
+    --#{$_}--font-size: #{tokens.getRawValue($_, "font-size-100")};
+    --#{$_}--background-color: unset;
+    --#{$_}--border-color: unset;
+    --#{$_}--inner-padding--size-multiplier: 2;
+    --#{$_}--inner-padding--multiplier: 0;
+    --#{$_}--border-color: none;
+    --#{$_}--border-size: 0px;
+    --#{$_}--icon-color: inherit;
+    --#{$_}--font-color: inherit;
+    --#{$_}--validity-font-color: inherit;
+    --#{$_}--validity-icon-color: inherit;
+    --#{$_}--font-color-muted: #{tokens.getRawValue($_, "color--surface-contrast-muted")};
+    --#{$_}--description-font-size: #{tokens.getRawValue($_, "font-size-90")};
 
-    &.#{$_}__checkbox {
+    display: inline flex;
+    width: 100%;
+    background-color: var(--#{$_}--background-color);
+    outline: var(--#{$_}--border-size) solid var(--#{$_}--border-color);
+    outline-offset: calc(var(--#{$_}--border-size) * -1);
+    border-radius: tokens.getCalculatedValue($_, "border-radius", 1);
+    transition: outline-color var(--duration-180) var(--ease-out), background-color var(--duration-180) var(--ease-out);
+    --icon-color: var(--#{$_}--validity-icon-color, var(--#{$_}--icon-color));
 
-        :focus-visible+label {
-            @include focus.focus();
-        }
+    :focus-visible+label {
+        @include focus.focus();
+    }
 
+    .#{$_}__input {
+        appearance: none;
+        pointer-events: none;
+    }
+
+    .#{$_}__label {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: tokens.getCalculatedValue($_, "space", 1);
         width: 100%;
-
-        .#{$_}__checkbox--label-box {
-            align-self: center;
-            position: relative;
-            height: 18px;
-            width: 18px;
-            border: 2px solid tokens.getRawValue($_, "color--primary");
-            background-color: tokens.getRawValue($_, "color--surface");
-            border-radius: tokens.getCalculatedValue($_, "border-radius", 0.25);
-            cursor: pointer;
-        }
-
-        .#{$_}__checkbox--hidden-box:checked:disabled+.#{$_}__checkbox--label,
-        &.is-disabled .#{$_}__checkbox--hidden-box:checked+.#{$_}__checkbox--label {
-
-            .#{$_}__checkbox--label-box,
-            .#{$_}__radio--label-box {
-                background: var(--#{$_}--color--disabled);
-                border-color: var(--#{$_}--color--disabled);
-            }
-        }
-
-        .#{$_}__checkbox--hidden-box:checked+.#{$_}__checkbox--label {
-
-            .#{$_}__checkbox--label-text {
-                font-style: normal;
-                font-weight: var(--font-weight-normal, 400);
-                color: tokens.getRawValue($_, "color--surface-contrast");
-            }
-
-            .#{$_}__checkbox--label-box {
-                background: tokens.getRawValue($_, "color--primary");
-
-                &:after {
-                    content: "";
-                    display: block;
-                    position: absolute;
-                    top: -2px;
-                    left: 4px;
-                    width: 5px;
-                    height: 11px;
-                    border: solid tokens.getRawValue($_, "color--surface");
-                    border-width: 0 2px 2px 0;
-                    transform: rotate(45deg);
-                }
-            }
-
-        }
-
-        &.#{$_}--sm {
-            .#{$_}__checkbox--label-text {
-                font-size: var(--#{$_}--font-size-btn-sm);
-                line-height: var(--#{$_}--font-size-btn-sm);
-            }
-
-            .#{$_}__checkbox--label-box {
-                width: 16px;
-                height: 16px;
-            }
-
-            .#{$_}__checkbox--hidden-box:checked+.#{$_}__checkbox--label {
-                .#{$_}__checkbox--label-box:after {
-                    top: -1px;
-                    width: 3px;
-                    height: 9px;
-                }
-            }
-        }
-
+        padding: calc(var(--#{$_}--inner-padding--multiplier) * var(--#{$_}--inner-padding--size-multiplier) * #{tokens.getRawValue($_, "base")});
     }
 
-    &__radio {
-
-        :focus-visible+label {
-            @include focus.focus();
-        }
-
-        .#{$_}__radio--label-box {
-            align-self: center;
-            position: relative;
-            height: 20px;
-            width: 20px;
-            border: 2px solid tokens.getRawValue($_, "color--primary");
-            background-color: tokens.getRawValue($_, "color--surface");
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        .#{$_}__radio--hidden-box:checked+.#{$_}__radio--label {
-
-            .#{$_}__radio--label-text {
-                font-style: normal;
-                font-weight: var(--font-weight-medium, 500);
-                color: tokens.getRawValue($_, "color--surface-contrast");
-            }
-
-            .#{$_}__radio--label-box {
-
-                &:after {
-                    animation: pop-in 150ms;
-                    content: "";
-                    display: block;
-                    position: absolute;
-                    top: 3px;
-                    left: 3px;
-                    width: 10px;
-                    height: 10px;
-                    background-color: tokens.getRawValue($_, "color--primary");
-                    border-radius: 50%;
-                }
-
-                @media (forced-colors: active) {
-
-                    &:after {
-                        box-sizing: border-box;
-                        border: 5px solid CanvasText;
-                    }
-                }
-            }
-
-            .#{$_}__radio--label-text {
-
-                &:after {
-                    width: 85%;
-                }
-            }
-        }
+    .#{$_}__label-main {
+        display: flex;
+        align-items: center;
+        gap: tokens.getCalculatedValue($_, "space", 1.5);
     }
 
-    .#{$_}__checkbox,
-    .#{$_}__radio {
+    .#{$_}__label-text,
+    .#{$_}__aside {
+        font-size: var(--#{$_}--font-size);
+        color: var(--#{$_}--validity-font-color, var(--#{$_}--font-color));
+    }
+
+    .#{$_}__description {
+        font-size: var(--#{$_}--description-font-size);
+        color: var( --#{$_}--font-color-muted);
+    }
+
+    .#{$_}__label-main-inner {
         display: flex;
         flex-direction: column;
-        margin: 0;
-        padding: 0;
-        width: 80%;
-        max-width: 500px;
-        background-color: tokens.getRawValue($_, "color--surface");
-        list-style: none;
-        overflow: hidden;
     }
 
-    .#{$_}__checkbox--hidden-box,
-    .#{$_}__radio--hidden-box {
-        position: absolute;
-        height: 1px;
-        width: 1px;
-        margin: -1px;
-        white-space: nowrap;
-        appearance: none;
-        overflow: hidden;
-        border: 0;
+    // Sizes, sm, md, lg
+    &.#{$_}--sm {
+        --#{$_}--font-size: #{tokens.getRawValue($_, "font-size-90")};
+        --#{$_}--inner-padding--size-multiplier: 1;
+    }
 
-        &:focus-visible {
-            outline: none;
-            z-index: -1;
+    &.#{$_}--md {
+        --#{$_}--inner-padding--size-multiplier: 2;
+    }
+
+    &.#{$_}--lg {
+        --#{$_}--description-font-size: #{tokens.getRawValue($_, "font-size-100")};
+        --#{$_}--font-size: #{tokens.getRawValue($_, "font-size-200")};
+        --#{$_}--inner-padding--size-multiplier: 2.5;
+    }
+
+    // Filled
+    &.#{$_}--filled {
+        --#{$_}--background-color: #{tokens.getRawValue($_, "color--surface")};
+
+        &:hover {
+            --#{$_}--background-color: #{tokens.getRawValue($_, "color--surface-alt")};
+        }
+
+        &:has(.#{$_}__input:checked) {
+            --#{$_}--background-color: #{tokens.getRawValue($_, "color--secondary")};
+            --#{$_}--icon-color: #{tokens.getRawValue($_, "color--secondary-contrast")};
+            --#{$_}--font-color: #{tokens.getRawValue($_, "color--secondary-contrast")};
+            --#{$_}--font-color-muted: color-mix(in srgb, var(--#{$_}--background-color) 25%, var(--#{$_}--font-color) 75%);
         }
     }
 
-    .#{$_}__checkbox--label,
-    .#{$_}__radio--label {
-        margin: 0;
-        display: inline-flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        align-items: flex-start;
-        margin-right: tokens.getCalculatedValue($_, "base", 0.5);
+    &.#{$_}--filled:not(.#{$_}--bordered) {
+        --#{$_}--inner-padding--multiplier: 0.5;
     }
 
-    .#{$_}__checkbox--label-text,
-    .#{$_}__radio--label-text {
-        position: relative;
-        cursor: pointer;
-        font-style: italic;
-        flex: 1;
-        color: tokens.getRawValue($_, "color--surface-contrast");
-        padding: tokens.getCalculatedValue($_, "base", 0.5) 10px;
-        font-size: var(--#{$_}--font-size-btn-md);
-        line-height: var(--#{$_}--font-size-btn-md);
+    // Bordered
+    &.#{$_}--bordered {
+        --#{$_}--inner-padding--multiplier: 1;
+        --#{$_}--border-color: #{tokens.getRawValue($_, "color--surface-border")};
+        --#{$_}--border-size: #{tokens.getCalculatedValue($_, "border-width")};
+
+        &:hover,
+        &:has(.#{$_}__input:checked) {
+            --#{$_}--border-color: #{tokens.getRawValue($_, "color--secondary-border")};
+        }
+
+        &:has(.#{$_}__input:checked) {
+            --#{$_}--border-size: #{tokens.getCalculatedValue($_, "border-width", 2)};
+        }
     }
 
-    .#{$_}__input-invalid-message {
-        width: 100%;
-        padding: tokens.getCalculatedValue($_, "base", 1);
-        display: none;
-        font-size: 80%;
-        color: tokens.getRawValue($_, "color--danger-contrast");
-        background-color: tokens.getRawValue($_, "color--danger");
-        border: none;
-        border-radius: 0 0 5px 5px;
-        box-sizing: border-box;
-
-        &.error {
-            display: block;
-            transition: ease-in-out .3s;
-        }
-
-        .c-icon {
-            position: relative;
-            top: 3px;
-        }
+    // Basic states, checked, invalid, valid
+    &:has(.#{$_}__input:checked) {
+        --#{$_}--icon-color: #{tokens.getRawValue($_, "color--secondary")};
     }
 
     &.is-invalid {
-        .#{$_}__checkbox--label-box {
+        --#{$_}--validity-font-color: #{tokens.getRawValue($_, "color--danger")};
+        --#{$_}--validity-icon-color: #{tokens.getRawValue($_, "color--danger")};
 
-            &,
-            &:focus,
-            &:active {
-                border-color: tokens.getRawValue($_, "color--danger");
-            }
-        }
-
-        .#{$_}__checkbox--label-text {
-            color: tokens.getRawValue($_, "color--danger");
+        .#{$_}__label-text {
+            font-style: italic;
         }
     }
 
     &.is-valid {
-        .#{$_}__checkbox--label-box {
-
-            &,
-            &:focus,
-            &:active {
-                border-color: tokens.getRawValue($_, "color--success");
-            }
-        }
-
-        .#{$_}__checkbox--label-text {
-            color: tokens.getRawValue($_, "color--success");
-        }
-    }
-}
-
-// Card appearance: the whole option is a clickable card with a border,
-// hover, checked state and focus ring. Enable with classList ['c-option--card'].
-//
-// Optional label content (passed as label HTML):
-// - .c-option__description – secondary text below the label.
-// - .c-option__aside – short tag shown to the right of the text, or below it
-//   when the card is narrow (container query). Color with
-//   .c-option__aside--success | --danger | --warning.
-.#{$_}.#{$_}--card {
-    container: c-option-card / inline-size;
-    display: block;
-    width: 100%;
-    max-width: none;
-    margin: 0 0 tokens.getCalculatedValue($_, "space", 1);
-    border: tokens.getCalculatedValue($_, "border-width", 1) solid tokens.getRawValue($_, "color--surface-border");
-    border-radius: tokens.getCalculatedValue($_, "border-radius", 1);
-    corner-shape: tokens.getRawValue($_, "corner-shape");
-    background-color: tokens.getRawValue($_, "color--surface");
-    transition:
-        border-color tokens.getRawValue($_, "duration-160") tokens.getRawValue($_, "ease-out"),
-        background-color tokens.getRawValue($_, "duration-160") tokens.getRawValue($_, "ease-out");
-
-    &:hover {
-        background-color: tokens.getRawValue($_, "color--surface-alt");
-    }
-
-    &:has(input:checked) {
-        border-color: tokens.getRawValue($_, "color--primary");
-        box-shadow: 0 0 0 tokens.getCalculatedValue($_, "border-width", 1) tokens.getRawValue($_, "color--primary");
-        background-color: tokens.getRawValue($_, "color--surface-alt");
-    }
-
-    &:has(input:focus-visible) {
-        outline: tokens.getCalculatedValue($_, "border-width", 3) solid tokens.getRawValue($_, "color--focus");
-        outline-offset: tokens.getCalculatedValue($_, "base", 0.75);
-    }
-
-    :focus-visible+label {
-        // The card carries the focus ring instead of the label.
-        outline: none;
-    }
-
-    .#{$_}__checkbox--label,
-    .#{$_}__radio--label {
-        display: flex;
-        align-items: center;
-        gap: tokens.getCalculatedValue($_, "space", 1.5);
-        width: 100%;
-        margin: 0;
-        padding: tokens.getCalculatedValue($_, "space", 2);
-        cursor: pointer;
-    }
-
-    .#{$_}__checkbox--label-box,
-    .#{$_}__radio--label-box {
-        flex-shrink: 0;
-    }
-
-    .#{$_}__checkbox--label-text,
-    .#{$_}__radio--label-text,
-    .#{$_}__checkbox--hidden-box:checked + .#{$_}__checkbox--label .#{$_}__checkbox--label-text,
-    .#{$_}__radio--hidden-box:checked + .#{$_}__radio--label .#{$_}__radio--label-text {
-        min-width: 0;
-        padding: 0;
-        font-style: normal;
-        font-weight: tokens.getRawValue($_, "font-weight-bold");
-        line-height: tokens.getRawValue($_, "line-height-heading");
-        overflow-wrap: anywhere;
-    }
-
-    // Text, description and aside are laid out in a grid when an aside is present.
-    .#{$_}__checkbox--label-text:has(> .#{$_}__aside),
-    .#{$_}__radio--label-text:has(> .#{$_}__aside) {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        align-items: center;
-        column-gap: tokens.getCalculatedValue($_, "space", 1.5);
-
-        @container c-option-card (min-width: 32.5em) {
-            grid-template-columns: minmax(0, 1fr) auto;
-        }
-    }
-
-    .#{$_}__input-invalid-message {
-        border-radius: 0 0 tokens.getCalculatedValue($_, "border-radius", 1) tokens.getCalculatedValue($_, "border-radius", 1);
-    }
-}
-
-.#{$_}__description {
-    display: block;
-    grid-column: 1;
-    margin-top: tokens.getCalculatedValue($_, "space", 0.5);
-    font-size: tokens.getRawValue($_, "font-size-90");
-    font-weight: tokens.getRawValue($_, "font-weight-normal");
-    color: tokens.getRawValue($_, "color--surface-contrast-muted");
-}
-
-.#{$_}__aside {
-    grid-column: 1;
-    justify-self: start;
-    margin-top: tokens.getCalculatedValue($_, "space", 1);
-    padding: tokens.getCalculatedValue($_, "space", 0.5) tokens.getCalculatedValue($_, "space", 0.75);
-    border-radius: tokens.getCalculatedValue($_, "border-radius", 0.5);
-    background-color: tokens.getRawValue($_, "color--surface-alt");
-    color: tokens.getRawValue($_, "color--surface-contrast");
-    font-size: tokens.getRawValue($_, "font-size-80");
-    font-weight: tokens.getRawValue($_, "font-weight-bold");
-    letter-spacing: 0.05em;
-    line-height: tokens.getRawValue($_, "line-height-heading");
-    text-transform: uppercase;
-    white-space: nowrap;
-
-    @container c-option-card (min-width: 32.5em) {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-        justify-self: end;
-        margin-top: 0;
-    }
-
-    &--success {
-        background-color: tokens.getRawValue($_, "color--success");
-        color: tokens.getRawValue($_, "color--success-contrast");
-    }
-
-    &--danger {
-        background-color: tokens.getRawValue($_, "color--danger");
-        color: tokens.getRawValue($_, "color--danger-contrast");
-    }
-
-    &--warning {
-        background-color: tokens.getRawValue($_, "color--warning");
-        color: tokens.getRawValue($_, "color--warning-contrast");
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .#{$_}.#{$_}--card {
-        transition: none;
+        --#{$_}--validity-icon-color: #{tokens.getRawValue($_, "color--success")};
+        --#{$_}--validity-font-color: #{tokens.getRawValue($_, "color--success")};
     }
 }

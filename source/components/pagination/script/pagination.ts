@@ -1,8 +1,8 @@
-import PaginationDomRenderer from './paginationDomRenderer';
-import PaginationNavigation from './paginationNavigation';
-import PaginationSorter from './paginationSorter';
-import PaginationUrlState from './paginationUrlState';
-import PaginationAsyncItemSync from './paginationAsyncItemSync';
+import type PaginationDomRenderer from './paginationDomRenderer';
+import type PaginationNavigation from './paginationNavigation';
+import type PaginationSorter from './paginationSorter';
+import type PaginationUrlState from './paginationUrlState';
+import type PaginationAsyncItemSync from './paginationAsyncItemSync';
 import { PAGINATION_ATTRIBUTES, type PaginationAsyncItemsChange, type PaginationAttributes, type PaginationElements, type PaginationSortMode } from './interface';
 
 /**

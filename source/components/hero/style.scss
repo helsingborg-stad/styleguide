@@ -291,21 +291,13 @@ $_: "c-hero";
         animation-delay: 200ms;
     }
 
-    // A definite text slot keeps container units tied to the space the title gets.
-    :is(.#{$_}__content, .#{$_}__group-content, .#{$_}__text) {
-        container: hero-text / inline-size;
-    }
-
     &:not(.#{$_}--twoColumn) .#{$_}__content {
         inline-size: 100%;
     }
 
     .#{$_}__title {
         overflow-wrap: anywhere;
-        --#{$_}--title-role-size: #{type-roles.size("display")};
-        @container hero-text (inline-size >= 0px) {
-            --#{$_}--title-role-size: #{type-roles.size("display", cqi)};
-        }
+        --#{$_}--title-role-size: #{type-roles.size("display", vw)};
 
         font-size: calc(var(--#{$_}--title-size-multiplier, 1) * var(--#{$_}--font-size-title, var(--#{$_}--title-role-size)));
         text-wrap: balance;
@@ -418,15 +410,7 @@ $_: "c-hero";
             color: inherit;
         }
 
-        .#{$_}__title {
-            container: hero-title / inline-size;
-        }
-
         .#{$_}__title>[data-component="typography"] {
-            @container hero-title (inline-size >= 0px) {
-                --#{$_}--title-role-size: #{type-roles.size("display", cqi)};
-            }
-
             --inherit-font-size: calc(var(--#{$_}--title-size-multiplier, 1) * var(--#{$_}--font-size-title, var(--#{$_}--title-role-size)));
         }
 

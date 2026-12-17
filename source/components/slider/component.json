@@ -3,22 +3,7 @@
 	"apiVersion": 1,
 	"name": "Slider",
 	"slug": "slider",
-	"tokens": [
-		"base",
-		"space",
-		"border-radius",
-		"color--primary",
-		"color--alpha",
-		"font-family-heading",
-		"font-family-base",
-		"font-size-100",
-		"color--alpha-contrast",
-		"shadow-color",
-		"shadow-amount",
-		"color--surface",
-		"duration-100",
-		"duration-180"
-	],
+	"tokens": ["base", "space", "border-radius", "color--primary", "color--alpha", "font-family-heading", "font-family-base", "font-size-100", "color--alpha-contrast", "shadow-color", "shadow-amount", "color--surface", "duration-100", "duration-180"],
 	"componentSettings": [
 		{
 			"id": "layout",
@@ -110,17 +95,6 @@
 					"default": "32",
 					"min": 16,
 					"max": 64,
-					"step": 1,
-					"unit": ""
-				},
-				{
-					"variable": "--segment-card-min-height-multiplier",
-					"label": "Segment Card Minimum Height",
-					"description": "Minimum height for card-layout segments inside a slider, measured in base units.",
-					"type": "range",
-					"default": "70",
-					"min": 32,
-					"max": 120,
 					"step": 1,
 					"unit": ""
 				}

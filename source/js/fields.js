@@ -29,7 +29,7 @@ class Fields {
 				this.getFieldWrapper(input)
 					.querySelector('.c-field__error')
 					.setAttribute('aria-label', input.getAttribute('data-validation-message'));
-				this.getFieldWrapper(input).querySelector('.c-field__error-message').innerHTML =
+				this.getFieldWrapper(input).querySelector('.c-field__error-message').textContent =
 					input.getAttribute('data-validation-message');
 			} else {
 				if (this.getFieldWrapper(input).querySelector('.c-field__error')) {

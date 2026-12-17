@@ -26,7 +26,10 @@ const projectRoot = path.resolve(__dirname, '..', '..');
 const manifestPath = path.join(projectRoot, 'assets', 'dist', 'manifest.json');
 const distPath = path.join(projectRoot, 'assets', 'dist');
 const distJsPath = path.join(distPath, 'js');
-const consolePattern = /console\.(log|info|debug|warn|error)\s*\(/;
+const consolePattern = /console\.(log|info|debug|warn|error)\s*\(/g;
+// Bundled lines can be very long (several statements, or a whole dependency, per line), so each
+// console call is reported with only the code that follows it, and ignore rules match that call alone.
+const consoleSnippetLength = 300;
 const jsConsoleValidationEnabled = process.env.RUN_JS_BUILT_OUTPUT_CONSOLE_VALIDATION === 'true';
 const jsConsoleValidationIt = jsConsoleValidationEnabled ? it : it.skip;
 
@@ -89,21 +92,14 @@ async function findConsoleIssues(bundlePath: string): Promise<ConsoleIssue[]> {
 	const source = await readFile(bundlePath, 'utf8');
 	const lines = source.split('\n');
 
-	return lines.flatMap((lineContent, index) => {
-		const match = lineContent.match(consolePattern);
-		if (!match) {
-			return [];
-		}
-
-		return [
-			{
-				bundle: bundlePath,
-				line: index + 1,
-				method: match[1] as ConsoleIssue['method'],
-				content: lineContent.trim(),
-			},
-		];
-	});
+	return lines.flatMap((lineContent, index) =>
+		Array.from(lineContent.matchAll(consolePattern), (match) => ({
+			bundle: bundlePath,
+			line: index + 1,
+			method: match[1] as ConsoleIssue['method'],
+			content: lineContent.slice(match.index, match.index + consoleSnippetLength).trim(),
+		})),
+	);
 }
 
 function shouldIgnoreIssue(issue: ConsoleIssue, ignoreRules: JsConsoleIgnoreRule[]): boolean {
