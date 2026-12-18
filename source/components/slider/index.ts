@@ -5,6 +5,9 @@ const PAUSE_TOGGLE = 'c-slider__autoslide-toggle';
 const IS_PAUSED = 'c-slider--is-paused';
 const SLIDER_ITEM = 'c-slider__item';
 const SLIDE_BY_PAGE = 'data-js-slider-slide-by-page';
+const NARROW_ONLY = 'c-slider--narrow-only';
+const IS_STATIC = 'data-js-slider-static';
+const CAROUSEL_TRACK_ATTRIBUTES = ['tabindex', 'role', 'aria-roledescription'] as const;
 
 export const SLIDER_READY_EVENT = 'slider:ready';
 export const SLIDER_CHANGE_EVENT = 'slider:change';
@@ -50,6 +53,7 @@ export default class Slider {
         this.updateSlideMotionFromScroll();
         this.updateNavigation();
         this.setupNavigation();
+        this.setupNarrowOnly();
         this.setupAutoplay();
         this.dispatchReadyEvent();
     }
@@ -195,8 +199,50 @@ export default class Slider {
         };
     }
 
+    /**
+     * A narrow only slider is laid out as a grid in wider containers. While it
+     * is not scrollable it should not be announced or focusable as a carousel.
+     */
+    private setupNarrowOnly(): void {
+        const track = this.track;
+        if (!track || !this.sliderElement.classList.contains(NARROW_ONLY) || typeof ResizeObserver === 'undefined') return;
+
+        const carouselAttributes = new Map(
+            CAROUSEL_TRACK_ATTRIBUTES.map((name) => [name, track.getAttribute(name)]),
+        );
+
+        const update = (): void => {
+            const isStatic = getComputedStyle(track).overflowX === 'visible';
+            if (isStatic === this.sliderElement.hasAttribute(IS_STATIC)) return;
+
+            this.sliderElement.toggleAttribute(IS_STATIC, isStatic);
+            carouselAttributes.forEach((value, name) => {
+                if (isStatic || value === null) {
+                    track.removeAttribute(name);
+                } else {
+                    track.setAttribute(name, value);
+                }
+            });
+
+            if (isStatic) {
+                track.removeAttribute('aria-label');
+                this.slides.forEach((slide) => {
+                    slide.removeAttribute('aria-label');
+                    slide.style.removeProperty('--c-slider--slide-progress');
+                });
+            } else {
+                this.setTrackLabel();
+                this.updateSlideMotionFromScroll();
+                this.updateNavigation();
+            }
+        };
+
+        new ResizeObserver(update).observe(this.sliderElement);
+        update();
+    }
+
     private updateNavigation(): void {
-        if (!this.track) return;
+        if (!this.track || this.sliderElement.hasAttribute(IS_STATIC)) return;
 
         const { previous, next } = this.getNavigationButtons();
         const atStart = this.track.scrollLeft <= 1;
