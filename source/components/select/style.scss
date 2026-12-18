@@ -116,6 +116,21 @@ $_: "c-select";
         border-radius: tokens.getCalculatedValue($_, "border-radius", 1);
     }
 
+    // Stays at the top while the options scroll. Covers the popover padding so options do not show above it.
+    .#{$_}__search {
+        position: sticky;
+        top: calc(#{tokens.getCalculatedValue($_, "base", 1)} * -1);
+        z-index: 1;
+        margin: calc(#{tokens.getCalculatedValue($_, "base", 1)} * -1) calc(#{tokens.getCalculatedValue($_, "base", 1)} * -1) tokens.getCalculatedValue($_, "base", 1);
+        padding: tokens.getCalculatedValue($_, "base", 1);
+        background: tokens.getRawValue($_, "color--surface");
+    }
+
+    .#{$_}__search-no-results {
+        padding: tokens.getCalculatedValue($_, "base", 1);
+        color: tokens.getRawValue($_, "color--surface-contrast-muted");
+    }
+
     // Mobile: use the native select instead of the popover
     &.is-ios,
     &.is-android {
