@@ -14,6 +14,7 @@
     "font-size-90",
     "font-size-80",
     "color--surface-border",
+    "color--surface-alt",
     "color--surface-contrast-muted",
     "color--danger-contrast"
   ],

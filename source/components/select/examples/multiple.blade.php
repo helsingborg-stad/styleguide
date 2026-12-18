@@ -8,7 +8,7 @@
             'label' => 'Select Multiple Name',
             'required' => true,
             'placeholder' => "Placeholder in multi ",
-            'preselected' => ['key2', 'key'],
+            'preselected' => ['key2', 'key', 'key1', 'key3'],
             'multiple' => true,
             'options' => [
                 'key'   => 'Option One',

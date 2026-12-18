@@ -20,8 +20,8 @@ $_: "c-select";
 
     // Looks like the input: holds the selected values and the toggle
     .#{$_}__field {
+        position: relative;
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
         gap: tokens.getCalculatedValue($_, "base", .5);
         padding: tokens.getCalculatedValue($_, "base", 1) tokens.getCalculatedValue($_, "base", 2);
@@ -34,20 +34,56 @@ $_: "c-select";
         }
     }
 
-    // The buttons are laid out by the field, next to the toggle
-    .#{$_}__values {
-        display: contents;
-    }
-
-    // Fills the rest of the field, so a click beside the values opens the dropdown
     .#{$_}__toggle {
-        flex: 1 1 8ch;
-        align-self: stretch;
         display: flex;
+        align-self: stretch;
         align-items: center;
         min-height: tokens.getCalculatedValue($_, "base", 4);
         cursor: pointer;
         outline: none;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+    }
+
+    .#{$_}__value-label {
+        display: inline-flex;
+    }
+
+    .#{$_}__values {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: tokens.getCalculatedValue($_, "base", .5);
+
+        // Without values it would still take the field's gap and push the placeholder right
+        &:not(:has(*)) {
+            display: none;
+        }
+    }
+
+    .#{$_}__value {
+        position: relative;
+        cursor: pointer;
+        display: inline-flex;
+        flex: 0 0 max-content;
+        align-items: center;
+        gap: tokens.getCalculatedValue($_, "base", .5);
+        border-radius: tokens.getCalculatedValue($_, "border-radius", 1);
+        border: tokens.getCalculatedValue($_, "border-width") solid tokens.getRawValue($_, "color--surface-border");
+        color: tokens.getRawValue($_, "color--surface-contrast-muted");
+        padding: tokens.getCalculatedValue($_, "base", .25) tokens.getCalculatedValue($_, "base", .5);
+        font-size: tokens.getRawValue($_, "font-size-90");
+        background-color: tokens.getRawValue($_, "color--surface-alt");
+        z-index: 1;
+        transition: color var(--duration-180) var(--ease-out);
+
+        &:hover {
+            color: tokens.getRawValue($_, "color--surface-contrast");
+        }
     }
 
     .#{$_}__placeholder {
