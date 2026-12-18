@@ -90,9 +90,25 @@ $_: "c-select";
         color: tokens.getRawValue($_, "color--surface-contrast-muted");
     }
 
+    // Decorative: when rotated it paints above the toggle's click area, so let clicks through
+    .#{$_}__chevron {
+        flex-shrink: 0;
+        pointer-events: none;
+        margin-inline-start: auto;
+        transition: rotate 200ms ease;
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    .#{$_}__field:has([aria-expanded="true"]) .#{$_}__chevron {
+        rotate: 180deg;
+    }
+
     .#{$_}__popover {
         width: anchor-size(width);
-        max-height: 50vh;
+        max-height: tokens.getCalculatedValue($_, "base", 30);
         overflow: auto;
         padding: tokens.getCalculatedValue($_, "base", 1);
         background: tokens.getRawValue($_, "color--surface");
