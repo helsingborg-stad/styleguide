@@ -1,5 +1,6 @@
 import type Popover from '../../../js/popover/popover';
 import { SelectAttribute } from './interface';
+import SelectClear from './selectClear';
 import SelectDropdown from './selectDropdown';
 import SelectOptionSync from './selectOptionSync';
 import SelectSearch from './selectSearch';
@@ -20,6 +21,7 @@ class Select {
 		const placeholder = this.element.querySelector<HTMLElement>(`[${SelectAttribute.Placeholder}]`);
 		const values = this.element.querySelector<HTMLElement>(`[${SelectAttribute.Values}]`);
 		const valueTemplate = this.element.querySelector<HTMLTemplateElement>(`[${SelectAttribute.ValueTemplate}]`);
+		const clear = this.element.querySelector<HTMLElement>(`[${SelectAttribute.Clear}]`);
 		const popoverElement = this.popover.getPopoverData().popoverElement;
 		const inputs = [...popoverElement.querySelectorAll<HTMLInputElement>(`[${SelectAttribute.Option}]`)];
 		const search = popoverElement.querySelector<HTMLInputElement>(`[${SelectAttribute.Search}]`);
@@ -35,6 +37,10 @@ class Select {
 
 		if (values && valueTemplate) {
 			new SelectValues(select, values, valueTemplate, placeholder, toggle).init();
+		}
+
+		if (clear) {
+			new SelectClear(select, clear, toggle).init();
 		}
 
 		if (search) {

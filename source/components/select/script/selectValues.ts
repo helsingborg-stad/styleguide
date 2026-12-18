@@ -1,5 +1,6 @@
 import { SelectAttribute } from './interface';
 import { dispatchSelectChange, onFormReset } from './selectEvents';
+import { deselectOption, getSelectedOptions } from './selectState';
 
 /**
  * Shows the selected values as buttons in the field. Pressing a button removes that value.
@@ -22,9 +23,7 @@ class SelectValues {
 	}
 
 	private render(): void {
-		// The empty option of a single select is the placeholder, not a value.
-		// Not selectedOptions: jsdom keeps a stale list of it after a form reset.
-		const selected = [...this.select.options].filter((option) => option.selected && option.value !== '');
+		const selected = getSelectedOptions(this.select);
 
 		this.container.replaceChildren(...selected.map((option) => this.createButton(option)));
 
@@ -51,12 +50,7 @@ class SelectValues {
 	private remove(option: HTMLOptionElement, button: HTMLElement): void {
 		const hadFocus = button.contains(document.activeElement);
 
-		if (this.select.multiple) {
-			option.selected = false;
-		} else {
-			this.select.value = '';
-		}
-
+		deselectOption(this.select, option);
 		dispatchSelectChange(this.select);
 
 		// The button is gone after the re-render, so keep keyboard users in the field.

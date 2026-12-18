@@ -90,6 +90,26 @@ $_: "c-select";
         color: tokens.getRawValue($_, "color--surface-contrast-muted");
     }
 
+    // Above the toggle's click area, so it stays clickable. Pushed right, next to the chevron.
+    .#{$_}__clear {
+        position: relative;
+        z-index: 1;
+        flex-shrink: 0;
+        margin-inline-start: auto;
+        // The small button (base * 4.5) is taller than the toggle (base * 4). Let it overflow
+        // into the field's padding, so the field keeps its height when the button is shown.
+        margin-block: tokens.getCalculatedValue($_, "base", -.25);
+
+        // The button's display would otherwise override the hidden attribute
+        &[hidden] {
+            display: none;
+        }
+
+        &:not([hidden]) + .#{$_}__chevron {
+            margin-inline-start: 0;
+        }
+    }
+
     // Decorative: when rotated it paints above the toggle's click area, so let clicks through
     .#{$_}__chevron {
         flex-shrink: 0;

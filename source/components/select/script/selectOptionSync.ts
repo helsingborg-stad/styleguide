@@ -1,4 +1,5 @@
 import { dispatchSelectChange, onFormReset } from './selectEvents';
+import { deselectOption, getOption } from './selectState';
 
 /**
  * Keeps the visual option inputs and the native select in sync.
@@ -19,17 +20,18 @@ class SelectOptionSync {
 	}
 
 	private onInputChange(input: HTMLInputElement): void {
-		const option = this.getOption(input.value);
+		const option = getOption(this.select, input.value);
 
 		if (!option) {
 			console.warn(`Option with value "${input.value}" not found in select.`);
 			return;
 		}
 
-		if (this.select.multiple) {
-			option.selected = input.checked;
+		// A radio only fires change when it is checked, so a single select is never deselected here.
+		if (input.checked) {
+			option.selected = true;
 		} else {
-			this.select.value = option.value;
+			deselectOption(this.select, option);
 		}
 
 		dispatchSelectChange(this.select);
@@ -37,12 +39,8 @@ class SelectOptionSync {
 
 	private syncInputsFromSelect(): void {
 		this.inputs.forEach((input) => {
-			input.checked = this.getOption(input.value)?.selected ?? false;
+			input.checked = getOption(this.select, input.value)?.selected ?? false;
 		});
-	}
-
-	private getOption(value: string): HTMLOptionElement | undefined {
-		return [...this.select.options].find((option) => option.value === value);
 	}
 }
 

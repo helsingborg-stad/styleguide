@@ -11,6 +11,7 @@ export enum SelectAttribute {
 	Values = 'data-js-select-values',
 	ValueTemplate = 'data-js-select-value-template',
 	ValueLabel = 'data-js-select-value-label',
+	Clear = 'data-js-select-clear',
 	Search = 'data-js-select-search',
 	SearchItem = 'data-js-select-search-item',
 	SearchNoResults = 'data-js-select-search-no-results',
